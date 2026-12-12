@@ -29,6 +29,9 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET" || event.request.headers.has("range")) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Keep the course catalog and its version of each lesson together on redeploy.
+  // Large media and downloads stay in the browser's ordinary HTTP cache.
+  if (url.pathname === "/videos/course.json" || url.pathname.startsWith("/videos/media/")) return;
 
   const isNavigation = event.request.mode === "navigate" ||
     event.request.headers.get("accept")?.includes("text/html");

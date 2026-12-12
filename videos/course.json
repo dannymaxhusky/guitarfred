@@ -1,0 +1,368 @@
+[
+  {
+    "id": "01",
+    "title": "夹二品，为什么弹 C 听见 D？",
+    "range": "第 1–4 小节",
+    "goal": "读懂谱头和延音线，用 C 指型弹出第一个 D 和弦。",
+    "first": 1,
+    "last": 4,
+    "duration": 123.625,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 4.917,
+        "id": "caged",
+        "title": "夹二品与 CAGED 的 C 型"
+      },
+      {
+        "start": 37.417,
+        "id": "pluck",
+        "title": "看叉号，听连线"
+      },
+      {
+        "start": 58.917,
+        "id": "slow",
+        "title": "慢练 · 先一小节，再四小节"
+      },
+      {
+        "start": 103.708,
+        "id": "full",
+        "title": "82 BPM · 第 1–4 小节"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "先捏两根弦，再拆开弹",
+    "range": "第 5–8 小节",
+    "goal": "让低音准时落在第一、三拍，听清上面的旋律。",
+    "first": 5,
+    "last": 8,
+    "duration": 122.625,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 21.333,
+        "id": "hands",
+        "title": "五弦起步和六弦起步"
+      },
+      {
+        "start": 73.0,
+        "id": "slow",
+        "title": "52 BPM · 第一行分解和弦"
+      },
+      {
+        "start": 101.833,
+        "id": "full",
+        "title": "82 BPM · 第 5–8 小节"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "空弦帮你换把",
+    "range": "第 9–20 小节",
+    "goal": "比较两次 Em 的走法，在句尾完成第一次击弦。",
+    "first": 9,
+    "last": 20,
+    "duration": 146.917,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 19.375,
+        "id": "shift",
+        "title": "空弦响着，左手移动"
+      },
+      {
+        "start": 39.375,
+        "id": "slow",
+        "title": "52 BPM · 第 9–12 小节"
+      },
+      {
+        "start": 76.833,
+        "id": "compare",
+        "title": "比较第 14 和 18 小节"
+      },
+      {
+        "start": 106.5,
+        "id": "full",
+        "title": "62 BPM · 第 13–20 小节"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "勾弦和击弦，右手拨几次？",
+    "range": "第 21–28 小节",
+    "goal": "一弦练勾弦，二弦练击弦，再比较两个句尾。",
+    "first": 21,
+    "last": 28,
+    "duration": 133.25,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 24.875,
+        "id": "hammer",
+        "title": "H · 左手击弦"
+      },
+      {
+        "start": 43.458,
+        "id": "slow",
+        "title": "44 BPM · 两小节慢练"
+      },
+      {
+        "start": 80.375,
+        "id": "ends",
+        "title": "比较两个句尾"
+      },
+      {
+        "start": 91.708,
+        "id": "full",
+        "title": "60 BPM · 第 21–28 小节"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "一拍四格，快句也能弹稳",
+    "range": "第 29–40 小节",
+    "goal": "听出每拍三次与四次起音的区别，练习跨弦和重复乐句。",
+    "first": 29,
+    "last": 40,
+    "duration": 173.208,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 34.75,
+        "id": "slow",
+        "title": "40 BPM · 先稳住一小节"
+      },
+      {
+        "start": 91.75,
+        "id": "repeat",
+        "title": "60 BPM · 重复乐句"
+      },
+      {
+        "start": 121.583,
+        "id": "full",
+        "title": "68 BPM · 第 29–40 小节"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "双音与高把位的 F",
+    "range": "第 41–48 小节",
+    "goal": "分开低音与双音，学会跟着旋律换位置。",
+    "first": 41,
+    "last": 48,
+    "duration": 144.25,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 33.458,
+        "id": "slow",
+        "title": "48 BPM · 双音慢练"
+      },
+      {
+        "start": 58.917,
+        "id": "shift",
+        "title": "高把位的 F 和 G"
+      },
+      {
+        "start": 107.042,
+        "id": "full",
+        "title": "60 BPM · 第 41–48 小节"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "把高音接回低把位",
+    "range": "第 49–52 小节",
+    "goal": "用空弦给左手留时间，练熟上行和回落。",
+    "first": 49,
+    "last": 52,
+    "duration": 106.917,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 42.375,
+        "id": "slow",
+        "title": "42 BPM · 跨小节换把"
+      },
+      {
+        "start": 87.833,
+        "id": "full",
+        "title": "82 BPM · 第 49–52 小节"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "三次循环，两种结尾",
+    "range": "第 53–64 小节",
+    "goal": "找到 C9 和 Gsus4 的位置，分清每轮第四小节的变化。",
+    "first": 53,
+    "last": 64,
+    "duration": 137.792,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 36.125,
+        "id": "color",
+        "title": "第 4 拍换 C9"
+      },
+      {
+        "start": 54.958,
+        "id": "slow",
+        "title": "46 BPM · 比较两种结尾"
+      },
+      {
+        "start": 81.292,
+        "id": "full",
+        "title": "62 BPM · 第 53–64 小节"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "让尾奏自然淡出",
+    "range": "第 65–68 小节",
+    "goal": "用均匀的八分音符收尾，控制力度，让速度保持不变。",
+    "first": 65,
+    "last": 68,
+    "duration": 159.208,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "本集任务"
+      },
+      {
+        "start": 47.583,
+        "id": "slow",
+        "title": "54 BPM · 尾奏慢练"
+      },
+      {
+        "start": 79.5,
+        "id": "fade",
+        "title": "68 BPM · 反复渐弱"
+      },
+      {
+        "start": 116.042,
+        "id": "full",
+        "title": "82 BPM · 从上一行接尾奏"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "全曲跟弹 · 上篇",
+    "range": "第 1–40 小节",
+    "goal": "跟着四拍预备，从开头连到十六分音符变奏结束。",
+    "first": 1,
+    "last": 40,
+    "duration": 130.792,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "准备跟弹"
+      },
+      {
+        "start": 9.583,
+        "id": "full",
+        "title": "82 BPM · 从开头跟弹"
+      },
+      {
+        "start": 24.208,
+        "id": "split",
+        "title": "第 5 小节 · 分解和弦"
+      },
+      {
+        "start": 35.917,
+        "id": "theme",
+        "title": "第 9 小节 · 换把与击弦"
+      },
+      {
+        "start": 71.042,
+        "id": "ph",
+        "title": "第 21 小节 · 勾弦与击弦"
+      },
+      {
+        "start": 94.458,
+        "id": "run",
+        "title": "第 29 小节 · 十六分音符"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "全曲跟弹 · 下篇",
+    "range": "第 41–68 小节",
+    "goal": "从双音段接着弹，尾奏反复一次，第二遍逐渐减弱。",
+    "first": 41,
+    "last": 68,
+    "duration": 107.458,
+    "chapters": [
+      {
+        "start": 0.0,
+        "id": "intro",
+        "title": "准备跟弹"
+      },
+      {
+        "start": 9.667,
+        "id": "full",
+        "title": "82 BPM · 从双音跟弹"
+      },
+      {
+        "start": 36.0,
+        "id": "high",
+        "title": "第 49 小节 · 高把位"
+      },
+      {
+        "start": 47.708,
+        "id": "turn",
+        "title": "第 53 小节 · 三次循环"
+      },
+      {
+        "start": 82.833,
+        "id": "last",
+        "title": "第 65 小节 · 尾奏与反复"
+      }
+    ]
+  }
+]
