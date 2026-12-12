@@ -165,6 +165,17 @@
       background: #f4f0e8;
     }
 
+    .lesson-link {
+      text-decoration: none;
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .lesson-link:hover, .lesson-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .language-control {
       flex: 0 0 auto;
     }
@@ -1257,6 +1268,10 @@
         box-shadow: 0 8px 16px rgba(31, 111, 107, .18);
       }
 
+      .brand > div:last-child {
+        min-width: 0;
+      }
+
       .brand h1 {
         max-width: 100%;
         font-size: 18px;
@@ -1665,6 +1680,7 @@
           <span class="chip" id="selectionCount">已选择 5 个音</span>
           <button class="ghost" type="button" id="demoBtn">Am7 示例</button>
           <button class="ghost" type="button" id="clearBtn">清空</button>
+          <a class="ghost lesson-link" id="lessonLink" href="./learn/2026-12-12/" hreflang="zh-CN">课堂练习</a>
           <label class="language-control" for="languageSelect">
             <select class="language-select" id="languageSelect" aria-label="选择语言">
               <option value="zh-Hans">中文</option>
@@ -1751,6 +1767,7 @@
         selectedCount: (count) => `已选择 ${count} 个音`,
         demo: "Am7 示例",
         clear: "清空",
+        lesson: "课堂练习",
         fretPanelLabel: "可点按指板",
         fretTitle: "指板",
         fretDescription: "当前指法以每根弦一个音建模。",
@@ -1851,6 +1868,7 @@
         selectedCount: (count) => `Selected ${count} note${count === 1 ? "" : "s"}`,
         demo: "Am7 example",
         clear: "Clear",
+        lesson: "Lesson (中文)",
         fretPanelLabel: "Tap-enabled fretboard",
         fretTitle: "Fretboard",
         fretDescription: "The current voicing uses one note per string.",
@@ -1951,6 +1969,7 @@
         selectedCount: (count) => `${count} nota${count === 1 ? "" : "s"} seleccionada${count === 1 ? "" : "s"}`,
         demo: "Ejemplo Am7",
         clear: "Borrar",
+        lesson: "Clase (中文)",
         fretPanelLabel: "Diapasón interactivo",
         fretTitle: "Diapasón",
         fretDescription: "La digitación actual usa una nota por cuerda.",
@@ -2051,6 +2070,7 @@
         selectedCount: (count) => `${count} 音を選択中`,
         demo: "Am7 例",
         clear: "クリア",
+        lesson: "レッスン (中文)",
         fretPanelLabel: "タップできる指板",
         fretTitle: "指板",
         fretDescription: "現在の押さえ方は各弦 1 音として解析します。",
@@ -2488,6 +2508,7 @@
       document.getElementById("toolbar").setAttribute("aria-label", TEXT.toolbarLabel);
       document.getElementById("demoBtn").textContent = TEXT.demo;
       document.getElementById("clearBtn").textContent = TEXT.clear;
+      document.getElementById("lessonLink").textContent = TEXT.lesson;
       document.getElementById("fretPanel").setAttribute("aria-label", TEXT.fretPanelLabel);
       document.getElementById("fretTitle").textContent = TEXT.fretTitle;
       document.getElementById("fretDescription").textContent = TEXT.fretDescription;

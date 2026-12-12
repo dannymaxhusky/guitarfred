@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="../icons/icon-192.png">
 <title>吉他陪练 · 循序渐进学会一首歌</title>
 <style>
 :root{
@@ -20,6 +21,9 @@ body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background
 .wrap{max-width:980px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(80px + env(safe-area-inset-bottom));}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px;}
 header h1{font-size:24px;letter-spacing:1px;}
+header .links{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;}
+header .links a{font-size:13px;color:var(--accent2);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:7px 12px;border-radius:9px;background:var(--panel);}
+header .links a:hover,header .links a:focus-visible{text-decoration:underline;}
 header .meta{color:var(--dim);font-size:13px;}
 .progress-wrap{margin:12px 0 18px;}
 .progress-bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;}
@@ -135,7 +139,10 @@ svg.chord-svg{display:block;margin:0 auto;}
   <header>
     <h1 id="songTitle">普通朋友</h1>
     <span class="meta" id="songMeta"></span>
-    <a href="../" style="margin-left:auto;font-size:13px;color:var(--accent2);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:6px 12px;border-radius:9px;background:var(--panel)">指板工具 →</a>
+    <div class="links">
+      <a href="./2026-12-12/">D 和弦课堂练习</a>
+      <a href="../">指板工具 →</a>
+    </div>
   </header>
   <div class="progress-wrap">
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>

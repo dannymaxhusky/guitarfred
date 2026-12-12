@@ -25,7 +25,8 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  // Let the browser handle audio/video byte ranges. Cache.put rejects partial (206) responses.
+  if (event.request.method !== "GET" || event.request.headers.has("range")) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 

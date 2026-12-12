@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="icon" href="../../icons/icon-192.png">
+<title>从一个 D 找到整个和弦 · 12 月 12 日吉他课</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193836;--pine:#126453;--pale:#e2f1eb;--paper:#f5f4ef;--muted:#516b68;--line:#d9e1db;--orange:#af4929;--gold:#fed998;--cream:#f9f4e9;--violet:#725687}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header{padding:27px 0 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,37px);font-weight:720;line-height:1.38;letter-spacing:-.025em}h2{font-size:clamp(20px,1.9vw,25px);line-height:1.5}h3{font-size:18px}small,.hint{color:var(--muted);font-size:14px}strong{font-weight:650}p{margin:9px 0}button,select{color:inherit;border:1px solid #cdd9d4;background:white;font:inherit;cursor:pointer;padding:9px 16px;min-height:44px;border-radius:10px;line-height:1.3;touch-action:manipulation}
+button, select,audio {max-width:100%}button:hover{background:#f1f7f5;border-color:var(--pine)}button:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #329b89;outline-offset:3px}
+button[aria-pressed=true],.main{background:var(--pine);border-color:var(--pine);color:#fff}
+.main:hover{background:#0b5143;color:white}
+[hidden]{display:none!important}.line{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.apart{justify-content:space-between}
+.mark{display:inline-flex;align-items:center;gap:9px;font-size:14px;letter-spacing:1px;color:var(--pine);font-weight:600}
+.brand{display:inline-grid;grid-template-columns:repeat(4,3px);align-items:center;gap:3px;height:24px;margin-right:2px;transform:skew(-13deg)}
+.brand i{background:var(--pine);height:10px;border-radius:3px}.brand i:nth-child(2){height:23px}.brand i:nth-child(3){height:18px}.brand i:last-child{height:12px}
+.head{margin:11px 0 17px;gap:5px 20px}
+nav{display:flex;gap:clamp(14px,3vw,45px);border-bottom:1px solid #c9d3cd;margin-bottom:22px}
+nav button{background:transparent;border:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 2px 13px;color:var(--muted);font-size:16px}
+nav button:hover{background:transparent;color:var(--pine);border-color:var(--pine)}nav button[aria-current=page]{border-color:var(--pine);color:var(--pine);font-weight:650}
+nav b{font-weight:500;opacity:.72;font-size:14px;margin-right:7px}
+.split{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(300px,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;padding:clamp(17px,2.2vw,28px);min-width:0}
+.stack{display:grid;gap:17px;min-width:0}.stack>*{min-width:0}
+.headnote{font-size:14px;color:var(--pine);font-weight:600;letter-spacing:.03em;margin-bottom:4px}
+.chords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chords button{display:flex;align-items:baseline;justify-content:center;gap:7px;padding:10px 2px;font-size:15px}
+.chords b{font-size:20px;font-weight:650}
+#explain{min-height:1.7em;margin:13px 0 14px}
+#explain strong{color:var(--orange)}
+#board{position:relative;display:grid;grid-template-columns:42px repeat(6,minmax(0,1fr));align-items:center;margin:14px 0 8px;isolation:isolate}
+#board .wood{grid-row:2/8;grid-column:2/8;background:linear-gradient(90deg,#f5ebd9,#fbf5e8);height:100%;z-index:-2;border:1px solid #e6d6bb;border-radius:4px}
+#board .wire{grid-column:2/8;background:#958976;z-index:-1}
+#board .label{text-align:center;font-size:13px;color:var(--muted);padding:3px 0 5px}
+#board .sl{font-size:13px;color:var(--muted);min-height:42px;display:flex;align-items:center}
+#board .bar{grid-row:2/8;border-right:2px solid #d0bda4;height:100%;z-index:-1}
+#board button{justify-self:center;position:relative;border:none;border-radius:50%;background:transparent;display:grid;place-items:center;width:100%;height:42px;min-height:42px;padding:0;color:#fff}
+#board button span{display:flex;justify-content:center;align-items:center;line-height:1;background:#476a79;width:34px;height:34px;border-radius:50%;font-weight:600;box-shadow:0 0 0 2px #fff9ed}
+#board .r span,.r{background:var(--pine)}#board .t span,.t{background:var(--orange)}#board .v span,.v{background:var(--violet)}
+#board button:hover span,#board .hot span{box-shadow:0 0 0 3px white,0 0 0 5px var(--ink)}
+.seq{display:flex;align-items:stretch;justify-content:space-between;gap:5px;margin:14px 0}
+.seq button{font-size:15px;display:flex;flex:1;align-items:center;justify-content:center;padding:7px 0;flex-direction:column;gap:2px;min-width:0}
+.seq button small{font-size:12px;color:inherit;white-space:nowrap}.seq button.hot{background:#ffebc5;border-color:#cb862e;color:#6d4113}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 1px}.f{background:#476a79}.legend{gap:6px 16px;font-size:13px;justify-content:center;color:var(--muted)}
+.tools{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#say{margin:9px 0 0}
+video{display:block;width:100%;border-radius:12px;aspect-ratio:720/404;background:#183636;object-fit:cover;margin:13px 0 9px}
+audio{width:100%;height:42px;display:block;margin-top:9px}
+.tiny{font-size:14px;padding:8px 11px}.pale{background:#e5efe9;border-color:#d5e3db}.warm{background:var(--cream);border-color:#eaddc6}
+details{border-top:1px solid var(--line);padding:13px 0 0;margin:18px 0 0}summary{cursor:pointer;font-weight:600}
+details p{font-size:15px}
+.tune{display:grid;grid-template-columns:1.45fr repeat(4,1fr);align-items:stretch;margin:18px 0}
+.tune>*{border-bottom:1px solid var(--line);display:grid;place-items:center;padding:9px 0}
+.tune .l{font-size:14px;justify-items:start;color:var(--muted)}.tune b{font-size:21px}.tune .hi{background:#fdf2e9;color:#903b23}.tune .lo{background:#f4effa;color:#584369}
+.boxnote{border-left:3px solid var(--pine);padding-left:14px;margin:19px 0 0}
+#earstate{font-weight:600;display:flex;align-items:center;justify-content:center;gap:16px;color:#e2f7ed;background:#173d38;border-radius:15px;font-size:23px;padding:25px 5px;margin:19px 0 12px}
+#pair{font-size:clamp(24px,3vw,36px);color:var(--gold);min-width:6em;text-align:center}
+.beats,.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}
+.beats span{padding:9px 0;border-radius:7px;background:#f1f4ef;font-size:14px}.beats .live{background:var(--pine);color:white}
+.pairs{grid-template-columns:repeat(7,1fr)}.pairs button{font-size:15px;padding:8px 2px}.pairs .live{background:#ffedc9;border-color:#c8a574}
+#earaudio{height:54px}.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.quiz button{padding:8px 2px}
+.plan{display:grid;gap:0}.plan label{display:grid;grid-template-columns:25px 66px auto;gap:8px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan input{accent-color:var(--pine);width:19px;height:19px;margin:4px 0}.plan label>strong{color:var(--pine)}.plan label:last-of-type{border:0}
+.plan label:has(input:checked){color:var(--muted);background:#f3f8f6}
+.plan p{margin:3px 0;font-size:15px;color:var(--muted)}footer{padding:21px 0 34px;font-size:13px;color:var(--muted)}
+@media(max-width:865px){.split{grid-template-columns:1fr}.head{display:block}.head small{display:block;margin-top:8px}.split>aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}header,main,footer{max-width:730px}}
+@media(max-width:540px){header,main,footer{width:94%}header{padding-top:16px}nav{gap:0;justify-content:space-between;margin-bottom:14px}nav b{display:none}nav button{font-size:15px;padding:8px 1px}#board{grid-template-columns:31px repeat(6,minmax(0,1fr))}#board .sl,#board button{height:44px;min-height:44px}#board button span{width:30px;height:30px;font-size:14px}.chords button{font-size:13px;gap:4px}.chords b{font-size:17px}.head small{font-size:13px}.tools{gap:8px}.seq{flex-wrap:wrap}.seq button{min-width:42px}.seq button small{font-size:11px}.line button,select{padding:8px 10px;font-size:14px}.panel{padding:15px;border-radius:15px}.pairs{grid-template-columns:repeat(4,1fr)}.plan label{grid-template-columns:22px 1fr}.plan label>div{grid-column:2}.tune .l{font-size:13px}.tune{grid-template-columns:1.6fr repeat(4,1fr)}#earstate{font-size:18px;gap:4px}.legend{gap:4px 10px}}
+@media(max-width:380px){.chords button{flex-direction:column;align-items:center;gap:2px}.seq button{min-width:30%}nav button{font-size:14px}}
+.back{color:var(--pine);text-decoration:none;font-size:14px;font-weight:600;padding:7px 0}.back:hover,.back:focus-visible{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+ <div class="line apart"><div class="mark"><span class="brand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>吉他课笔记</div><a class="back" href="../../">返回 GuitarFret 指板 →</a></div>
+ <div class="line apart head"><h1>从一个 D 找到整个和弦</h1><small>标准调弦 · 不夹变调夹 · 5 弦 5 品起步</small></div>
+ <nav aria-label="本课练习">
+  <button aria-current="page"><b>01</b>指板找音</button><button><b>02</b>看懂数字</button><button><b>03</b>听音跟唱</button><button><b>04</b>今天怎么练</button>
+ </nav>
+</header>
+<main>
+<section class="split" aria-label="指板找音">
+ <div class="panel">
+  <div class="chords" aria-label="选一个和弦" role="group">
+   <button aria-pressed="true"><b>D</b>大三和弦</button><button aria-pressed="false"><b>Dm</b>小三和弦</button><button aria-pressed="false"><b>Dm7</b>小七和弦</button>
+  </div>
+  <p id="explain" aria-live="polite"></p>
+  <div class="line apart"><label><select id="mode" aria-label="选择练法"><option value="easy">逐音弹 · 入门</option><option value="full">逐音弹 · 往高处走</option><option value="shape">一起按 · 和弦指型</option></select></label><small id="form"></small></div>
+  <div id="board" role="group" aria-label="吉他指板，最上方是最细的 1 弦。点击音符可试听。"></div>
+  <div class="line legend"><span><i class="key r"></i>根音</span><span><i class="key t"></i>三音</span><span><i class="key f"></i>五音</span><span id="sv"><i class="key v"></i>七音</span></div>
+  <div class="seq" aria-label="从左往右弹" id="steps"></div>
+  <div class="line apart tools">
+   <div class="line"><button class="main" id="go">▶ 慢速跟弹</button><button id="back">往返 3 遍</button></div>
+   <label class="hint" id="speed">每分钟 <select aria-label="每分钟拍数" id="bpm"><option>40</option><option>50</option><option>55</option><option selected>60</option><option>65</option><option>70</option><option>75</option><option>80</option><option>90</option></select> 拍</label>
+  </div>
+  <div class="hint" id="say"></div>
+ </div>
+ <aside class="stack">
+  <div class="panel">
+   <div class="headnote" id="stamp"></div><h3 id="cliptitle"></h3>
+   <video id="teacher" controls playsinline preload="none" aria-label="老师的课堂示范"></video>
+   <div class="line apart"><button class="tiny" id="slow">半速回放</button><button class="tiny" id="replay">从头看</button></div>
+   <p class="hint" id="listen"></p>
+  </div>
+  <div class="panel pale">
+    <h3>琶音和按和弦有什么关系？</h3>
+    <p>把和弦里的音一个个弹出来，就叫琶音。按和弦时，每根弦只能发一个音，音的顺序可以变，也可以重复。</p>
+    <p id="shapeinfo"></p>
+    <button class="tiny" id="switch">换成一起按</button>
+    <details><summary>听老师讲怎么从根音找和弦</summary><small>第一段 14:20</small><audio controls preload="none" src="./media/root.mp3"></audio></details>
+  </div>
+ </aside>
+</section>
+<section class="split" aria-label="看懂数字" hidden>
+ <div class="panel">
+  <div class="headnote">同一组音，两种数法</div>
+  <h2>把 D 唱成 La，为什么它又是 1？</h2>
+  <p>看每一列。说和弦时，从根音 D 开始数。唱 F 大调简谱时，F 是 Do，D 就是 La。琴上的位置一直没变。</p>
+  <div class="tune" aria-label="Dm7 的音名、和弦内级数、简谱和唱名对照">
+   <div class="l">音名</div><b>D</b><b class="hi">F</b><b>A</b><b class="lo">C</b>
+   <div class="l">D 作根音</div><strong>1</strong><strong class="hi">♭3</strong><strong>5</strong><strong class="lo">♭7</strong>
+   <div class="l">F 调简谱</div><span>低 6</span><span class="hi">1</span><span>3</span><span class="lo">5</span>
+   <div class="l">F 调唱名</div><span>La</span><span class="hi">Do</span><span>Mi</span><span class="lo">Sol</span>
+  </div>
+  <div class="line"><button class="main" data-tone="50 53 57 60">听 Dm7 四个音</button><button data-jump="minor">回指板弹一遍</button></div>
+  <div class="boxnote"><h3>♭ 到底降了什么？</h3>
+  <p>先沿 D 大调数，第三个音是 F♯，第七个音是 C♯。把它们各降一个半音，就得到 F 和 C。同一根弦上，降低半音就是往琴头退一品。</p></div>
+  <p>你也可以数距离。D 到 F 走 3 个半音，F 到 A 走 4 个，A 到 C 再走 3 个。合起来就是小三度、大三度、小三度。</p>
+  <details><summary>为什么跨到 2 弦要多走一品？</summary>
+   <p>标准调弦下，从粗弦换到相邻细弦，同品通常升 5 个半音。只有 3 弦到 2 弦升 4 个半音。把同一个指型移过这道弦时，跨过去的音要朝琴身多走一品。</p>
+   <p>例如从 5 弦 5 品的 D 找高八度，在 3 弦 7 品。再从 3 弦 7 品的 D 找高八度，要到 1 弦 10 品。</p>
+  </details>
+  <details><summary>老师提到的 9、11、13 是什么？</summary>
+   <p>从 1、3、5、7 继续隔一个音取一个，就得到 9、11、13。它们分别是高一个八度的 2、4、6。先把三音、七音听清，之后再尝试加其中一个音。</p>
+  </details>
+ </div>
+ <aside class="stack">
+  <div class="panel warm">
+   <div class="headnote">第二段 01:02 · 小七和弦</div><h3>听老师念一次公式</h3>
+   <audio controls preload="none" src="./media/minor-seventh.mp3"></audio>
+   <p>「当作 La」是唱小七和弦的一种办法。换成 Am7，放到 C 大调里唱，A、C、E、G 也能唱成 La、Do、Mi、Sol。</p>
+  </div>
+  <div class="panel">
+   <div class="headnote">第二段 05:28 · 特征音</div><h3>为什么有时候能省五音？</h3>
+   <p>课上举的 Cmaj7 有 C、E、G、B。拿掉 G，E 和 B 仍能让你听到大三度和大七度。弹起来的厚度会变。</p>
+   <div class="line"><button class="tiny" data-chord="48 52 55 59">听完整的</button><button class="tiny" data-chord="48 52 59">去掉 G</button></div>
+   <p class="hint">试着只拨 5 弦 3 品、4 弦 2 品和 2 弦空弦。第二次加上 3 弦空弦 G。若五音是旋律音，或它本身有升降变化，就要另作判断。</p>
+   <audio controls preload="none" src="./media/omit-fifth.mp3"></audio>
+   <details><summary>对比三种七和弦</summary><p>用同一个 D 作根，留心最后一音和第三度的变化。</p>
+    <div class="stack"><button data-chord="50 54 57 61">Dmaj7　D F♯ A C♯</button><button data-chord="50 54 57 60">D7　D F♯ A C</button><button data-chord="50 53 57 60">Dm7　D F A C</button></div>
+   </details>
+  </div>
+ </aside>
+</section>
+<section class="split" aria-label="听音跟唱" hidden>
+ <div class="panel">
+  <div class="headnote">01:00 · 每分钟 60 拍</div>
+  <h2>听两拍，留两拍给你唱</h2>
+  <p>这轮改用 <b>D 大调</b>，把 D 唱成 Do。每一组都先回到 Do，再唱另一个音。觉得低的话，两个音一起唱高八度。</p>
+  <div id="earstate"><span id="phase">准备</span><span id="pair">Do → Re</span></div>
+  <div class="beats"><span>听示范</span><span>你来唱</span><span>对答案</span><span>休息</span></div>
+  <audio controls preload="metadata" id="earaudio" aria-label="D 大调一分钟跟唱" src="./media/sing-along.mp3"></audio>
+  <p class="hint">开头有 4 拍预备。想重练某一组，就点下面的目标音。</p>
+  <div class="pairs" aria-label="跳到指定音"></div>
+  <p id="earpos" class="hint"></p>
+  <details><summary>怎么把听音用到一首歌里？</summary>
+  <p>用熟悉的大调歌曲试一小句。先哼一个听起来能安稳结束的音，把它当作候选的 Do。唱出这一句最突出的音，回到 Do 跟它比，再到吉他上找。结尾音只是线索，还要回到旋律里核对。</p>
+  <p>想配伴奏时，先从包含强拍旋律音的和弦试起。比如 D 大调里，旋律停在 A，可以分别弹 D 和 A 和弦，再听哪一个接下一句更顺。</p></details>
+ </div>
+ <aside class="stack">
+  <div class="panel pale">
+   <div class="headnote">第二段 12:48 · 老师的示范</div>
+   <h3>每次都从 Do 出发</h3>
+   <audio preload="none" controls src="./media/intervals.mp3"></audio>
+   <p>如果 Do 到 Mi 总是唱不准，先慢慢唱 Do、Re、Mi，再把中间的 Re 放到心里唱。</p>
+  </div>
+  <div class="panel">
+   <div class="headnote">小测验 · 两个音</div>
+   <h3>第二个音是什么？</h3>
+   <p class="hint">第一音固定是 Do，听完先哼出第二音。</p>
+   <div class="line"><button id="ask" class="main">听题</button><button id="again" hidden>再听</button></div>
+   <div class="quiz" hidden><button>Re</button><button>Mi</button><button>Sol</button></div>
+   <div id="feedback" aria-live="polite"></div>
+  </div>
+ </aside>
+</section>
+<section class="split" aria-label="十分钟练习" hidden>
+ <div class="panel">
+  <div class="line apart"><h2>今天只练 10 分钟</h2><small id="done" aria-live="polite">已练 0 / 4 项</small></div>
+  <p class="hint">这是按课堂内容拆出的建议。弹错就只练卡住的两个音，不必每次从头重来。</p>
+  <div class="plan">
+   <label><input type="checkbox"><strong>2 分钟</strong><div><b>听出大三度和小三度的区别</b><p>5 弦 5 品弹 D，再分别弹同弦 9 品和 8 品。交替弹 D → F♯、D → F，一边弹一边说「大三度、小三度」。弹完就松开，不用把手一直撑开。</p></div></label>
+   <label><input type="checkbox"><strong>4 分钟</strong><div><b>让 Dm7 上去再回来</b><p>先练 D、F、A 三个音，再加 C 和高音 D。每拍一音，速度选 50，点「往返 3 遍」。听 4 拍预备，三遍都能弹稳再加 5。回程也要说音名。</p></div></label>
+   <label><input type="checkbox"><strong>2 分钟</strong><div><b>先听，再唱，再用琴核对</b><p>跟唱一分钟。第二遍只听 Do，暂停，先唱出你想去的目标音，再弹它检查。今天能唱准 Do 到 Mi 和 Do 到 Sol 就够了。</p></div></label>
+   <label><input type="checkbox"><strong>2 分钟</strong><div><b>让被碰到的 3 弦重新响起来</b><p>拿《卡农》里最容易碰弦的那一小段。先检查 3 弦，再弹 4、3、2 弦，最后从前一个和弦换过来。连续三次都清楚就停。</p></div></label>
+  </div>
+  <div class="line"><button class="main" data-jump="practice">去练 Dm7</button><button data-jump="ear">去跟唱</button></div>
+  <details><summary>怎么知道自己真的会了？</summary>
+   <p>遮住指板图，停在 Dm7 的任意一个音上，说出它是什么音、在和弦里负责什么。再闭上眼睛，先唱出下一个音，再弹出来核对。如果记不住全套，先做到能说出 F 是小三音、C 是小七音。</p>
+   <p>熟了再把整组位置往琴头平移两品，试着弹出 Cm7。答案是 C、E♭、G、B♭。练这一项时，先别用空弦。</p>
+  </details>
+ </div>
+ <aside class="stack">
+  <div class="panel">
+   <div class="headnote">第二段 20:18 · 左手特写</div>
+   <h3>无名指挡住了 3 弦</h3>
+   <video id="hand" controls playsinline preload="none" aria-label="食指倾斜和无名指让开三弦" poster="./media/hand.jpg" src="./media/hand.mp4"></video>
+   <button class="tiny" id="handslow">半速回放</button>
+   <p>看老师的食指怎样微微侧转。先保持横按，拨一下 3 弦。再落下无名指，如果声音变闷，让指尖立一些，微调角度，直到 3 弦能响。</p>
+   <p class="hint">换和弦时，手指角度可以跟着变。一次只改一个动作，听清差别再继续。</p>
+  </div>
+  <div class="panel pale"><h3>《卡农》只拿一小节试</h3><p>只弹低音，停一下，哼出接下来最想听见的高音，再弹旋律确认。最后把伴奏加回来。每遍只带着一个问题去弹。</p></div>
+ </aside>
+</section>
+</main>
+<footer>2026 年 12 月 12 日 · 课堂片段取自当天两段录像，时间从各段开头算起。指板练习与跟唱用合成拨弦音。<a class="back" href="./media/sing-along.mp3" download="一分钟跟唱.mp3">下载一分钟跟唱</a>　<a class="back" href="../">歌曲陪练 →</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const videos={major:['./media/d-major.mp4','./media/d-major.jpg'],minor:['./media/dm7.mp4','./media/dm7.jpg']}
+let ctx,bus,timers=[],active=null
+const onStop=()=>{all('.hot').forEach(el=>el.classList.remove('hot'));if(active){active.textContent=active.dataset.name;active=null}}
+function hush(except){
+ all('audio,video').forEach(m=>{if(m!==except&&!m.paused)m.pause()})
+ if(bus){const prev=bus;prev.gain.setTargetAtTime(0,ctx.currentTime,.012);setTimeout(()=>prev.disconnect(),120);bus=null;baseline()}
+ timers.forEach(clearTimeout);timers=[];onStop()
+}
+all('audio,video').forEach(m=>m.addEventListener('play',()=>hush(m)))
+function pluck(m,t,gain){
+ if(m===null)return
+ if(m===-1){
+   const click=ctx.createOscillator(),env=ctx.createGain()
+   click.frequency.value=808;env.gain.setValueAtTime(.09,t);env.gain.exponentialRampToValueAtTime(.0001,t+.075);click.connect(env).connect(bus);click.start(t);click.stop(t+.08);return
+ }
+ const hz=440*Math.pow(2,(m-69)/12)
+ for(let k=1;k<=14;k++){
+  const o=ctx.createOscillator(),g=ctx.createGain(),pk=gain*Math.abs(Math.sin(Math.PI*.198*k))/Math.pow(k,1.49)
+  o.frequency.value=hz*k*Math.sqrt(1+.000017*(k*k-1))
+  g.gain.setValueAtTime(.000001,t);g.gain.linearRampToValueAtTime(pk,t+.005)
+  g.gain.exponentialRampToValueAtTime(pk*.37,t+.32/(.65+k*.35))
+  g.gain.exponentialRampToValueAtTime(.000004,t+2.24/(.85+.15*k))
+  o.connect(g).connect(bus);o.start(t);o.stop(t+2.32)
+ }
+}
+function play(ns,sec,step,btn,finish){
+ const same=btn&&active===btn
+ hush()
+ if(same){baseline();return}
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()
+ bus=ctx.createGain();bus.connect(ctx.destination)
+ const start=ctx.currentTime+.065
+ if(btn){active=btn;btn.dataset.name=btn.textContent;btn.textContent='■ 停止'}
+ ns.forEach((n,i)=>{
+   const t=i*sec
+   pluck(n,start+t,sec<.1?.127:.36)
+   if(step)timers.push(setTimeout(()=>step(i),65+1000*t))
+ })
+ timers.push(setTimeout(()=>{onStop();if(finish)finish()},65+1000*((ns.length-1)*sec+(sec<.1?1.65:sec))))
+}
+all('[data-tone],[data-chord]').forEach(el=>el.onclick=()=>play((el.dataset.tone||el.dataset.chord).split(' ').map(Number),el.dataset.tone ? .85 : .032,null,el))
+let ci=0
+const open=[0,64,59,55,50,45,40],names=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B']
+const chords=[
+ {sym:'D',desc:'把 <strong>D、F♯、A</strong> 逐个弹出来。先听第二个音 F♯，它离 D 有四个半音。',form:'1　3　5',easy:[55,59,47,37],full:[55,44,47,37,27,15],shape:[55,47,37,27,15],info:'D 的横按指型从 5 弦到 1 弦是 D、A、D、F♯、A。只用到三种音。'},
+ {sym:'Dm',desc:'把 <strong>F♯ 降一品到 F</strong>，D 和 A 都不动，这就是 Dm。入门指法里，5 弦 9 品退到 8 品。',form:'1　♭3　5',easy:[55,58,47,37],full:[55,58,47,37,26,15],shape:[55,47,37,26,15],info:'D 变 Dm 时，横按指型只有 2 弦从 7 品退到 6 品。这里改变的还是三音。'},
+ {sym:'Dm7',desc:'保留 D、F、A，<strong>加上 C</strong>。先弹四个音，再弹高八度的 D 收尾。',form:'1　♭3　5　♭7',easy:[55,58,47,35,37],full:[55,58,47,35,37,26,15],shape:[55,47,35,26,15],info:'Dm 变 Dm7 时，把 3 弦 7 品的高音 D 换成 5 品的 C。5 弦上仍然有 D。'}
+]
+const decode=k=>{const s=Math.floor(k/10),f=k%10,n=open[s]+f;return {k,s,f,n,name:names[n%12],color:({2:'r',5:'t',6:'t',9:'f',0:'v'})[n%12]}}
+const mode=$('#mode'),board=$('#board'),steps=$('#steps'),video=$('#teacher')
+let route=[]
+function baseline(){
+ $('#say').textContent=mode.value==='shape'?'食指横按 5 品，6 弦不弹。先逐弦检查，再从 5 弦轻扫。':mode.value==='full'?'上行练习。一次只弹一个音。往返练习先给 4 拍准备。':'从左到右，一拍弹一个音。点音试听。往返练习先给 4 拍准备，最后一音停稳再重复。'
+}
+function mark(k,keep=false){
+ if(!keep)all('.hot').forEach(el=>el.classList.remove('hot'))
+ all('[data-key="'+k+'"]').forEach(el=>el.classList.add('hot'))
+ const p=decode(k)
+ $('#say').textContent=keep?'从 5 弦扫到 1 弦，听这些音怎样合在一起。':p.name+'　·　'+p.s+' 弦 '+p.f+' 品　·　'+({r:'根音',t:ci?'小三音':'大三音',f:'五音',v:'小七音'})[p.color]
+}
+function cell(cls,str,row,col){
+ const el=document.createElement('div');el.className=cls;el.textContent=str
+ if(row)el.style.gridRow=row;if(col)el.style.gridColumn=col
+ board.append(el);return el
+}
+function render(){
+ const c=chords[ci],shape=mode.value==='shape';route=c[mode.value].map(decode)
+ all('.chords button').forEach((el,i)=>el.setAttribute('aria-pressed',String(ci===i)))
+ $('#explain').innerHTML=shape?c.info:c.desc
+ $('#form').textContent=c.form
+ $('#sv').hidden=ci!==2
+ $('#shapeinfo').textContent=shape?'逐音练习时，可以在同一根弦上先后弹几个音。':c.info
+ $('#switch').textContent=shape?'换成逐音弹':'换成一起按'
+ $('#back').textContent=shape?'逐弦检查':'往返 3 遍'
+ $('#go').textContent=shape?'▶ 听和弦':'▶ 慢速跟弹'
+ board.replaceChildren();steps.replaceChildren()
+ cell('wood','')
+ for(let i=0;i<6;i++){
+   cell('label',(i+4)+' 品',1,i+2);cell('bar','',null,i+2)
+   cell('sl',(i+1)+' 弦',i+2,1);cell('wire','',i+2).style.height=(.9+i*.31)+'px'
+ }
+ for(const p of route){
+   for(const target of [board,steps]){
+    const el=document.createElement('button')
+    el.dataset.key=p.k;el.setAttribute('aria-label','试听 '+p.name+'，'+p.s+'弦'+p.f+'品')
+    if(target===board){el.style.gridArea=(p.s+1)+' / '+(p.f-2);el.className=p.color;el.innerHTML='<span>'+p.name+'</span>'}
+    else el.innerHTML='<b>'+p.name+'</b><small>'+p.s+'弦'+p.f+'品</small>'
+    el.onclick=()=>play([p.n],1,()=>mark(p.k),null,baseline);target.append(el)
+   }
+ }
+ const which=ci===0?'major':'minor'
+ if(video.dataset.which!==which){
+   video.dataset.which=which;video.poster=videos[which][1];video.src=videos[which][0]
+   video.playbackRate=1;$('#slow').textContent='半速回放'
+ }
+ $('#stamp').textContent=ci?'第一段 19:31 · 课堂示范':'第一段 11:25 · 课堂示范'
+ $('#cliptitle').textContent=ci?'老师示范 Dm7 往返':'老师示范 D 大三和弦琶音'
+ $('#listen').textContent=['听第二个音。F♯ 可以在 4 弦 4 品弹，入门图用 5 弦 9 品。两处同音。选「往高处走」看另一种指法。','先听视频开头的 D、F、A。这三个音就是 Dm，老师接着加了 C。','先听开头四音 D、F、A、C。点「半速回放」看左手，入门只练到高音 D。'][ci]
+ baseline()
+}
+function perform(back){
+ const shape=mode.value==='shape',together=shape&&!back
+ if(back&&!shape){
+   const cycle=route.concat(route.slice(0,-1).reverse(),null)
+   const beats=[-1,-1,-1,-1,...cycle,...cycle,...cycle]
+   play(beats.map(p=>p===-1?-1:p?p.n:null),60/Number($('#bpm').value),i=>{
+     const rep=Math.floor((i-4)/cycle.length)+1
+     if(i<4){$('#say').textContent='拿好琴，准备　'+(4-i);return}
+     if(!beats[i]){all('.hot').forEach(el=>el.classList.remove('hot'));$('#say').textContent=rep===3?'收尾，听余音。':'休息一拍，回到 D。';return}
+     mark(beats[i].k)
+     $('#say').textContent='第 '+rep+' 遍　'+$('#say').textContent
+   },$('#back'),baseline)
+   return
+ }
+ const arr=route
+ play(arr.map(p=>p.n),together ? .035 : 60/Number($('#bpm').value),i=>mark(arr[i].k,together),back?$('#back'):$('#go'),baseline)
+}
+$('#back').onclick=()=>perform(true);$('#go').onclick=()=>perform(false)
+$('#bpm').onchange=()=>{hush();baseline()}
+all('.chords button').forEach((btn,i)=>btn.onclick=()=>{hush();ci=i;render()})
+mode.onchange=()=>{hush();render()}
+$('#switch').onclick=()=>{mode.value=mode.value==='shape'?'easy':'shape';mode.onchange();$('#mode').scrollIntoView({block:'nearest'})}
+function speed(vid,btn){
+ btn.onclick=()=>{vid.playbackRate=vid.playbackRate===1 ? .5 : 1;btn.textContent=vid.playbackRate===1?'半速回放':'恢复原速';if(vid.paused){vid.currentTime=0;vid.play()}}
+}
+speed(video,$('#slow'));speed($('#hand'),$('#handslow'))
+$('#replay').onclick=()=>{video.currentTime=0;video.play()}
+const audio=$('#earaudio'),sol=['Re','Mi','Fa','Sol','La','Si','高 Do'],loc=['5 弦 7 品 E','4 弦 4 品 F♯','4 弦 5 品 G','4 弦 7 品 A','3 弦 4 品 B','3 弦 6 品 C♯','3 弦 7 品 D']
+sol.forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name
+ b.onclick=()=>{audio.currentTime=4+8*i;audio.play()};$('.pairs').append(b)
+})
+function follow(){
+ const t=audio.currentTime,n=Math.floor(t),idx=Math.min(6,Math.max(0,Math.floor((n-4)/8))),stage=n<4||audio.ended?-1:Math.floor((n-4)%8/2)
+ $('#pair').textContent=audio.ended?'完成':'Do → '+sol[idx]
+ $('#phase').textContent=audio.ended?'一轮结束':n<4?(audio.paused?'准备':'预备 '+(4-n)):['先听','你唱','核对','休息'][stage]
+ all('.beats span').forEach((b,i)=>b.classList.toggle('live',i===stage))
+ all('.pairs button').forEach((b,i)=>b.classList.toggle('live',i===idx&&!audio.ended))
+ $('#earpos').textContent='用琴核对　5 弦 5 品 D → '+loc[idx]
+}
+for(const event of ['timeupdate','ended','seeked','play','pause'])audio.addEventListener(event,follow)
+follow()
+let answer=-1,answered=false
+function askAgain(){play([50,[52,54,57][answer]],.85);$('#feedback').textContent='先哼，再选。'}
+$('#ask').onclick=()=>{
+ let next=Math.floor(Math.random()*3);if(next===answer)next=(next+1+Math.floor(Math.random()*2))%3
+ answer=next;answered=false
+ $('#again').hidden=false;$('.quiz').hidden=false;$('#ask').textContent='换一题'
+ all('.quiz button').forEach(b=>b.removeAttribute('aria-pressed'))
+ askAgain()
+}
+$('#again').onclick=()=>{askAgain();answered=false;all('.quiz button').forEach(b=>b.removeAttribute('aria-pressed'))}
+all('.quiz button').forEach((b,i)=>b.onclick=()=>{
+ if(answered)return
+ if(i===answer){
+  b.setAttribute('aria-pressed','true');answered=true;$('#feedback').textContent='听对了！'+b.textContent+' 在 '+loc[[0,1,3][i]]+'。'
+ }else{$('#feedback').textContent=i<answer?'你选的音偏低了，再听一次。':'你选的音偏高了，再听一次。';play([50,[52,54,57][answer]],.85)}
+})
+function section(n){
+ hush();baseline()
+ all('main>section').forEach((el,i)=>el.hidden=i!==n)
+ all('nav button').forEach((el,i)=>{if(i===n)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
+ window.scrollTo(0,0)
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>section(i))
+all('[data-jump]').forEach(b=>b.onclick=()=>{
+ const where=b.dataset.jump
+ if(where==='ear'){section(2);return}
+ section(0);ci=2;mode.value='easy'
+ if(where==='practice')$('#bpm').value=50
+ render()
+})
+all('.plan input').forEach(el=>el.onchange=()=>{
+ const n=all('.plan input:checked').length
+ $('#done').textContent=n===4?'练完了，今天可以收琴了':'已练 '+n+' / 4 项'
+})
+render()
+window.addEventListener('pagehide',()=>hush())
+</script>
+</body>
+</html>
