@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="GuitarFret 吉他小课第一集。从 D 和弦找出三个音，用三根弦给《卡农》配伴奏。分章节示范，支持循环跟弹和六线谱下载。">
+  <link rel="icon" href="../icons/icon-192.png">
+  <title>三根弦弹《卡农》 · GuitarFret 吉他小课</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --ink: #193836;
+      --pine: #126453;
+      --mint: #e2f1eb;
+      --line: #d9e1db;
+      --muted: #516b68;
+      --stage: #092024;
+      --gold: #ffcd8b;
+      --radius: 18px;
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; width: min(92%, 1216px); color: var(--ink); background: var(--paper); }
+    h1, h2, p, ol { margin: 0; }
+    a, button { color: inherit; font: inherit; text-decoration: none; touch-action: manipulation; }
+    button { border: none; cursor: pointer; background: none; }
+    :focus-visible { outline: 3px solid #20a18b; outline-offset: 2px; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    header, .heading, .tools, .chapter-head, .resources {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+    }
+    header { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .brand, header nav, header a, .tools button, .resources a {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+    }
+    header nav { gap: clamp(14px, 2.4vw, 30px); }
+    header a, .resources a { min-height: 44px; color: var(--pine); font-size: 15px; }
+    .brand { font-size: 19px; font-weight: 750; color: var(--ink); }
+    .brand span {
+      color: white; font-weight: 800; background: var(--pine); border-radius: 50%;
+      display: grid; place-items: center; width: 34px; height: 34px;
+    }
+    .heading { padding: clamp(19px, 3vw, 32px) 0 22px; align-items: flex-end; }
+    .kicker { font-size: 14px; color: var(--pine); font-weight: 650; letter-spacing: .07em; margin-bottom: 4px; }
+    h1 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.035em; line-height: 1.34; }
+    .meta, footer, .chapter-head span { color: var(--muted); font-size: 14px; }
+    .meta { padding-bottom: 4px; }
+    .lesson { display: grid; grid-template-columns: minmax(0, 1fr) clamp(314px, 29%, 368px); gap: 22px; align-items: start; }
+    .screen, .chapters { min-width: 0; border-radius: var(--radius); }
+    .screen { background: var(--stage); color: white; overflow: hidden; scroll-margin-top: 12px; }
+    video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: var(--stage); }
+    video:focus-visible { outline-offset: -3px; }
+    .tools { padding: 15px 18px; border-top: 1px solid #ffffff25; }
+    .now { min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 550; }
+    #part { flex: none; color: #87dfcb; font-weight: 650; font-size: 13px; letter-spacing: .06em; }
+    .actions { display: flex; gap: 10px; }
+    .tools button {
+      border-radius: 10px; min-height: 44px; font-size: 14px; background: #ffffff10;
+      border: 1px solid #ffffff40; padding: 9px 14px; justify-content: center;
+    }
+    .tools button:hover { border-color: white; }
+    .tools button[aria-pressed="true"] { background: #a3ebd8; border-color: #a3ebd8; color: var(--stage); }
+    #practice { color: var(--stage); background: var(--gold); border-color: var(--gold); }
+    #practice:hover { background: #ffe1b6; }
+    #playError { font-size: 14px; color: var(--gold); padding: 0 18px 16px; }
+    #playError a { text-decoration: underline; }
+    .chapters { background: white; border: 1px solid var(--line); padding: 10px 12px 14px; }
+    .chapter-head { padding: 8px 12px 13px; }
+    h2 { font-size: 18px; font-weight: 650; }
+    ol { list-style: none; padding: 0; }
+    #list button {
+      display: grid; grid-template-columns: auto 1fr 12px; align-items: center; min-height: 48px;
+      width: 100%; border-radius: 10px; text-align: left; padding: 9px 12px; gap: 12px; font-size: 15px;
+    }
+    #list time { color: var(--muted); font-size: 13px; letter-spacing: .02em; }
+    #list button:hover { background: var(--paper); }
+    #list button[aria-current] { color: var(--pine); background: var(--mint); font-weight: 650; }
+    #list button[aria-current] time { color: inherit; }
+    #list button[aria-current]::after {
+      content: ""; width: 0; height: 0; border-left: 8px solid; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+    }
+    .resources { padding-top: 15px; }
+    .resources a { gap: 7px; }
+    footer { margin-top: 23px; padding: 18px 0 36px; border-top: 1px solid var(--line); }
+    @media (min-width: 881px) and (max-width: 1060px) {
+      .tools { flex-direction: column; align-items: stretch; }
+      .tools button { flex: 1; }
+    }
+    @media (max-width: 880px) {
+      .lesson { grid-template-columns: 1fr; gap: 14px; }
+      .heading { gap: 6px; }
+      .resources { padding-top: 7px; }
+      footer { font-size: 13px; margin-top: 18px; }
+    }
+    @media (max-width: 680px) {
+      :root { --radius: 14px; }
+      header { padding: 7px 0; gap: 8px; }
+      .brand { font-size: 17px; gap: 6px; }
+      .brand span { width: 30px; height: 30px; }
+      header a, .resources a { font-size: 14px; }
+      .heading { padding: 17px 0 12px; display: block; }
+      .meta { padding: 5px 0 0; font-size: 13px; }
+      .kicker { font-size: 13px; }
+      .tools { display: grid; grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+      .tools button { flex: 1; padding: 8px 4px; gap: 5px; }
+      .now { padding-left: 3px; }
+      .resources { gap: 3px 8px; }
+      .chapters { padding: 7px 8px 10px; }
+      .chapter-head { padding: 7px 10px; }
+      #list button { gap: 10px; padding: 10px; font-size: 14px; }
+    }
+    @media (max-width: 365px) {
+      header nav { gap: 10px; }
+      .tools button, .resources a { font-size: 13px; }
+      .resources svg { width: 15px; }
+      #list button { grid-template-columns: auto 1fr; }
+      #list button[aria-current]::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><span aria-hidden="true">G</span>GuitarFret</a>
+    <nav aria-label="吉他工具">
+      <a href="../">指板工具</a>
+      <a href="../learn/">歌曲陪练</a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <p class="kicker">吉他小课 · 第 01 集</p>
+        <h1>三根弦弹《卡农》</h1>
+      </div>
+      <p class="meta">标准调弦 · 不夹变调夹 · 1080p · 老师授权 AI 配音</p>
+    </div>
+    <div class="lesson">
+      <div>
+        <div class="screen">
+          <video id="player" src="./media/canon-01.mp4" poster="./media/cover.jpg" controls playsinline preload="metadata" width="1920" aria-label="第一集，三根弦弹《卡农》">
+            <a href="./media/canon-01.mp4">打开本集视频</a>
+          </video>
+          <div class="tools">
+            <p class="now"><span id="part"></span><span id="current"></span></p>
+            <div class="actions">
+              <button type="button" id="loop" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 2 4 4-4 4M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4M4 18h13a4 4 0 0 0 4-4v-2"/></svg>
+                <span>循环本段</span>
+              </button>
+              <button type="button" id="practice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
+                60 BPM 跟弹
+              </button>
+            </div>
+          </div>
+          <p id="playError" role="status" hidden>视频暂时无法播放，请重试或<a href="./media/canon-01.mp4">直接打开视频</a>。</p>
+        </div>
+        <div class="resources">
+          <a href="./media/score.png" download="GuitarFret-01-卡农六线谱.png">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            下载配套六线谱
+          </a>
+          <a href="../learn/2026-12-12/">D 和弦课堂练习 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <section class="chapters" aria-labelledby="chapterTitle">
+        <div class="chapter-head">
+          <h2 id="chapterTitle">本集章节</h2>
+          <span id="duration"></span>
+        </div>
+        <ol id="list"></ol>
+      </section>
+    </div>
+  </main>
+  <footer>经老师本人授权，讲解使用 AI 克隆的老师音色，内容根据课堂重新编写。琶音示范保留课堂原声。</footer>
+  <script>
+    // Chapter starts in seconds. The next start (or video duration) is the loop boundary.
+    const chapters = [
+      { start: 0.000, id: "intro", title: "旋律和伴奏有什么不同" },
+      { start: 30.433, id: "demo", title: "老师示范琶音" },
+      { start: 43.867, id: "triad", title: "D 大调的 1、3、5" },
+      { start: 56.500, id: "caged", title: "CAGED 的 A 型怎样变成 D 和弦" },
+      { start: 84.633, id: "notes", title: "左手只按三个音" },
+      { start: 102.433, id: "rhythm", title: "右手的四拍" },
+      { start: 120.467, id: "practice", title: "60 BPM 跟弹两遍" },
+      { start: 136.333, id: "canon", title: "卡农四小节简编" },
+      { start: 161.000, id: "review", title: "自己练第一小节" }
+    ];
+    const player = document.getElementById("player");
+    const loop = document.getElementById("loop");
+    const list = document.getElementById("list");
+    const playError = document.getElementById("playError");
+    let active = -1;
+    let repeating = false;
+    let pending = null;
+    let frame = 0;
+
+    function clock(seconds) {
+      const s = Math.floor(seconds);
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+    const buttons = chapters.map((chapter, index) => {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      const time = document.createElement("time");
+      button.type = "button";
+      time.dateTime = "PT" + chapter.start + "S";
+      time.textContent = clock(chapter.start);
+      button.append(time, chapter.title);
+      button.addEventListener("click", () => jump(index));
+      row.append(button);
+      list.append(row);
+      return button;
+    });
+    function show(index) {
+      if (active === index) return;
+      if (active >= 0) buttons[active].removeAttribute("aria-current");
+      active = index;
+      buttons[index].setAttribute("aria-current", "step");
+      document.getElementById("part").textContent = String(index + 1).padStart(2, "0");
+      document.getElementById("current").textContent = chapters[index].title;
+    }
+    function play() {
+      playError.hidden = true;
+      player.play().catch(error => {
+        if (error.name !== "AbortError") playError.hidden = false;
+      });
+    }
+    function seekChapter(index) {
+      show(index);
+      if (player.readyState < 1) pending = index;
+      else player.currentTime = chapters[index].start;
+    }
+    function jump(index) {
+      seekChapter(index);
+      play();
+      const rect = player.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        player.parentElement.scrollIntoView({ block: "start" });
+      }
+    }
+    function sync() {
+      if (pending !== null || player.seeking) return;
+      const position = player.currentTime;
+      const end = chapters[active + 1]?.start ?? player.duration;
+      if (repeating && !player.paused && position >= end) {
+        player.currentTime = chapters[active].start;
+        return;
+      }
+      let index = 0;
+      while (index + 1 < chapters.length && position + 0.0005 >= chapters[index + 1].start) index++;
+      show(index);
+    }
+    function watchLoop() {
+      cancelAnimationFrame(frame);
+      if (!repeating || player.paused) return;
+      sync();
+      frame = requestAnimationFrame(watchLoop);
+    }
+    function updateDuration() {
+      if (Number.isFinite(player.duration)) document.getElementById("duration").textContent = clock(player.duration);
+    }
+    loop.addEventListener("click", () => {
+      repeating = !repeating;
+      loop.setAttribute("aria-pressed", String(repeating));
+      loop.querySelector("span").textContent = repeating ? "取消循环" : "循环本段";
+      if (repeating) jump(active);
+      watchLoop();
+    });
+    document.getElementById("practice").addEventListener("click", () => {
+      jump(chapters.findIndex(chapter => chapter.id === "practice"));
+    });
+    player.addEventListener("loadedmetadata", () => {
+      if (pending !== null) {
+        player.currentTime = chapters[pending].start;
+        pending = null;
+      }
+      updateDuration();
+    });
+    player.addEventListener("durationchange", updateDuration);
+    player.addEventListener("timeupdate", sync);
+    player.addEventListener("seeked", sync);
+    player.addEventListener("play", watchLoop);
+    player.addEventListener("ended", () => {
+      if (repeating) jump(active);
+    });
+    player.addEventListener("error", () => { playError.hidden = false; });
+    // Direct links such as ?chapter=caged cue the player without autoplay.
+    const chapterId = new URLSearchParams(location.search).get("chapter");
+    const initial = chapters.findIndex(chapter => chapter.id === chapterId);
+    if (initial > 0) seekChapter(initial);
+    else show(0);
+    updateDuration();
+    if (player.error) playError.hidden = false;
+  </script>
+</body>
+</html>
