@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f0">
+<title>从音阶到和弦 · GuitarFret 乐理先导</title>
+<meta name="description" content="从十二个半音看自然大调，听七个顺阶三和弦。按《卡农》夹二品的弹法，对照 C 调指法和 D 调实响，听一弦空弦怎样变成三音、五音和根音。">
+<link rel="icon" href="../../icons/icon-192.png">
+<style>
+:root{color-scheme:light;--paper:#f8f7f0;--ink:#143b36;--green:#096452;--muted:#526e65;--line:#d5dfd5;--dark:#0d3333;--gold:#ffc573;--mint:#76e5c3;--blue:#bbcaff;--white:#fffefa;--a:#8a480b;--b:#096253;--c:#3857a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,nav,footer{width:min(1060px,92%);margin:auto}
+h1,h2,h3,p,figure{margin:0;text-wrap:pretty}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+button,a.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;line-height:1.3;font-weight:600;cursor:pointer;min-height:44px;padding:9px 17px;background:transparent;text-decoration:none;border:1px solid #b2c9bf;border-radius:50px;color:var(--green);touch-action:manipulation}
+:focus-visible{outline:3px solid #dc7720;outline-offset:3px}
+button:hover,a.act:hover{background:#e0ede6}
+button[aria-pressed=true],button.on,a.filled,button.primary,.dark button.on{background:var(--green);color:white;border-color:var(--green)}
+button.play:before{content:"";border:6px solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor;flex-shrink:0}
+button.play.playing:before{border:5px solid currentColor;border-radius:1px}
+nav,header,.row,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{height:76px;border-bottom:1px solid var(--line)}
+nav .mark{display:flex;align-items:center;gap:10px;font-weight:780;font-size:20px;letter-spacing:-.6px;text-decoration:none;color:var(--ink)}
+.bars{display:flex;align-items:center;gap:3px;transform:rotate(15deg)}
+.bars i{width:3px;background:var(--green);border-radius:6px;height:var(--h)}
+nav .links{display:flex;align-items:center;gap:21px;font-size:15px;font-weight:600}
+nav .links a{text-decoration:none}
+header{margin:35px 0 22px;align-items:flex-end}
+h1{font-size:clamp(31px,4vw,46px);letter-spacing:-.04em;font-weight:750;line-height:1.28;margin-bottom:10px}
+.eyebrow,.num{font-weight:680;font-size:14px;letter-spacing:.12em;color:var(--green)}
+.eyebrow{margin-bottom:9px}
+header p,.explain,.hint,figcaption{color:var(--muted)}
+.mode{text-align:center}
+.mode div{display:inline-flex;border:1px solid #c5d3c8;border-radius:60px;padding:3px;background:var(--white)}
+.mode button{border:none;font-size:15px;min-height:40px}
+.mode p{font-size:13px;margin-top:5px}
+.dark{position:relative;color:#fff9e9;background:radial-gradient(ellipse at 85% 0,#20564c 0,var(--dark) 66%);border-radius:23px;padding:28px 33px 24px;box-shadow:0 10px 22px #152f1e0b}
+.dark .num{color:var(--mint)}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.35;letter-spacing:-.02em}
+h2 .num{margin-right:13px;vertical-align:middle;font-size:17px;font-family:Georgia,serif;font-style:italic}
+.dark p{color:#c0d7cf}
+.dark button{color:#fff9ea;border-color:#698e83}
+.dark button:hover,.dark button.playing{background:#285b53}
+.row{gap:10px;justify-content:flex-start}
+#scale{margin:22px 17px 10px;height:177px;position:relative}
+#scale:before,.ruler:before{content:"";position:absolute;inset:92px 0 auto;height:2px;background:#83b7a77a}
+#scale .degree{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:5px;width:55px}
+#scale .degree strong,.labels b{font:500 19px/1.4 Georgia,serif;color:#dcf7ef}
+#scale .pitch{position:absolute;top:56px;transform:translateX(-50%);border:0;padding:0;border-radius:0;min-width:0;height:78px;display:flex;align-items:center;justify-content:center}
+#scale .pitch:hover{background:none}
+.pitch span,.token{font:600 23px/1 Georgia,serif;display:grid;place-items:center;width:52px;height:52px;color:#123b36;background:#d6e4d9;border-radius:50%;transition:transform .14s}
+.pitch[aria-pressed=true]{background:none}
+#scale .pitch[aria-pressed=true] span,.pitch.hit span{background:var(--gold);box-shadow:0 0 0 5px #ffc57340}
+.pitch.hit span,.pitch:hover span,.hit .token{transform:scale(1.12)}
+.degree small{font-size:13px;white-space:nowrap;color:#c2d6d0}
+#scale .tick,.ruler .tick{width:1px;height:16px;background:#85aea3;position:absolute;top:85px}
+#scale .gap{top:34px;position:absolute;font-size:14px;font-weight:600;text-align:center;color:#b6d7cd;white-space:nowrap}
+#scale .gap.half{color:var(--gold)}
+#scale .gap:after{content:"";display:block;border:1px solid currentColor;border-bottom:0;height:6px;border-radius:5px 5px 0 0;margin:0 4px;opacity:.72}
+#scale .unit{position:absolute;top:133px;transform:translateX(-50%);font:15px/1.4 ui-monospace,monospace;color:#adc6bd}
+#scale .unit.chosen{color:var(--gold);font-weight:700}
+#scale .beam{position:absolute;top:159px;height:8px;border:1.5px solid var(--gold);border-top:0;border-radius:0 0 3px 3px;transition:width .2s}
+#interval{font-size:19px;font-weight:600}
+#interval em{font-style:normal;color:var(--gold)}
+.intervalFoot{border-top:1px solid #ffffff30;padding-top:17px}
+.intervalFoot p,.hint,figcaption{font-size:14px}
+#stack,#common{padding:36px 0 31px;border-bottom:1px solid var(--line)}
+.explain{margin:8px 0 18px}
+#choices{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+#choices button{border:1px solid var(--line);flex-direction:column;gap:4px;padding:12px 0 11px;border-radius:12px;color:var(--ink);background:var(--white)}
+#choices b{font:600 24px/1.1 Georgia,serif}
+#choices span{font-size:13px;color:var(--muted);font-weight:500}
+#choices button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#choices button[aria-pressed=true] span{color:#dbf5e5}
+#choices button:not([aria-pressed=true]):hover{border-color:var(--green)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:24px 30px}
+#triad{display:grid;grid-template-columns:1fr minmax(246px,31%);gap:34px;align-items:center}
+#triad h3{font-size:22px;line-height:1.3}
+#triad h3 b{font:600 30px Georgia,serif;margin-right:9px;color:var(--green)}
+#triad p{margin-top:10px}
+#triad .desc{border-left:1px solid var(--line);padding:10px 0 10px 24px}
+.ruler{height:224px;position:relative;margin:0 31px}
+.ruler:before{top:96px;background:#b9cbc0}
+.ruler .tick{top:89px;background:#b9cbc0}
+.ruler .mark{position:absolute;top:65px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px}
+.mark .token{width:62px;height:62px;color:var(--ink);font-size:26px}
+.mark.ghost{top:81px}
+.ghost .token{width:31px;height:31px;font:16px Georgia,serif;background:#e7eee9;color:#6f847e}
+.mark small{font-size:15px;white-space:nowrap}
+.mark em{font-style:normal;font-size:14px;color:var(--muted);white-space:nowrap}
+.segment{position:absolute;top:4px;text-align:center;font-weight:600;font-size:15px}
+.segment:after{content:"";display:block;border:1.5px solid currentColor;border-bottom:0;height:18px;border-radius:9px 9px 0 0;margin:5px 2px 0}
+.segment.total{top:190px;width:100%;color:var(--muted);font-weight:500;font-size:14px}
+.segment.total:after{display:none}
+.segment.total:before{content:"";display:block;height:7px;border:1px solid #a5bab4;border-top:0;margin-bottom:3px}
+.note-a{background:var(--gold)}.note-b{background:var(--mint)}.note-c{background:var(--blue)}
+.triadFoot{margin-top:16px;padding-top:17px;border-top:1px solid var(--line)}
+#grips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#grips figure{min-width:0;text-align:center;padding:20px 8px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+#grips .hit{box-shadow:inset 0 0 0 2px var(--green)}
+#grips h3{font:600 29px/1.3 Georgia,serif}
+#grips .diagram{width:100%;max-width:270px;margin:6px auto 4px;display:block}
+#grips .role{display:inline-block;border-radius:6px;color:#122f2e;padding:1px 9px;font-weight:650}
+#grips figcaption{color:var(--ink);font-size:16px}
+.hint{margin-top:10px}
+#common .spread{margin-bottom:18px}
+#common .explain{max-width:735px;margin-bottom:0}
+#quiz{padding:28px 0}
+#quiz p{margin:10px 0}
+#quiz button[aria-pressed=true]{background:#dcece3;border-color:#689e87;color:var(--ink)}
+#feedback{color:var(--green);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 48px}
+@media(max-width:820px){
+ #triad{grid-template-columns:1fr;gap:16px}
+ #triad .desc{border:none;border-top:1px solid var(--line);padding:14px 0 0}
+ .dark{padding:23px 20px}
+ .pitch span{width:40px;height:40px;font-size:19px}
+ #grips{gap:7px}
+ #grips figcaption{font-size:14px}
+ #grips .role{padding:2px 5px}
+ .panel{padding:20px}
+}
+@media(max-width:600px){
+ nav{height:62px}nav .mark{font-size:17px;gap:7px}nav .links{gap:12px;font-size:14px}
+ main,nav,footer{width:93%}body{font-size:15px}header{margin:23px 0 17px}
+ .mode{display:flex;gap:4px 10px;align-items:center;text-align:left;flex-wrap:wrap}
+ .mode button{padding:6px 12px;font-size:14px}
+ .mode p{margin-top:0}
+ .dark{padding:18px 13px;border-radius:17px}
+ #scale{margin:16px 12px 6px;height:151px}
+ #scale .pitch{top:42px;height:65px}
+ #scale:before{top:74px}
+ #scale .tick{top:67px}
+ #scale .unit{top:105px;font-size:12px}
+ #scale .beam{top:128px}
+ #scale .gap{top:26px;font-size:12px}
+ #scale .gap:after{margin:0 3px}
+ .pitch span{width:clamp(18px,5.97vw,35px);height:clamp(18px,5.97vw,35px);font-size:clamp(13px,3.6vw,17px)}
+ #scale .pitch[aria-pressed=true] span,.pitch.hit span{box-shadow:0 0 0 2px #ffc57335}
+ #scale .degree strong{font-size:16px}
+ .degree small{display:none}
+ #interval{font-size:16px}
+ .intervalFoot{padding-top:12px}
+ button,a.act{padding:8px 12px;font-size:14px}
+ h2 .num{margin-right:6px;font-size:16px}
+ #choices{gap:4px}
+ #choices button{border-radius:8px;padding:9px 0}
+ #choices b{font-size:clamp(14px,3.9vw,21px)}
+ #choices span{font-size:12px}
+ .panel{padding:16px 13px}
+ #triad{gap:9px}
+ .ruler{margin:0 23px;height:198px}
+ .mark .token{width:46px;height:46px;font-size:21px}
+ .ruler .mark{top:63px}.ruler .mark.ghost{top:74px}
+ .ghost .token{width:25px;height:25px;font-size:14px}
+ .ruler:before{top:86px}.ruler .tick{top:79px}
+ .segment{font-size:13px}.segment.total{top:163px}
+ .mark small,.mark em{font-size:13px}
+ #grips figure{padding:12px 1px;border-radius:11px}
+ #grips h3{font-size:22px}
+ #grips figcaption{font-size:13px}
+ #grips .role{display:block;width:fit-content;margin:3px auto 0}
+ #stack,#common{padding:24px 0}
+}
+#zoom{display:none}
+details{margin-top:14px;border-bottom:0}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:9px 0}
+.more{padding:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.more article{border-left:3px solid #abbfb6;padding:0 16px}
+.more b{font:600 21px Georgia,serif}
+.more mark{background:#ffe0ae;color:var(--ink);padding:1px 4px;border-radius:4px}
+.more p{color:var(--muted);margin:8px 0 13px;font-size:15px}
+@media(max-width:700px){
+ .more{grid-template-columns:1fr;gap:25px}
+ #zoom{display:inline-flex}
+ #grips.large{grid-template-columns:1fr}
+ #grips.large .role{display:inline-block;margin-left:6px}
+ #grips.large figcaption{font-size:16px}
+}
+@media(max-width:372px){
+ .mark .token{width:38px;height:38px;font-size:19px}
+ .ghost .token{width:20px;height:20px;font-size:13px}
+ .ruler .mark{top:67px}
+ .ruler .mark.ghost{top:76px}
+ .mark small{margin-top:4px}
+ #scale .degree strong{font-size:14px}
+ #scale .pitch span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="课程导航">
+  <a class="mark" href="../../"><span class="bars" aria-hidden="true"><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:25px"></i><i style="--h:20px"></i><i style="--h:13px"></i></span>GuitarFret</a>
+  <div class="links"><a href="../media/capo-00.pdf">图解 PDF</a><a href="../?ep=00">看先导课 ↗</a></div>
+</nav>
+<main>
+<header>
+  <div><div class="eyebrow">《卡农》　/　乐理先导</div>
+  <h1>音阶怎么变成和弦？</h1>
+  <p>先数两个音隔几品，再听三个音怎么叠成和弦。</p></div>
+  <div class="mode"><div role="group" aria-label="图中音名"><button id="shape" aria-pressed="true">C 调指法</button><button id="sound" aria-pressed="false">D 调实响</button></div>
+  <p>夹二品试听，切换只改变音名</p></div>
+</header>
+<section class="dark" aria-labelledby="hScale">
+  <div class="spread"><h2 id="hScale"><span class="num">01</span>把自然大调铺在一根弦上</h2>
+  <button class="play" id="playScale">听上行音阶</button></div>
+  <p class="hint">音程就是两个音之间的距离。上排数音级，下排量半音。同弦升一品是半音，升两品是全音。</p>
+  <div id="scale" role="group" aria-label="自然大调半音尺，点音名听对应的音"></div>
+  <div class="spread intervalFoot">
+    <div><div id="interval" aria-live="polite"></div>
+    <p id="reason"></p></div>
+    <button class="play" id="playPair">听这两个音</button>
+  </div>
+</section>
+<section id="stack" aria-labelledby="hStack">
+  <h2 id="hStack"><span class="num">02</span>隔一个音取一个，叠出三和弦</h2>
+  <p class="explain">任选一个起点当根音。在音阶里跳过下一个音，取到三音。再跳过一个，取到五音。数到 7 以后接高音 1，↑ 表示高八度。</p>
+  <div id="choices" role="group" aria-label="选择顺阶三和弦"></div>
+  <div class="panel">
+    <div id="triad">
+      <div class="ruler" id="chordMap" role="img"></div>
+      <div class="desc" aria-live="polite"><h3 id="chordName"></h3><p id="chordNotes"></p><p class="hint" id="chordSteps"></p></div>
+    </div>
+    <div class="spread triadFoot"><div class="row"><button class="play" id="broken">逐个听</button><button class="play primary" id="together">合起来听</button></div>
+      <span class="hint">点上排和弦切换，灰色小圆点是跳过的音。</span>
+    </div>
+  </div>
+  <details>
+    <summary>谱上的 Gsus4 和 C9 又是怎么来的？</summary>
+    <div class="more">
+      <article><h3 id="susName"></h3><p id="sus"></p><button class="play" id="playSus">听挂四回到大三和弦</button></article>
+      <article><h3 id="ninthName"></h3><p id="ninth"></p><button class="play" id="playNinth">听三和弦再听属九和弦</button></article>
+    </div>
+  </details>
+</section>
+<section id="common" aria-labelledby="hCommon">
+  <div class="spread"><div><h2 id="hCommon"><span class="num">03</span>同一根空弦，三种身份</h2>
+    <p class="explain" id="shared"></p></div>
+    <div class="row"><button class="play primary" id="compare">听空弦和三个和弦</button><button id="zoom" aria-expanded="false" aria-controls="grips">放大指法</button></div></div>
+  <div id="grips"></div>
+  <p class="hint">图从左到右是六弦到一弦。× 表示这根弦不弹，夹子上方的圆点表示空弦。金色是根音，绿色是三音，蓝色是五音。</p>
+  <p class="hint" id="caged"></p>
+</section>
+<section id="quiz" aria-labelledby="hQuiz">
+  <h2 id="hQuiz"><span class="num">04</span>换个音试试</h2>
+  <p id="question"></p>
+  <div class="row" role="group" aria-label="选择答案"><button data-answer="0">根音</button><button data-answer="1">三音</button><button data-answer="2">五音</button><button class="play" id="hearQuiz">听提示</button></div>
+  <p id="feedback" aria-live="polite"></p>
+</section>
+<div role="alert" id="error"></div>
+</main>
+<footer><a href="../?ep=00">回到乐理先导课</a><a href="../?ep=01" class="act filled">第 1 集 · 对着谱弹 →</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const notes=[['C','D','E','F','G','A','B'],['D','E','F♯','G','A','B','C♯']];
+const semis=[0,2,4,5,7,9,11], intervals=['纯一度（同度）','大二度','大三度','纯四度','纯五度','大六度','大七度','纯八度'];
+const kinds=['大','小','小','大','大','小','减'], roman=['I','ii','iii','IV','V','vi','vii°'];
+const roles=['根音','三音','五音'], colors=['#ffc573','#76e5c3','#bbcaff'];
+const offset=i=>semis[i%7]+12*Math.floor(i/7);
+const name=i=>notes[mode][i%7];
+const degree=i=>(i>=7?'高':'')+(i%7+1);
+const symbol=i=>name(i)+({大:'',小:'m',减:'°'})[kinds[i]];
+const triad=i=>[i,i+2,i+4], pitch=i=>50+offset(i);
+const gripData=[
+  {index:0,frets:[-1,3,2,0,1,0]},
+  {index:5,frets:[-1,0,2,2,1,0]},
+  {index:2,frets:[0,2,2,0,0,0]}
+];
+const tuning=[42,47,52,57,61,66];
+const gripNotes=grip=>grip.frets.map((f,i)=>f<0?null:tuning[i]+f);
+let mode=0, choice=0, target=2, ctx, master, session=0, timers=[];
+function clearHit(){document.querySelectorAll('.hit').forEach(el=>el.classList.remove('hit'))}
+function stop(){
+  ++session;
+  timers.forEach(clearTimeout); timers=[]; clearHit();
+  document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'));
+  if(master){master.gain.setTargetAtTime(.0001,ctx.currentTime,.009);master=null}
+}
+// A short plucked-string envelope, with fixed pitch in both notation modes.
+function pluck(midi,when,duration,velocity){
+  const f=440*2**((midi-69)/12);
+  [1,.45,.23,.12,.075,.053,.028].forEach((vol,n)=>{
+    const oscillator=ctx.createOscillator(), gain=ctx.createGain();
+    oscillator.frequency.value=f*(n+1)*Math.sqrt(1+.00008*n*n);
+    const peak=vol*.16*velocity;
+    gain.gain.setValueAtTime(.0001,when);
+    gain.gain.linearRampToValueAtTime(peak,when+.006);
+    gain.gain.exponentialRampToValueAtTime(peak*.54,when+.1);
+    gain.gain.exponentialRampToValueAtTime(.0001,when+duration/(1+.21*n));
+    oscillator.connect(gain).connect(master);
+    oscillator.start(when);oscillator.stop(when+duration+.03);
+  })
+}
+async function play(button,groups,step,selector){
+  const wasPlaying=button.classList.contains('playing');stop();
+  if(wasPlaying&&button.classList.contains('play'))return;
+  const current=session;
+  try{
+    if(!ctx) ctx=new(window.AudioContext||window.webkitAudioContext)();
+    await ctx.resume();
+    if(current!==session)return;
+    master=ctx.createGain();master.connect(ctx.destination);
+    $('error').textContent='';
+    const start=ctx.currentTime+.035;
+    button.classList.add('playing');
+    groups.forEach((group,i)=>{
+      const t=i*step;
+      const span=i===groups.length-1?2.3:Math.min(2.3,step*2.1);
+      group.forEach((m,j)=>pluck(m,start+t+.011*j,span,(j===group.length-1?1.18:.9)/Math.sqrt(group.length)));
+      timers.push(setTimeout(()=>{
+        if(current!==session)return;
+        clearHit();const sel=selector(i);
+        if(sel)document.querySelectorAll(sel).forEach(el=>el.classList.add('hit'));
+      },35+1000*t));
+    });
+    timers.push(setTimeout(()=>{if(current===session){clearHit();button.classList.remove('playing')}},1000*((groups.length-1)*step+1.25)));
+  }catch(e){stop();$('error').textContent='当前浏览器暂时无法播放声音。上方的先导课里也有相同的示范。'}
+}
+function setIntervalNote(i){
+  target=i;
+  document.querySelectorAll('#scale .pitch').forEach((b,k)=>b.setAttribute('aria-pressed',k===target));
+  document.querySelectorAll('#scale .unit').forEach((b,k)=>b.classList.toggle('chosen',k===offset(i)||!k));
+  $('beam').style.width=offset(i)/12*100+'%';
+  $('beam').hidden=!i;
+  $('interval').innerHTML=`${name(0)} → ${name(i)}　<em>${intervals[i]}</em> · ${offset(i)} 个半音`;
+  $('reason').textContent=`从 1 数到 ${degree(i)}，首尾都算，共 ${i+1} 个音。点音名试试。`;
+}
+function drawScale(){
+  let html='<div class="beam" id="beam"></div>';
+  for(let j=0;j<=12;j++){
+    const x=j/12*100;
+    html+=`<i class="tick" style="left:${x}%"></i><span aria-hidden="true" class="unit" style="left:${x}%">${j}</span>`;
+  }
+  for(let i=0;i<8;i++){
+    const x=offset(i)/12*100,d=offset(i+1)-offset(i);
+    html+=`<div class="degree" style="left:${x}%"><strong>${degree(i)}</strong></div>`;
+    if(i<7)html+=`<span class="gap ${d===1?'half':''}" style="left:${x}%;width:${d/12*100}%">${d===1?'半':'全'}</span>`;
+    html+=`<button class="pitch" id="s${i}" aria-label="${name(i)}，${degree(i)}，距主音 ${offset(i)} 个半音，${intervals[i]}" style="left:${x}%;width:min(${(i===2||i===3||i>=6)?8.3:15}%,64px)"><span>${name(i)}</span></button>`;
+  }
+  $('scale').innerHTML=html;
+  for(let i=0;i<8;i++)$('s'+i).onclick=()=>{setIntervalNote(i);play($('s'+i),[[pitch(i)]],.6,()=>'#s'+i)};
+  setIntervalNote(target);
+}
+function drawChoices(){
+  $('choices').innerHTML=kinds.map((kind,i)=>`<button aria-label="${i+1} 级，${symbol(i)}，${kind}三和弦"><b>${symbol(i)}</b><span>${i+1} · ${kind}</span></button>`).join('');
+  Array.from($('choices').children).forEach((b,i)=>b.onclick=()=>{stop();choice=i;drawChord()});
+}
+function drawChord(){
+  const i=choice, three=triad(i), [r,t,f]=three.map(offset), spans=[t-r,f-t];
+  Array.from($('choices').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  let html='';
+  for(let j=0;j<=f-r;j++)html+=`<i class="tick" style="left:${j/(f-r)*100}%"></i>`;
+  const percent=j=>100*(offset(i+j)-r)/(f-r);
+  for(let j=0;j<5;j++){
+    const k=i+j, n=j/2;
+    html+=`<div class="mark ${j%2?'ghost':''}" id="t${j}" style="left:${percent(j)}%"><span class="token" style="background:${colors[n]||'#e7eee9'}">${name(k)}</span>${j%2?'':`<small>${roles[n]}</small><em>${k%7+1} 级${k>=7?" ↑":""}</em>`}</div>`;
+  }
+  spans.forEach((d,j)=>html+=`<div class="segment" style="left:${percent(j*2)}%;width:${100*d/(f-r)}%">${d===4?'大':'小'}三度 · ${d} 半音</div>`);
+  const total=`${f-r===7?'纯':'减'}五度 · ${f-r} 个半音`;
+  $('chordMap').innerHTML=html+`<div class="segment total">${total}</div>`;
+  $('chordMap').setAttribute('aria-label',three.map((k,p)=>roles[p]+name(k)+'，'+degree(k)+'级').join('，')+'。相邻各隔 '+spans.join('、')+' 个半音。根音到五音是'+total);
+  $('chordName').innerHTML=`<b>${symbol(i)}</b>${kinds[i]}三和弦`;
+  $('chordNotes').textContent=`第 ${i+1} 级和弦（${roman[i]}）取 ${three.map(degree).join('、')}，即 ${three.map(name).join('、')}。从 ${name(i)} 开始数，它们分别是根音、三音和五音。`;
+  $('chordSteps').textContent=`${spans.join(' + ')} = ${f-r} 个半音。${['大三度在下，小三度在上。','小三度在下，大三度在上。','两段都是小三度。° 表示减。'][kinds[i]==='大'?0:kinds[i]==='小'?1:2]}`;
+}
+function diagram(g){
+  const sounds=gripNotes(g);
+  let svg=`<svg class="diagram" viewBox="0 0 230 185" role="img" aria-label="${symbol(g.index)}，从六弦到一弦相对品位 ${g.frets.map(n=>n<0?'不弹':n).join('，')}"><rect x="189" y="1" width="36" height="181" rx="16" fill="#eceadd"/>`;
+  for(let i=0;i<=3;i++)svg+=`<path d="M22 ${46+35*i}h185" stroke="${i?'#9eaea4':'#244f44'}" stroke-width="${i?1.5:6}"/>`;
+  sounds.forEach((m,j)=>{
+    const x=22+37*j, y=g.frets[j]===0?21:46+(g.frets[j]-.5)*35;
+    svg+=`<path d="M${x} 46v105" stroke="#758d81" stroke-width="${2.7-.28*j}"/>`;
+    if(!m){svg+=' <text x="22" y="27" font-size="24" fill="#687d71" text-anchor="middle">×</text>';return}
+    const k=semis.indexOf((m-50+12)%12), role=triad(g.index).findIndex(n=>n%7===k);
+    svg+=`<circle cx="${x}" cy="${y}" r="14" fill="${colors[role]}"/><text x="${x}" y="${y+6}" fill="#17322e" font-weight="650" text-anchor="middle" font-size="17">${g.frets[j]}</text><text x="${x}" y="175" fill="#193e33" text-anchor="middle" font-size="18" font-family="Georgia,serif">${name(k)}</text>`;
+  });
+  return svg+'</svg>';
+}
+function drawGrips(){
+  $('shared').textContent=`拿起琴，夹二品，先拨最细的一弦，再依次弹下面三个和弦。听最上面的 ${name(2)}。它一直是 ${name(0)} 大调的第 3 级，换了根音，它在和弦里的身份就跟着变了。`;
+  $('grips').innerHTML=gripData.map((g,i)=>{
+    const j=[1,2,0][i];
+    return `<figure id="g${i}"><h3>${symbol(g.index)}</h3>${diagram(g)}<figcaption>${name(2)} 是<span class="role note-${'abc'[j]}">${roles[j]}</span></figcaption></figure>`;
+  }).join('');
+  $('caged').textContent=`留意左图，${name(0)} 和 ${name(2)} 都重复出现了。用 CAGED 换把位时，先找根音，再认出它周围的三音、五音。同一个和弦可以有多种按法。以上是和弦音实验，回到《卡农》时仍按谱面选弦。`;
+  $('question').textContent=`${name(0)} 是 ${name(0)} 大调的主音。弹到 ${symbol(5)} 时，它是这个和弦里的什么音？`;
+  $('feedback').textContent='';
+  document.querySelectorAll('[data-answer]').forEach(b=>b.setAttribute('aria-pressed',false));
+}
+function extra(){
+  const g=name(4), b=name(6), c=name(0), d=name(1), flat=mode?'C♮':'B♭';
+  $('susName').innerHTML=`<b>${g}sus4</b>　${g}　<mark>${c}</mark>　${d}`;
+  $('sus').textContent=`以 ${g} 为根音，把三音 ${b} 换成四音 ${c}，其余两音留住。听 ${c} 下行半音回到 ${b}，和弦就从 ${g}sus4 回到 ${g}。这里的 4 是从 ${g} 数的。`;
+  $('ninthName').innerHTML=`<b>${c}9</b>　${c}　${name(2)}　${g}　<mark>${flat}　${d}</mark>`;
+  $('ninth').textContent=`在 ${c} 大三和弦上加小七度 ${flat} 和九度 ${d}。九度就是高八度的二度。${flat} 来自调外，把本调第 7 级 ${b} 降半音就得到它。这里听的是完整构成音，谱上可以省去五音。`;
+}
+$('zoom').onclick=()=>{
+  const big=$('grips').classList.toggle('large');
+  $('zoom').setAttribute('aria-expanded',big);
+  $('zoom').textContent=big?'并排对照':'放大指法';
+};
+$('playSus').onclick=e=>play(e.currentTarget,[[57,62,64],[57,61,64]],1.25,()=>null);
+$('playNinth').onclick=e=>play(e.currentTarget,[[50,54,57],[50,54,57,60,64]],1.45,()=>null);
+function render(m){
+  stop();mode=m;
+  $('shape').setAttribute('aria-pressed',m===0);$('sound').setAttribute('aria-pressed',m===1);
+  drawScale();drawChoices();drawChord();drawGrips();extra();
+}
+$('shape').onclick=()=>render(0);$('sound').onclick=()=>render(1);
+$('playScale').onclick=e=>play(e.currentTarget,Array.from({length:8},(_,i)=>[pitch(i)]),.47,i=>'#s'+i);
+$('playPair').onclick=e=>play(e.currentTarget,[[pitch(0)],[pitch(target)]],.73,i=>i?'#s'+target:'#s0');
+$('broken').onclick=e=>play(e.currentTarget,triad(choice).map(i=>[pitch(i)]),.63,i=>'#t'+i*2);
+$('together').onclick=e=>play(e.currentTarget,[triad(choice).map(pitch)],.7,()=>'#chordMap .mark:not(.ghost)');
+$('compare').onclick=e=>play(e.currentTarget,[[66],...gripData.map(g=>gripNotes(g).filter(Boolean))],1.38,i=>i?'#g'+(i-1):'#grips figure');
+$('hearQuiz').onclick=e=>play(e.currentTarget,triad(5).map(i=>[pitch(i)]),.62,()=>null);
+document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-answer]').forEach(a=>a.setAttribute('aria-pressed',a===b));
+  $('feedback').textContent=(b.dataset.answer==='1'?'对了！':'从和弦的根音再数一次。')+`${symbol(5)} 的根、三、五音依次是 ${triad(5).map(name).join('、')}，所以 ${name(0)} 是三音。`;
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render(0);
+</script>
+</body>
+</html>

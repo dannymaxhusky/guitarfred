@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="GuitarFret《卡农》Track 92 吉他视频课。夹 2 品，用 C 指法弹出 D 调。11 集分段示范、慢练、循环跟弹和每集六线谱。">
+  <meta name="description" content="GuitarFret《卡农》Track 92 吉他视频课。先用互动图解听懂音阶与和弦，再跟 11 集正课分段练琴。夹 2 品，用 C 指法弹出 D 调。">
   <link rel="icon" href="../icons/icon-192.png">
   <title>《卡农》Track 92 · GuitarFret 吉他小课</title>
   <style>
@@ -50,6 +50,9 @@
     .heading { padding: 24px 0 20px; }
     .series { justify-content: flex-start; color: var(--pine); font-size: 14px; font-weight: 650; gap: 10px; }
     #seriesTag { letter-spacing: .09em; font-size: 12px; border-left: 1px solid #a6bdb6; padding-left: 10px; }
+    #primerLink { position: relative; min-height: 28px; padding: 3px 10px; gap: 5px; font-size: 13px; border-radius: 8px; background: #dcece5; }
+    #primerLink::after { content: ""; position: absolute; inset: -8px 0; }
+    #primerLink svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
     h1 { font-size: clamp(27px, 3vw, 38px); letter-spacing: -.03em; line-height: 1.35; margin-top: 5px; text-wrap: balance; }
     .paging {
       border: 1px solid var(--line); border-radius: 13px; padding: 3px; font-size: 14px; background: white;
@@ -102,6 +105,8 @@
     }
     .resources { padding-top: 10px; font-size: 15px; }
     .resources #download { font-weight: 650; }
+    #theory { border-radius: 10px; color: white; background: var(--pine); padding: 7px 15px; font-weight: 600; }
+    #theory:hover { background: #0a5042; }
     .more { margin-top: 20px; padding: 12px 0; gap: 5px 14px; border-block: 1px solid var(--line); align-items: baseline; }
     details { flex: 1 1 400px; }
     summary { color: var(--ink); font-weight: 600; cursor: pointer; padding: 11px 0; }
@@ -119,6 +124,8 @@
     .index-head button { width: 44px; border-radius: 50%; background: var(--paper); }
     .index-head h2 { font-size: 19px; }
     #episodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-top: 12px; }
+    #episodes .primer { grid-column: 1 / -1; }
+    #episodes .primer a:not([aria-current]) { background: #f9f4e9; }
     #episodes a {
       justify-content: flex-start; width: 100%; border-radius: 12px; padding: 13px 12px; color: var(--ink);
       gap: 12px; font-size: 15px; scroll-margin-top: 85px;
@@ -131,10 +138,15 @@
       .tools { flex-direction: column; align-items: stretch; }
       .actions button { flex: 1; }
     }
+    @media (max-width: 625px), (min-width: 881px) and (max-width: 1000px) {
+      .resources { display: grid; grid-template-columns: auto auto; justify-items: start; }
+      .resources a:nth-child(even) { justify-self: end; }
+      .resources #fullAudio[hidden] + a { grid-column: 1 / -1; justify-self: start; }
+    }
     @media (max-width: 880px) {
       .lesson { grid-template-columns: minmax(0, 1fr); gap: 11px; }
       .heading { gap: 12px; padding: 17px 0 14px; }
-      .resources { padding-top: 5px; }
+      .resources { padding-top: 9px; }
       .summary { padding: 15px 19px; }
       #goal { margin: 5px 0; font-size: 16px; }
       .more { margin-top: 15px; }
@@ -169,6 +181,9 @@
       .paging button, .actions button, .resources { font-size: 13px; }
       .actions svg, .paging #picker svg { display: none; }
       .resources svg { width: 15px; }
+      #theory { padding-inline: 11px; }
+      .series { gap: 7px; }
+      #seriesTag { padding-left: 7px; }
       #list button { gap: 7px; }
     }
   </style>
@@ -185,12 +200,18 @@
   <main hidden>
     <div class="heading">
       <div>
-        <p class="series"><span id="series"></span><span id="seriesTag"></span></p>
+        <p class="series">
+          <span id="series"></span><span id="seriesTag"></span>
+          <a id="primerLink" href="?ep=00" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg>
+            乐理先导课
+          </a>
+        </p>
         <h1></h1>
       </div>
       <div class="paging" role="group" aria-label="切换集数">
         <button type="button" id="prev">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>上一集
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>上一集</span>
         </button>
         <button type="button" id="picker" aria-haspopup="dialog" aria-controls="library">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>
@@ -222,6 +243,10 @@
           <p id="playError" role="status" hidden>视频暂时无法播放，请重试或<a>直接打开视频</a>。</p>
         </div>
         <div class="resources">
+          <a id="theory" href="./theory/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6m6 0h8M2 12h11m6 0h3M2 19h2m6 0h12"/><circle cx="11" cy="5" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="7" cy="19" r="3"/></svg>
+            互动图解
+          </a>
           <a id="download">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
             <span>下载本集六线谱</span>
@@ -292,7 +317,7 @@
     const library = $("#library");
     const practice = $("#practice");
     const loop = $("#loop");
-    let course = [], episode, active = -1, pending = null, repeating = false, frame = 0;
+    let course = [], primer, lessons = [], episode, active = -1, pending = null, repeating = false, frame = 0;
 
     function clock(seconds) {
       const s = Math.floor(seconds);
@@ -323,13 +348,18 @@
     }
 
     function fillLibrary() {
+      if (primer) {
+        $("#libraryTitle").textContent = "《卡农》先导课与 " + lessons.length + " 集正课";
+        episodeLink($("#primerLink"), primer);
+      }
       const rows = course.map(item => {
         const li = document.createElement("li");
         const link = document.createElement("a");
         const label = document.createElement("b");
         const title = document.createElement("span");
         const meta = document.createElement("small");
-        label.textContent = item === bonus ? "补充" : item.id;
+        if (item === primer) li.className = "primer";
+        label.textContent = item === bonus ? "补充" : item === primer ? "先导" : item.id;
         title.textContent = item.title;
         meta.textContent = (item === bonus ? "不夹变调夹 · " : "") + item.range + " · " + clock(item.duration);
         title.append(meta);
@@ -364,39 +394,44 @@
       episode = item;
       const pos = course.indexOf(item);
       const extra = item === bonus;
+      const intro = item === primer;
       const base = "./media/capo-" + item.id;
       const media = extra ? "./media/canon-01.mp4" : base + ".mp4";
       const practiceId = extra ? "practice" : (item.id === "10" || item.id === "11") ? "full" : "slow";
       const target = item.chapters.findIndex(ch => ch.id === practiceId);
       const part = Math.max(0, item.chapters.findIndex(ch => ch.id === chapterId));
 
-      document.title = item.title + " · " + (extra ? "卡农补充课" : "卡农 " + item.id) + " · GuitarFret";
-      $("#series").textContent = extra ? "吉他小课 · 补充课" : "卡农 · 第 " + item.id + " 集";
+      const series = extra ? "吉他小课 · 补充课" : intro ? "卡农 · 乐理先导课" : "卡农 · 第 " + item.id + " 集";
+      document.title = item.title + " · " + series + " · GuitarFret";
+      $("#series").textContent = series;
+      $("#primerLink").hidden = !primer || intro;
       $("#seriesTag").textContent = extra ? "不夹变调夹" : "TRACK 92";
       $("h1").textContent = item.title;
       $("#range").textContent = item.range;
       $("#tuning").textContent = extra ? "不夹变调夹" : "变调夹 2 品";
       $("#goal").textContent = item.goal;
-      $("#setup").textContent = extra ? "标准调弦 · D 调 · 4/4 拍 · 60 BPM" : "C 指法 · 实响 D 调 · 4/4 拍 · 目标 82 BPM";
+      $("#setup").textContent = extra ? "标准调弦 · D 调 · 4/4 拍 · 60 BPM" :
+        intro ? "C 指法 · 实响 D 调 · 1 弦空弦是 F♯" : "C 指法 · 实响 D 调 · 4/4 拍 · 目标 82 BPM";
       $("#duration").textContent = clock(item.duration);
       $("footer").textContent = "经老师本人授权，讲解使用 AI 克隆的老师音色。" +
-        (extra ? "本集根据课堂重新编写，琶音示范保留课堂原声。" : "琴声为按谱合成的示范音。");
+        (extra ? "本集根据课堂重新编写，琶音示范保留课堂原声。" : intro ? "本集用合成琴声示范音阶与和弦。" : "琴声为按谱合成的示范音。");
       $("details").hidden = extra;
       $("#fullAudio").hidden = extra;
       $("#alternative").textContent = extra ? "回到《卡农》夹 2 品课程 →" : "补充课 · 不夹变调夹的四小节简编 →";
-      episodeLink($("#alternative"), extra ? course[0] : bonus);
+      episodeLink($("#alternative"), extra ? lessons[0] || course[0] : bonus);
       $("#download").href = extra ? "./media/score.png" : base + ".pdf";
-      $("#download").download = "GuitarFret-卡农-" + (extra ? "四小节简编.png" : item.id + ".pdf");
-      $("#download span").textContent = extra ? "下载简编六线谱" : "下载本集六线谱 PDF";
+      $("#download").download = "GuitarFret-卡农-" + (extra ? "四小节简编.png" : intro ? "音阶与和弦图解.pdf" : item.id + ".pdf");
+      $("#download span").textContent = extra ? "下载简编六线谱" : intro ? "下载乐理图解 PDF" : "下载本集六线谱 PDF";
 
       $("#prev").disabled = pos === 0;
       $("#next").disabled = pos === course.length - 1;
-      $("#next span").textContent = course[pos + 1] === bonus ? "补充课" : "下一集";
-      $("#picker span").textContent = extra ? "选集 · 补充课" : "选集 " + item.id + " / " + (course.length - 1);
+      $("#prev span").textContent = primer && course[pos - 1] === primer ? "先导课" : "上一集";
+      $("#next span").textContent = course[pos + 1] === bonus ? "补充课" : intro ? "第 1 集" : "下一集";
+      $("#picker span").textContent = extra ? "选集 · 补充课" : intro ? "选集 · 先导课" : "选集 " + item.id + " / " + lessons.length;
       $("#episodes [aria-current]")?.removeAttribute("aria-current");
       $("#episodes").children[pos].firstElementChild.setAttribute("aria-current", "page");
       practice.hidden = target < 0;
-      $("#practice span").textContent = extra ? "60 BPM 跟弹" : practiceId === "full" ? "82 BPM 连弹" : "慢练";
+      $("#practice span").textContent = extra ? "60 BPM 跟弹" : intro ? "听辨练习" : practiceId === "full" ? "82 BPM 连弹" : "慢练";
       practice.onclick = () => jump(target);
 
       active = -1;
@@ -544,9 +579,13 @@
         $(".paging").hidden = true;
         $(".more").hidden = true;
       }
-      course = [...items, bonus];
+      primer = items.find(item => item.id === "00");
+      lessons = items.filter(item => item !== primer);
+      course = primer ? [primer, ...lessons, bonus] : [...lessons, bonus];
       fillLibrary();
-      selectEpisode(course.find(item => item.id === id) || course[0], chapter);
+      // Preserve pre-primer links to chapter IDs of the original first numbered lesson.
+      const oldFirst = !id && lessons[0]?.chapters.some(ch => ch.id === chapter);
+      selectEpisode(course.find(item => item.id === id) || (oldFirst ? lessons[0] : course[0]), chapter);
     }
     loadCourse();
   </script>
