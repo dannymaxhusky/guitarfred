@@ -1670,6 +1670,11 @@
       }
     }
 
+    @media (max-width: 480px) {
+      .lesson-links { gap: 5px; width: 100%; }
+      .lesson-links .lesson-link { flex: 1; padding-inline: 5px; }
+      html:not(:lang(zh)) .lesson-links .lesson-link { flex-basis: 44%; }
+    }
     @media (max-width: 360px) {
       html:not(:lang(zh)) .lesson-links { gap: 5px; }
       html:not(:lang(zh)) .lesson-link { padding-inline: 5px; }
@@ -1695,6 +1700,7 @@
             <a class="ghost lesson-link" id="lessonLink" href="./learn/2026-12-12/" hreflang="zh-CN">课堂练习</a>
             <a class="ghost lesson-link" id="videoLink" href="./videos/" hreflang="zh-CN">视频课</a>
             <a class="ghost lesson-link" id="theoryLink" href="./videos/theory/" hreflang="zh-CN">互动图解</a>
+            <a class="ghost lesson-link" id="friendsLink" href="./learn/ordinary-friends/" hreflang="zh-CN">普通朋友</a>
           </div>
           <label class="language-control" for="languageSelect">
             <select class="language-select" id="languageSelect" aria-label="选择语言">
@@ -1785,6 +1791,7 @@
         lesson: "课堂练习",
         videoLesson: "视频课",
         theory: "互动图解",
+        friendsSong: "普通朋友",
         fretPanelLabel: "可点按指板",
         fretTitle: "指板",
         fretDescription: "当前指法以每根弦一个音建模。",
@@ -1888,6 +1895,7 @@
         lesson: "Lesson (中文)",
         videoLesson: "Video (中文)",
         theory: "Theory (中文)",
+        friendsSong: "Song (中文)",
         fretPanelLabel: "Tap-enabled fretboard",
         fretTitle: "Fretboard",
         fretDescription: "The current voicing uses one note per string.",
@@ -1991,6 +1999,7 @@
         lesson: "Clase (中文)",
         videoLesson: "Vídeo (中文)",
         theory: "Teoría (中文)",
+        friendsSong: "Canción (中文)",
         fretPanelLabel: "Diapasón interactivo",
         fretTitle: "Diapasón",
         fretDescription: "La digitación actual usa una nota por cuerda.",
@@ -2094,6 +2103,7 @@
         lesson: "レッスン (中文)",
         videoLesson: "動画 (中文)",
         theory: "図解 (中文)",
+        friendsSong: "曲の練習 (中文)",
         fretPanelLabel: "タップできる指板",
         fretTitle: "指板",
         fretDescription: "現在の押さえ方は各弦 1 音として解析します。",
@@ -2534,6 +2544,7 @@
       document.getElementById("lessonLink").textContent = TEXT.lesson;
       document.getElementById("videoLink").textContent = TEXT.videoLesson;
       document.getElementById("theoryLink").textContent = TEXT.theory;
+      document.getElementById("friendsLink").textContent = TEXT.friendsSong;
       document.getElementById("fretPanel").setAttribute("aria-label", TEXT.fretPanelLabel);
       document.getElementById("fretTitle").textContent = TEXT.fretTitle;
       document.getElementById("fretDescription").textContent = TEXT.fretDescription;

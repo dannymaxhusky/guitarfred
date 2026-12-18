@@ -1,0 +1,8 @@
+Acoustic guitar samples, MIDI 40–74, Iowa recordings.
+From tonejs-instruments, Nicholaus P. Brosowsky
+https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-acoustic
+Source list https://github.com/nbrosowsky/tonejs-instruments/blob/master/sample-source-info.txt
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Samples trimmed at the start, cut to 4 seconds with a 0.6 s fade,
+re-encoded as mono 96 kbps MP3 and renamed by MIDI note.
+Playback adjusts tuning and gain, with pitch shifting for very high notes.
