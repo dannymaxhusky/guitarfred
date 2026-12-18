@@ -49,6 +49,9 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 .movie{display:grid;grid-template-columns:minmax(0,1fr) 245px}
 #film{display:block;width:100%;aspect-ratio:16/9;background:#102c26;align-self:start}
 .moviePanel{display:flex;flex-direction:column;gap:13px;padding:17px 14px}
+#filmChoice{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#eef0e8;padding:4px;border-radius:11px}
+#filmChoice button{font-size:14px;font-weight:560;color:#4e6059;padding:8px 4px}
+#filmChoice button[aria-pressed=true]{background:var(--deep);color:var(--paper);box-shadow:0 1px 3px #0c1e1924}
 .movieTools,.movieFoot{display:flex;align-items:center;justify-content:space-between}
 .movieTools{padding-inline:6px}
 .movieTools select{font-size:13px;padding:5px 7px}
@@ -69,6 +72,8 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
  #filmLink{margin:0}
 }
 @media(max-width:600px){
+ #modal:has(.movie) .modalBar h2{font-size:clamp(16px,4.8vw,20px)}
+ #filmChoice button{padding-block:10px}
  .heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
  .heading>div:first-child{display:contents}
  .heading h2{grid-area:2/1/3/3;margin:0}
@@ -81,6 +86,8 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
  .movieFoot{display:grid;padding:13px 16px}
 }
 @media(max-width:360px){.index span+span{display:none}}
+.filmFrame{position:relative;min-width:0;align-self:start}
+#filmNotice{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:6px 12px;white-space:nowrap;border-radius:8px;background:rgba(13,45,38,.93);font-size:12px;color:white;pointer-events:none}
 </style>
 </head>
 <body>
@@ -862,69 +869,127 @@ $('source').onclick=()=>{
 }
 render()
 
+const songVideo="./playalong.mp4", songPoster="./playalong.jpg", songChapters=[[0,"前奏"],[28.581,"主歌"],[75.949,"过渡段"],[107.528,"副歌"],[151.739,"间奏"],[164.371,"主歌与副歌再现"],[259.107,"尾声与尾奏"]]
+
 const lessonChapters=[[0,"先听两小节"],[16.583,"左手换和弦"],[71.167,"右手四个动作"],[97.125,"第 3 拍的区别"],[141.208,"跟钢琴开口唱"],[184.042,"只留吉他，你来唱"]], lessonVideo="./lesson-01.mp4", lessonPoster="./lesson-01.jpg"
 // Append after the practice player, dialog helpers and video metadata.
-function watchLesson(){
+function watchLesson(initial=1){
+ const films=[
+  {title:'主歌第一课',practice:2,src:lessonVideo,poster:lessonPoster,chapters:lessonChapters},
+  {title:'全曲跟弹 · 76 BPM',practice:11,src:songVideo,poster:songPoster,chapters:songChapters}
+ ]
  const stamp=seconds=>ordinal(Math.floor(seconds/60))+':'+ordinal(Math.floor(seconds%60))
- modal('普通朋友 · 主歌第一课',`
+ modal('普通朋友 · '+films[initial-1].title,`
   <div class="movie">
-   <video id="film" aria-label="主歌弹唱教学视频" playsinline controls preload="metadata"></video>
-   <section class="moviePanel" aria-label="视频章节和播放速度">
+   <div class="filmFrame"><video id="film" playsinline controls preload="metadata"></video><span id="filmNotice" hidden role="status"></span></div>
+   <section class="moviePanel" aria-label="视频选择、章节和播放速度">
+    <div id="filmChoice" role="group" aria-label="选择视频">
+     <button aria-controls="film">主歌教学</button><button aria-controls="film">全曲跟弹</button>
+    </div>
     <div class="movieTools"><b>章节</b>
      <select id="filmSpeed" aria-label="视频播放速度">
       <option value="0.5">0.5 倍速</option><option value="0.75">0.75 倍速</option>
       <option selected value="1">1 倍速</option><option value="1.25">1.25 倍速</option>
      </select>
     </div>
-    <div id="filmChapters">${lessonChapters.map(([sec,title])=>
-     `<button><span>${stamp(sec)}</span>${title}</button>`).join('')}</div>
-    <button id="filmPractice">练习 03 · 开口唱第一句 ${icon('right')}</button>
+    <div id="filmChapters"></div>
+    <button id="filmPractice"></button>
    </section>
   </div>
   <div class="movieFoot">
-   <span>合成中文旁白 · 采样经剪辑、移调与混音</span>
+   <span id="filmInfo"></span>
    <span>吉他 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar" target="_blank" rel="noopener">Shinyguitar</a> / D. Smolken · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></span>
-   <span>钢琴 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano</a> / Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></span>
+   <span id="filmPiano">钢琴 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano</a> / Alexander Holm · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></span>
    <a id="filmLink" target="_blank" rel="noopener">单独打开视频 ↗</a>
   </div>`,true)
- const film=$('film'),speed=$('filmSpeed'),buttons=[...$('filmChapters').children]
- const setRate=()=>{film.playbackRate=Number(speed.value)}
- speed.onchange=setRate
+ const film=$('film'),speed=$('filmSpeed'),choices=[...$('filmChoice').children]
+ let current,waitTimer
+ const notice=$('filmNotice')
+ function ready(){
+  clearTimeout(waitTimer)
+  notice.hidden=true
+ }
+ function waiting(){
+  if(film.paused||film.error)return
+  clearTimeout(waitTimer)
+  waitTimer=setTimeout(()=>{
+   if(!film.paused && (film.seeking||film.readyState<3)){
+    notice.textContent='正在缓冲 '+stamp(film.currentTime)+'，稍后将自动播放'
+    notice.hidden=false
+   }
+  },850)
+ }
+ film.onwaiting=film.onseeking=waiting
+ film.onplaying=film.onpause=ready
+ film.onerror=()=>{
+  clearTimeout(waitTimer)
+  notice.textContent='视频未能加载，可点下方「单独打开视频」'
+  notice.hidden=false
+ }
+ function updateUrl(id){
+  if(!location.protocol.startsWith('http'))return
+  const url=new URL(location.href)
+  if(id)url.searchParams.set('video',id)
+  else url.searchParams.delete('video')
+  history.replaceState(history.state,'',url)
+ }
+ speed.onchange=()=>{film.playbackRate=Number(speed.value)}
  film.onratechange=()=>{
   if(![...speed.options].some(o=>+o.value===film.playbackRate)){
    speed.add(new Option(film.playbackRate+' 倍速',film.playbackRate))
   }
   speed.value=film.playbackRate
  }
- function updateChapter(){
-  const n=lessonChapters.reduce((cur,[sec],i)=>sec<=film.currentTime?i:cur,0)
-  buttons.forEach((btn,i)=>btn.setAttribute('aria-current',n===i?'true':'false'))
- }
- buttons.forEach((btn,i)=>btn.onclick=()=>{
-  film.currentTime=lessonChapters[i][0]
+ function choose(id){
+  if(current===id)return
+  ready()
+  film.pause()
+  current=id
+  const {title,practice,src,poster,chapters}=films[id-1]
+  choices.forEach((btn,i)=>btn.setAttribute('aria-pressed',i+1===id))
+  $('modalTitle').textContent='普通朋友 · '+title
+  film.setAttribute('aria-label',$('modalTitle').textContent)
+  $('filmPractice').innerHTML='练习 '+ordinal(practice+1)+' · '+lessons[practice].title+' '+icon('right')
+  $('filmInfo').textContent=id===1?'合成中文旁白 · 采样经剪辑、移调与混音':'纯吉他伴奏 · 逐拍六线谱与和弦提示'
+  $('filmPiano').hidden=id===2
+  $('filmChapters').innerHTML=chapters.map(([sec,name])=>
+   `<button><span>${stamp(sec)}</span>${name}</button>`).join('')
+  const buttons=[...$('filmChapters').children]
+  function updateChapter(){
+   const n=chapters.reduce((cur,[sec],i)=>sec<=film.currentTime?i:cur,0)
+   buttons.forEach((btn,i)=>btn.setAttribute('aria-current',n===i?'true':'false'))
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+   film.currentTime=chapters[i][0]
+   updateChapter()
+   film.play().catch(()=>{}) // Native play is still available if blocked.
+   waiting()
+  })
+  film.ontimeupdate=updateChapter
+  if(poster)film.poster=poster
+  else film.removeAttribute('poster')
+  film.defaultPlaybackRate=Number(speed.value)
+  film.src=$('filmLink').href=src
+  film.load()
   updateChapter()
-  film.play().catch(()=>{}) // Leave native controls available if playback is blocked.
- })
- film.ontimeupdate=updateChapter
- updateChapter()
- if(lessonPoster)film.poster=lessonPoster
- film.src=$('filmLink').href=lessonVideo
+  updateUrl(id)
+ }
+ choices.forEach((btn,i)=>btn.onclick=()=>choose(i+1))
+ choose(initial)
  $('filmPractice').onclick=()=>{
   $('modal').close()
-  selectLesson(2)
+  selectLesson(films[current-1].practice)
   $('play').focus({preventScroll:true})
  }
  $('modal').addEventListener('close',()=>{
+  ready()
   film.pause()
-  const url=new URL(location.href)
-  if(url.searchParams.get('video')==='1'&&url.protocol.startsWith('http')){
-   url.searchParams.delete('video')
-   history.replaceState(history.state,'',url)
-  }
+  updateUrl(null)
  },{once:true})
 }
-$('watch').onclick=watchLesson
-if(new URLSearchParams(location.search).get('video')==='1')watchLesson()
+$('watch').onclick=()=>watchLesson()
+const linkedFilm=new URLSearchParams(location.search).get('video')
+if(linkedFilm==='1'||linkedFilm==='2')watchLesson(Number(linkedFilm))
 
 </script>
 </body></html>
