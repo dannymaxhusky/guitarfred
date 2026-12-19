@@ -59,6 +59,9 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 .movieTools,.movieFoot{display:flex;align-items:center;justify-content:space-between}
 .movieTools{padding-inline:6px}
 .movieTools select{font-size:13px;padding:5px 7px}
+#chapterLoop{font-size:13px;color:var(--green);padding:6px 8px;border:1px solid var(--line)}
+#chapterLoop[hidden]{display:none}
+#chapterLoop[aria-pressed=true]{color:var(--paper);background:var(--deep)}
 #filmChapters{display:grid;gap:4px}
 #filmChapters button{justify-content:flex-start;white-space:normal;text-align:left;gap:10px;padding:10px;font-size:14px;overflow-wrap:anywhere}
 #filmChapters span{font:12px var(--mono);color:var(--muted)}
@@ -1096,9 +1099,9 @@ $('source').onclick=()=>{
 }
 render()
 
-const videoFiles=[{"src":"./lesson-01.mp4","poster":"./lesson-01.jpg","chapters":[[0,"先听两小节"],[16.583,"左手换和弦"],[71.167,"右手四个动作"],[97.125,"第 3 拍的区别"],[141.208,"跟钢琴开口唱"],[184.042,"只留吉他，你来唱"]]},{"src":"./playalong.mp4","poster":"./playalong.jpg","chapters":[[0,"前奏"],[19.95,"主歌"],[60.399,"过渡段"],[87.366,"副歌"],[125.119,"间奏"],[135.905,"主歌与副歌再现"],[216.804,"尾声与尾奏"]]},{"src":"./harmony.mp4","poster":"./harmony.jpg","chapters":[[0,"先听两遍",2],[21.125,"前奏 · 半音下行",9],[45.333,"主歌 · 借来的小和弦",2],[77.25,"预副歌 · 五度进行",5],[104.208,"副歌 · 经过和弦",6],[129.458,"副歌后半 · 短暂转向",7],[146.667,"间奏与尾声",11]]}]
+const videoFiles=[{"src":"./lesson-01.mp4","poster":"./lesson-01.jpg","chapters":[[0,"先听两小节"],[16.583,"左手换和弦"],[71.167,"右手四个动作"],[97.125,"第 3 拍的区别"],[141.208,"跟钢琴开口唱"],[184.042,"只留吉他，你来唱"]]},{"src":"./playalong.mp4","poster":"./playalong.jpg","chapters":[[0,"前奏"],[19.95,"主歌"],[60.399,"过渡段"],[87.366,"副歌"],[125.119,"间奏"],[135.905,"主歌与副歌再现"],[216.804,"尾声与尾奏"]]},{"src":"./harmony.mp4","poster":"./harmony.jpg","chapters":[[0,"先听两遍",2],[16.083,"指板 · 根音到九音",8],[54.875,"前奏 · 手形平移",9],[65.25,"主歌 · 借来的小和弦",2],[91.875,"预副歌 · 五度进行",5],[115.458,"副歌 · 经过和弦",6],[134.208,"副歌后半 · 短暂转向",7],[149.125,"间奏与尾声",11]]}]
 // Append after the practice player, dialog helpers and video metadata.
-function watchLesson(initial=1){
+function watchLesson(initial=1,chapter=0){
  const films=[
   {tab:'主歌教学',title:'主歌第一课',practice:3,info:'合成中文旁白 · 采样经剪辑、移调与混音'},
   {tab:'全曲跟弹',title:'全曲跟弹 · 原曲速度',practice:12,info:'纯吉他伴奏 · 逐拍六线谱与和弦提示'},
@@ -1113,6 +1116,7 @@ function watchLesson(initial=1){
      ${films.map(({tab})=>`<button aria-controls="film">${tab}</button>`).join('')}
     </div>
     <div class="movieTools"><b>章节</b>
+     <button id="chapterLoop" aria-pressed="false" hidden>本章循环</button>
      <select id="filmSpeed" aria-label="视频播放速度">
       <option value="0.5">0.5 倍速</option><option value="0.75">0.75 倍速</option>
       <option selected value="1">1 倍速</option><option value="1.25">1.25 倍速</option>
@@ -1129,7 +1133,8 @@ function watchLesson(initial=1){
    <a id="filmLink" target="_blank" rel="noopener">单独打开视频 ↗</a>
   </div>`,true)
  const film=$('film'),speed=$('filmSpeed'),choices=[...$('filmChoice').children]
- let current,waitTimer,practiceIndex
+ let current,waitTimer,practiceIndex,loopFrame
+ const loop=$('chapterLoop')
  const notice=$('filmNotice')
  function ready(){
   clearTimeout(waitTimer)
@@ -1152,11 +1157,13 @@ function watchLesson(initial=1){
   notice.textContent='视频未能加载，可点下方「单独打开视频」'
   notice.hidden=false
  }
- function updateUrl(id){
+ function updateUrl(id,index=0){
   if(!location.protocol.startsWith('http'))return
   const url=new URL(location.href)
   if(id)url.searchParams.set('video',id)
   else url.searchParams.delete('video')
+  if(id===3&&index>0)url.searchParams.set('chapter',index+1)
+  else url.searchParams.delete('chapter')
   history.replaceState(history.state,'',url)
  }
  speed.onchange=()=>{film.playbackRate=Number(speed.value)}
@@ -1166,10 +1173,14 @@ function watchLesson(initial=1){
   }
   speed.value=film.playbackRate
  }
- function choose(id){
+ function choose(id,requested=0){
   if(current===id)return
   ready()
   film.pause()
+  cancelAnimationFrame(loopFrame)
+  film.onloadedmetadata=null
+  loop.hidden=id!==3
+  loop.setAttribute('aria-pressed','false')
   current=id
   const {title,practice,info}=films[id-1],{src,poster,chapters}=videoFiles[id-1]
   choices.forEach((btn,i)=>btn.setAttribute('aria-pressed',i+1===id))
@@ -1184,7 +1195,24 @@ function watchLesson(initial=1){
    return btn
   })
   $('filmChapters').replaceChildren(...buttons)
-  let active=-1
+  let active=-1,repeat=-1
+  const startIndex=Number.isInteger(requested)&&id===3&&chapters[requested]?requested:0
+  function cycle(){
+   if(repeat<0||current!==id||!$('modal').open)return
+   const end=chapters[repeat+1]?.[0]??film.duration
+   if(!film.seeking&&(!film.paused||film.ended)&&film.currentTime>=end-.024){
+    const restart=film.ended
+    film.currentTime=chapters[repeat][0]+.003
+    if(restart)film.play().catch(()=>{})
+   }
+   loopFrame=requestAnimationFrame(cycle)
+  }
+  loop.onclick=()=>{
+   repeat=repeat<0?Math.max(active,0):-1
+   loop.setAttribute('aria-pressed',repeat>=0)
+   cancelAnimationFrame(loopFrame)
+   if(repeat>=0)cycle()
+  }
   function updateChapter(){
    const n=chapters.reduce((cur,[sec],i)=>sec<=film.currentTime?i:cur,0)
    if(n===active)return
@@ -1196,22 +1224,36 @@ function watchLesson(initial=1){
    $('filmPractice').innerHTML='练习 '+ordinal(number)+' · '+lessons[practiceIndex].title+' '+icon('right')
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>{
-   film.currentTime=chapters[i][0]
+   if(repeat>=0)repeat=i
+   film.currentTime=chapters[i][0]+(i ? .003 : 0)
+   updateUrl(id,i)
    updateChapter()
    film.play().catch(()=>{}) // Native play is still available if blocked.
    waiting()
   })
-  film.ontimeupdate=film.onseeked=updateChapter
+  film.ontimeupdate=updateChapter
+  film.onseeked=()=>{
+   updateChapter()
+   if(repeat>=0)repeat=active
+  }
   if(poster)film.poster=poster
   else film.removeAttribute('poster')
   film.defaultPlaybackRate=Number(speed.value)
   film.src=$('filmLink').href=src
+  if(startIndex){
+   film.removeAttribute('poster')
+   film.onloadedmetadata=()=>{
+    film.onloadedmetadata=null
+    film.currentTime=chapters[startIndex][0]+.025
+    updateChapter()
+   }
+  }
   film.load()
   updateChapter()
-  updateUrl(id)
+  updateUrl(id,startIndex)
  }
  choices.forEach((btn,i)=>btn.onclick=()=>choose(i+1))
- choose(initial)
+ choose(initial,chapter)
  $('filmPractice').onclick=()=>{
   $('modal').close()
   selectLesson(practiceIndex)
@@ -1219,14 +1261,15 @@ function watchLesson(initial=1){
  }
  $('modal').addEventListener('close',()=>{
   ready()
-  film.ontimeupdate=film.onseeked=null
+  cancelAnimationFrame(loopFrame)
+  film.ontimeupdate=film.onseeked=film.onloadedmetadata=null
   film.pause()
   updateUrl(null)
  },{once:true})
 }
 $('watch').onclick=()=>watchLesson()
 const linkedFilm=new URLSearchParams(location.search).get('video')
-if(['1','2','3'].includes(linkedFilm))watchLesson(Number(linkedFilm))
+if(['1','2','3'].includes(linkedFilm))watchLesson(Number(linkedFilm),Number(new URLSearchParams(location.search).get('chapter'))-1)
 else {
  const url=new URL(location.href)
  const lessonIndex=Number(url.searchParams.get('practice'))-1
