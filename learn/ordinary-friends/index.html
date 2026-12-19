@@ -95,6 +95,86 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 @media(max-width:360px){.index span+span{display:none}}
 .filmFrame{position:relative;min-width:0;align-self:start}
 #filmNotice{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:6px 12px;white-space:nowrap;border-radius:8px;background:rgba(13,45,38,.93);font-size:12px;color:white;pointer-events:none}
+
+.filmColumn{min-width:0}
+#filmGuide:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:4px;background:#e7eee6}
+#filmChord,#barPractice{font-size:14px;color:var(--deep)}
+#filmChord{background:var(--deep);color:white;padding:9px 14px}
+#filmChord b{font-size:17px;line-height:1.2;color:#ffca82}
+#filmChord svg{width:16px;height:16px}
+#barPractice{font-weight:600}
+#modal.wide:has(.atlas),#atlasLayer{width:min(960px,96vw);max-height:94dvh}
+#modal #body:has(.atlas),.aBody{padding:0;overflow:auto;overscroll-behavior:contain;font-size:14px}
+#backFilm{color:var(--green);font-size:14px;background:var(--mint)}
+#backFilm svg{width:17px;height:17px}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 264px}
+.aLearn{min-width:0;padding:18px 24px}
+.aKeys{background:#f3f5ee;padding:22px 16px;border-left:1px solid var(--line)}
+.aKeys>b{color:var(--green);font-size:15px;display:block;margin-bottom:10px}
+.aKeys>div{display:flex;align-items:baseline;padding:4px 0;font-size:13px}
+.aKeys>div>span{min-width:68px;color:#496056}
+.aKeys section{display:flex;gap:4px;flex-wrap:wrap}
+.aKeys button,.aModes button{padding:5px 9px;font-size:14px;font-weight:550;background:white;border:1px solid #dce4d9}
+.atlas button[aria-pressed=true]{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.aTop,.aTop>div,.aModes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.aTop strong{font:600 34px/1.2 Georgia,serif;color:var(--deep)}
+.aTop span{font-size:15px;color:#586959}
+.aTop button{background:var(--mint);color:var(--green);font-size:14px}
+#chordPlay{background:var(--deep);color:white}
+#chordPlay svg{width:17px;height:17px}
+.aExplain{margin:10px 0;color:#384f45;line-height:1.65;min-height:46px}
+.aCompare{font-weight:650;color:#924900;padding:0 3px;text-decoration:underline;text-underline-offset:3px}
+.aHelp,.aModes>span,.aInfo{color:#586b61;font-size:13px}
+.aTones{margin:7px 0 14px;display:flex;gap:6px}
+.aTones button{display:grid;gap:1px;flex:1;padding:6px 0;background:#eef2ea;color:#1e493d;text-align:center;border-radius:10px}
+.aTones b{font-size:18px;line-height:1.4}
+.aTones em{font-style:normal;margin-left:5px;color:#995122}
+.aTones small{font-size:12px}
+.aTones [aria-pressed=true] em{color:#ffca82}
+.aTones .sounding{box-shadow:inset 0 0 0 3px var(--gold)}
+.aModes button{font-size:13px;margin-left:4px;border-radius:6px;padding:3px 9px}
+.aBoard{margin-top:6px;background:#123e34;padding:6px 10px;border-radius:12px 12px 0 0}
+.aBoard svg{width:100%;display:block;text-anchor:middle;dominant-baseline:central;fill:#f9f6df;font-size:18px;font-weight:550}
+.aBoard g{cursor:pointer;outline:none}
+.aBoard g circle{fill:#acf0d6;stroke:#0c3026;stroke-width:1.5px}
+.aBoard g text{fill:#132e24;font-weight:700;pointer-events:none}
+.aBoard g.chosen circle{fill:#ffbe68}
+.aBoard g:is(:focus-visible,:hover,.sounding) circle{stroke:#fff8dc;stroke-width:4px;fill:#ffb45e}
+.aCaption{background:#0a3029;color:#ffcd87;border-radius:0 0 12px 12px;text-align:center;padding:7px;font-weight:550}
+.aDesc{margin:12px 0 5px;line-height:1.65}
+@media(max-width:820px){
+ .atlas{display:block}.aKeys{padding:16px 20px}.aLearn{padding:15px 18px}
+ .aExplain{min-height:0}.aKeys>div>span{min-width:78px}
+}
+@media(max-width:520px){
+ #filmGuide:not([hidden]){padding:8px 6px}
+ #filmChord,#barPractice{font-size:12px;padding:9px 6px;gap:4px}
+ #filmChord b{font-size:14px}
+ #filmChord svg{width:11px}
+ .aLearn{padding:12px}.aTop,.aTop>div{gap:5px;flex-wrap:wrap}
+ .aTop strong{font-size:26px}.aTop button{padding:6px 8px;font-size:13px}
+ .aTop span{font-size:13px}.aExplain,.aDesc,.aCaption{font-size:13px}
+ .aHelp,.aModes>span,.aInfo{font-size:12px}
+ .aTones{gap:4px}.aTones b{font-size:16px}.aTones span{font-size:13px}
+ .aTones.long b,.aTones.long span,.aTones.long small{font-size:11px;white-space:normal}
+ .aTones em{margin-left:2px}
+ .aBoard{padding:5px 2px}
+ .aBoard svg{font-size:21px}
+ .aModes button{padding:5px 9px}
+ .aKeys>div{padding-block:6px}.aKeys button{padding:7px 11px}
+}
+
+.aStack{font-size:13px;color:var(--green);margin:6px 0 9px;padding:7px 12px;background:#eef2ea;border-radius:7px}
+#filmLyric{display:flex;flex-wrap:wrap;justify-content:center;column-gap:12px;align-items:baseline;text-align:center}
+#filmLyric span{font-size:13px;color:#466859}
+#filmLyric b{font-size:15px;color:var(--deep)}
+@media(max-width:640px){
+ #filmGuide:not([hidden]){flex-wrap:wrap;gap:6px 0;padding:8px 12px}
+ #filmLyric{order:-1;flex:0 0 100%;justify-content:space-between}
+ #filmLyric b{font-size:14px}
+ #filmLyric span{font-size:12px}
+ #filmChord,#barPractice{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -167,6 +247,7 @@ async function loadGuitarBytes(part){
  return response.arrayBuffer()
 }
 const refMap={"length":252.424,"beats":[0.361,0.8,1.159,1.694,2.432,2.764,3.099,3.374,3.623,3.965,4.425,4.995,5.399,5.789,6.527,6.795,7.356,7.917,8.431,8.855,9.236,10.687,12.124,12.483,12.922,13.396,13.9,14.537,15.217,16.01,18.81,19.268,19.95,20.62416,21.29831,21.97247,22.64663,23.32079,23.99494,24.6691,25.34326,26.01742,26.69157,27.36573,28.03989,28.71404,29.3882,30.06236,30.73652,31.41067,32.08483,32.75899,33.43315,34.1073,34.78146,35.45562,36.12978,36.80393,37.47809,38.15225,38.8264,39.50056,40.17472,40.84888,41.52303,42.19719,42.87135,43.54551,44.21966,44.89382,45.56798,46.24213,46.91629,47.59045,48.26461,48.93876,49.61292,50.28708,50.96124,51.63539,52.30955,52.98371,53.65787,54.33202,55.00618,55.68034,56.35449,57.02865,57.70281,58.37697,59.05112,59.72528,60.39944,61.0736,61.74775,62.42191,63.09607,63.77022,64.44438,65.11854,65.7927,66.46685,67.14101,67.81517,68.48933,69.16348,69.83764,70.5118,71.18596,71.86011,72.53427,73.20843,73.88258,74.55674,75.2309,75.90506,76.57921,77.25337,77.92753,78.60169,79.27584,79.95,80.62416,81.29831,81.97247,82.64663,83.32079,83.99494,84.6691,85.34326,86.01742,86.69157,87.36573,88.03989,88.71404,89.3882,90.06236,90.73652,91.41067,92.08483,92.75899,93.43315,94.1073,94.78146,95.45562,96.12978,96.80393,97.47809,98.15225,98.8264,99.50056,100.17472,100.84888,101.52303,102.19719,102.87135,103.54551,104.21966,104.89382,105.56798,106.24213,106.91629,107.59045,108.26461,108.93876,109.61292,110.28708,110.96124,111.63539,112.30955,112.98371,113.65787,114.33202,115.00618,115.68034,116.35449,117.02865,117.70281,118.37697,119.05112,119.72528,120.39944,121.0736,121.74775,122.42191,123.09607,123.77022,124.44438,125.11854,125.7927,126.46685,127.14101,127.81517,128.48933,129.16348,129.83764,130.5118,131.18596,131.86011,132.53427,133.20843,133.88258,134.55674,135.2309,135.90506,136.57921,137.25337,137.92753,138.60169,139.27584,139.95,140.62416,141.29831,141.97247,142.64663,143.32079,143.99494,144.6691,145.34326,146.01742,146.69157,147.36573,148.03989,148.71404,149.3882,150.06236,150.73652,151.41067,152.08483,152.75899,153.43315,154.1073,154.78146,155.45562,156.12978,156.80393,157.47809,158.15225,158.8264,159.50056,160.17472,160.84888,161.52303,162.19719,162.87135,163.54551,164.21966,164.89382,165.56798,166.24213,166.91629,167.59045,168.26461,168.93876,169.61292,170.28708,170.96124,171.63539,172.30955,172.98371,173.65787,174.33202,175.00618,175.68034,176.35449,177.02865,177.70281,178.37697,179.05112,179.72528,180.39944,181.0736,181.74775,182.42191,183.09607,183.77022,184.44438,185.11854,185.7927,186.46685,187.14101,187.81517,188.48933,189.16348,189.83764,190.5118,191.18596,191.86011,192.53427,193.20843,193.88258,194.55674,195.2309,195.90506,196.57921,197.25337,197.92753,198.60169,199.27584,199.95,200.62416,201.29831,201.97247,202.64663,203.32079,203.99494,204.6691,205.34326,206.01742,206.69157,207.36573,208.03989,208.71404,209.3882,210.06236,210.73652,211.41067,212.08483,212.75899,213.43315,214.1073,214.78146,215.45562,216.12978,216.80393,217.47809,218.15225,218.8264,219.50056,220.17472,220.84888,221.52303,222.19719,222.87135,223.54551,224.21966,224.89382,225.56798,226.24213,226.91629,227.59045,228.26461,228.93876,229.61292,230.28708,230.96124,231.63539,232.30955,233.002,233.695,234.389,235.052,235.731,236.418,237.111,237.79,238.469,239.16,239.852,240.575,241.286,242.276,243.184,244.037,245.036,247.215,248.859,250.61,252.424],"bars":[{"num":1,"second":false,"start":0,"times":[0.361,0.595,0.8,0.989,1.159,1.366,1.694,2.071],"expression":[0.92,0.97,0.92,0.94,0.86,0.73,1,1],"free":true},{"num":2,"second":false,"start":4,"times":[2.432,2.639,2.764,2.905,3.099,3.239,3.374,3.484],"expression":[1.18,1.03,1.12,1.21,1.02,0.99,0.96,0.88],"free":true},{"num":3,"second":false,"start":8,"times":[3.623,3.798,3.965,4.208,4.425,4.82,4.995,5.184],"expression":[1.02,1.04,1.1,1,0.85,1,0.93,1.07],"free":true},{"num":4,"second":false,"start":12,"times":[5.399,5.566,5.789,6.173,6.307,6.392,6.527,6.795,7.025],"expression":[0.83,0.81,1.01,0.84,0.95,1.05,1.28,0.97,0.9],"free":true},{"num":5,"second":false,"start":16,"times":[7.356,7.599,7.917,8.132,8.431,8.677,8.855,9.02],"expression":[0.92,1.14,0.87,1.05,0.86,0.87,0.92,1.03],"free":true},{"num":6,"second":false,"start":20,"times":[9.236,10.252,10.687,11.091,12.124,12.283,12.483,12.677],"expression":[1.09,0.93,0.86,0.83,0.91,0.87,0.98,0.92],"free":true},{"num":7,"second":false,"start":24,"times":[12.922,13.166,13.396,13.625,13.9,14.233,14.537,14.852],"expression":[0.95,0.88,0.97,1.03,0.97,0.9,1,0.93],"free":true},{"num":8,"second":false,"start":28,"times":[15.217,15.597,16.01,16.514,18.81,18.929,19.268,19.585],"expression":[0.88,0.85,0.91,1.03,1,0.83,1.13,1],"free":true},{"num":9,"second":false,"start":32,"times":[19.95,20.28708,20.62316,20.94946,21.29831,21.64847,21.96947,22.32733],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":10,"second":false,"start":36,"times":[22.64663,22.98371,23.31979,23.65387,24.00394,24.3482,24.6661,25.01953],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":11,"second":false,"start":40,"times":[25.34326,25.68034,26.01642,26.34273,26.69157,27.03948,27.36273,27.71814],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":12,"second":false,"start":44,"times":[28.03989,28.37697,28.71304,29.04622,29.3972,29.74309,30.05936,30.41546],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":13,"second":false,"start":48,"times":[30.73652,31.0736,31.40967,31.73769,32.08483,32.43191,32.75599,33.10881],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":14,"second":false,"start":52,"times":[33.43315,33.77022,34.1063,34.43718,34.79046,35.13627,35.45262,35.81093],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":15,"second":false,"start":56,"times":[36.12978,36.46685,36.80293,37.13357,37.48709,37.82614,38.14925,38.50049],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":16,"second":false,"start":60,"times":[38.8264,39.1745,39.49956,39.82779,40.18372,40.5258,40.84588,41.18596],"expression":[1,1,1,1,1,1.02,0.99,1],"free":false},{"num":9,"second":true,"start":64,"times":[41.52303,41.86011,42.19619,42.5292,42.87135,43.22173,43.54251,43.89389],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":10,"second":true,"start":68,"times":[44.21966,44.55674,44.89282,45.21922,45.57698,45.9184,46.23913,46.59718],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":11,"second":true,"start":72,"times":[46.91629,47.25337,47.58945,47.92352,48.26461,48.61763,48.93576,49.28895],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":12,"second":true,"start":76,"times":[49.61292,49.95,50.28608,50.61231,50.97024,51.30931,51.63239,51.98807],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":13,"second":true,"start":80,"times":[52.30955,52.64663,52.98271,53.31604,53.65787,54.01266,54.32902,54.68486],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":14,"second":true,"start":84,"times":[55.00618,55.34326,55.67934,56.00713,56.36349,56.70158,57.02565,57.3787],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":15,"second":true,"start":88,"times":[57.70281,58.03989,58.37597,58.7071,59.06012,59.40602,59.72228,60.08043],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":17,"second":false,"start":92,"times":[60.39944,60.75503,61.0726,61.40297,61.75675,62.09563,62.41891,62.77024],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":18,"second":false,"start":96,"times":[63.09607,63.44419,63.76922,64.09769,64.44438,64.79767,65.11554,65.47462],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":19,"second":false,"start":100,"times":[65.7927,66.12978,66.46585,66.69157,66.91629,67.15001,67.30955,67.49113,67.81517,68.16346,68.32079],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":20,"second":false,"start":104,"times":[68.48933,68.83795,69.16248,69.489,69.83764,70.18833,70.5088,70.86701],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":21,"second":false,"start":108,"times":[71.18596,71.52303,71.85911,72.19316,72.54327,72.70281,72.88705,73.03989,73.20543,73.55838],"expression":[1,1,1,1,1,1,1,1,1,1],"free":false},{"num":22,"second":false,"start":112,"times":[73.88258,74.23325,74.55574,74.88191,75.2309,75.57916,75.90206,76.258],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":23,"second":false,"start":116,"times":[76.57921,76.93137,77.25237,77.58585,77.92753,78.28221,78.59869,78.95425],"expression":[1,1,1.02,1,1,1,1,1],"free":false},{"num":24,"second":false,"start":120,"times":[79.27584,79.62919,79.949,80.27657,80.63316,80.97126,81.29531,81.6486],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":25,"second":false,"start":124,"times":[81.97247,82.32208,82.64563,82.97702,83.32079,83.67575,83.99194,84.34991],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":26,"second":false,"start":128,"times":[84.6691,85.00618,85.34326,85.68034,86.01742,86.36514,86.62416,86.68857,87.04],"expression":[1,1,1,1,1,1,1,1,1],"free":false},{"num":27,"second":false,"start":132,"times":[87.36573,87.70281,88.03889,88.3676,88.71404,89.06755,89.3852,89.74427],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":28,"second":false,"start":136,"times":[90.06236,90.41841,90.73552,91.06814,91.41967,91.76053,92.08183,92.43304],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":29,"second":false,"start":140,"times":[92.75899,93.09607,93.43215,93.75879,94.1073,94.45826,94.77846,95.13684],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":30,"second":false,"start":144,"times":[95.45562,95.81048,96.12878,96.46278,96.81293,97.15647,97.47509,97.82782],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":31,"second":false,"start":148,"times":[98.15225,98.48933,98.8254,99.15152,99.50056,99.84902,100.17172,100.52793],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":32,"second":false,"start":152,"times":[100.84888,101.2013,101.52203,101.85565,102.20619,102.53427,102.86835,103.20843],"expression":[1,1,1.02,1,1,1,1,1],"free":false},{"num":33,"second":false,"start":156,"times":[103.54551,103.8986,104.21866,104.54603,104.89382,105.24096,105.56498,105.91851],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":34,"second":false,"start":160,"times":[106.24213,106.59196,106.91529,107.24694,107.59945,107.94547,108.26161,108.61938],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":35,"second":false,"start":164,"times":[108.93876,109.29407,109.61192,109.94176,110.28708,110.63467,110.95824,111.30979],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":36,"second":false,"start":168,"times":[111.63539,111.98364,112.30855,112.63752,112.98371,113.33742,113.65487,113.99494],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":37,"second":false,"start":172,"times":[114.33202,114.6881,115.00518,115.33759,115.68034,116.02994,116.35149,116.70265],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":38,"second":false,"start":176,"times":[117.02865,117.37704,117.70181,118.0286,118.37697,118.72819,119.04812,119.40664],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":39,"second":false,"start":180,"times":[119.72528,120.08033,120.39844,120.73238,121.0826,121.42588,121.74475,122.09727],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":40,"second":false,"start":184,"times":[122.42191,122.75899,123.09507,123.43315,123.77022,124.1213,124.44138,124.78146],"expression":[1,1,1,1,1,1.02,0.99,1],"free":false},{"num":41,"second":false,"start":188,"times":[125.11854,125.47123,125.7917,126.12543,126.39944,126.47585,126.76348,126.83764,126.91629,127.36573],"expression":[1,1,1.02,1,1,1,1,1,1,1],"free":false},{"num":42,"second":false,"start":192,"times":[127.81517,128.168,128.23652,128.32079,128.40506,128.48833,128.8264,129.17248,129.51068,129.83464,130.18842],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":43,"second":false,"start":196,"times":[130.5118,130.86185,131.18496,131.51684,131.86911,132.30955,132.75899],"expression":[1,1,1.02,1,1,1,1],"free":false},{"num":44,"second":false,"start":200,"times":[133.20843,133.54551,133.88258,134.21966,134.55674,134.90782,135.2279,135.56798],"expression":[1,1,1,1,1,1.02,0.99,1],"free":false},{"num":9,"second":true,"start":204,"times":[135.90506,136.24213,136.57821,136.90745,137.25337,137.60728,137.92453,138.28351],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":10,"second":true,"start":208,"times":[138.60169,138.93876,139.27484,139.60703,139.959,140.29936,140.62116,140.97227],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":11,"second":true,"start":212,"times":[141.29831,141.63539,141.97147,142.29843,142.64663,142.99812,143.31779,143.67644],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":12,"second":true,"start":216,"times":[143.99494,144.33202,144.6681,145.00196,145.35226,145.69528,146.01442,146.36673],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":13,"second":true,"start":220,"times":[146.69157,147.02865,147.36473,147.69081,148.03989,148.38878,148.71104,149.06776],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":14,"second":true,"start":224,"times":[149.3882,149.72528,150.06136,150.3952,150.74552,151.09078,151.40767,151.76244],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":15,"second":true,"start":228,"times":[152.08483,152.42191,152.75799,153.08499,153.44215,153.78041,154.1043,154.45834],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":17,"second":false,"start":232,"times":[154.78146,155.13175,155.45462,155.78674,156.13878,156.48485,156.80093,157.15828],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":18,"second":false,"start":236,"times":[157.47809,157.83305,158.15125,158.48055,158.8264,159.17376,159.49756,159.8494],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":19,"second":false,"start":240,"times":[160.17472,160.5118,160.84788,161.0736,161.29831,161.53203,161.69157,161.87713,162.19719,162.55311,162.70281],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":20,"second":false,"start":244,"times":[162.87135,163.22741,163.54451,163.87646,164.21966,164.56878,164.89082,165.24191],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":21,"second":false,"start":248,"times":[165.56798,165.90506,166.24113,166.56826,166.92529,167.08483,167.26805,167.42191,167.58745,167.94621],"expression":[1,1,1,1,1,1,1,1,1,1],"free":false},{"num":22,"second":false,"start":252,"times":[168.26461,168.61999,168.93776,169.27153,169.61292,169.96468,170.28408,170.63621],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":23,"second":false,"start":256,"times":[170.96124,171.31096,171.63439,171.96048,172.30955,172.65867,172.98071,173.33766],"expression":[1,1,1.02,1,1,1,1,1],"free":false},{"num":24,"second":false,"start":260,"times":[173.65787,174.01108,174.33102,174.66494,175.01518,175.36027,175.67734,176.03183],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":25,"second":false,"start":264,"times":[176.35449,176.70679,177.02765,177.35449,177.70281,178.05017,178.37397,178.72827],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":26,"second":false,"start":268,"times":[179.05112,179.3882,179.72528,180.06236,180.39944,180.75451,181.00618,181.0706,181.42772],"expression":[1,1,1,1,1,1,1,1,1],"free":false},{"num":27,"second":false,"start":272,"times":[181.74775,182.08483,182.42091,182.74995,183.09607,183.44333,183.76722,184.11922],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":28,"second":false,"start":276,"times":[184.44438,184.79294,185.11754,185.4473,185.8017,186.14696,186.46385,186.82269],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":29,"second":false,"start":280,"times":[187.14101,187.47809,187.81417,188.14588,188.48933,188.83821,189.16048,189.51156],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":30,"second":false,"start":284,"times":[189.83764,190.18579,190.5108,190.83812,191.19496,191.53798,191.85711,192.21597],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":31,"second":false,"start":288,"times":[192.53427,192.87135,193.20743,193.54108,193.88258,194.23408,194.55374,194.9057],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":32,"second":false,"start":292,"times":[195.2309,195.58041,195.90406,196.23017,196.58821,196.91629,197.25037,197.59045],"expression":[1,1,1.02,1,1,1,1,1],"free":false},{"num":33,"second":false,"start":296,"times":[197.92753,198.281,198.60069,198.93467,199.27584,199.62975,199.947,200.30123],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":34,"second":false,"start":300,"times":[200.62416,200.97618,201.29731,201.624,201.98147,202.31994,202.64363,202.9982],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":35,"second":false,"start":304,"times":[203.32079,203.67158,203.99394,204.32651,204.6691,205.02416,205.34026,205.69715],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":36,"second":false,"start":308,"times":[206.01742,206.37198,206.69057,207.01936,207.36573,207.71292,208.03689,208.37697],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":37,"second":false,"start":312,"times":[208.71404,209.06273,209.3872,209.71723,210.06236,210.41678,210.73352,211.09225],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":38,"second":false,"start":316,"times":[211.41067,211.76666,212.08383,212.41529,212.75899,213.10766,213.43015,213.78124],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":39,"second":false,"start":320,"times":[214.1073,214.45541,214.78046,215.10798,215.46462,215.8079,216.12678,216.48571],"expression":[1,1,1.02,1,1,1,0.99,1],"free":false},{"num":45,"second":false,"start":324,"times":[216.80393,217.14101,217.47709,217.81517],"expression":[1,1,1,1],"free":false},{"num":46,"second":false,"start":326,"times":[218.15225,218.48933,218.8264,219.16348,219.50056,219.83764,220.17472,220.5118],"expression":[1,1,1,1,1,1,1,1],"free":false},{"num":47,"second":false,"start":330,"times":[220.84888,221.19764,221.52203,221.86011],"expression":[1,1,1,1],"free":false},{"num":48,"second":false,"start":332,"times":[222.19719,222.55091,222.87035,223.20438,223.47809,223.55451,223.84213,223.91629,223.99494,224.44438],"expression":[1,1,1.02,1,1,1,1,1,1,1],"free":false},{"num":49,"second":false,"start":336,"times":[224.89382,225.24558,225.31517,225.39944,225.48371,225.56698,225.90506,226.25113,226.58972,226.91329,227.26813],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":50,"second":false,"start":340,"times":[227.59045,227.9415,228.26361,228.48933,228.71404,228.88483,228.94776,229.29379,229.61292,229.78146,229.96657],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":51,"second":false,"start":344,"times":[230.28708,230.34775,230.62416,230.96124,231.28877,231.57472,231.64439,231.93202,232.00618,232.08483,232.53427],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":false},{"num":52,"second":false,"start":348,"times":[233.002,233.158,233.36,233.695,234.023,234.389,234.739,234.878,235.052,235.282,235.499],"expression":[1,1,1,1,1,1,1,1,1,1,1],"free":true},{"num":53,"second":false,"start":352,"times":[235.731,235.791,236.097,236.755,237.041,237.111,237.45,238.159],"expression":[1,1,1,1,1,1,1,1],"free":true},{"num":54,"second":false,"start":356,"times":[238.469,238.532,238.841,239.16,239.493,239.852,240.196,240.575,240.928],"expression":[0.91,0.96,1,0.91,0.96,0.88,0.91,0.85,0.83],"free":true},{"num":55,"second":false,"start":360,"times":[241.286,241.957,242.114,242.276,242.738,243.184,243.605,244.037,244.497],"expression":[1.13,0.87,0.91,1,1,0.79,1,0.8,1],"free":true},{"num":56,"second":false,"start":364,"times":[245.036,246.4,247.215,248.028,248.859,249.731,250.61,251.487],"expression":[0.91,1,1,1,1,1,1,1],"free":true}],"lead":[],"pulse":0.6741573033707865};
+const filmLocations=[[0,9,"E",97,3,"等待  /  我猜"],[3.3463,10,"A",97,3,"我随时随地在等待 · 对照"],[4.3483,11,"E",97,3,"做你感情上的依赖"],[5.6667,9,"E",97,3,"等待  /  我猜"],[6.8047,10,"Am",97,3,"我随时随地在等待"],[7.8067,11,"E",97,3,"做你感情上的依赖"],[9.4583,10,"A",97,3,"我随时随地在等待 · 对照"],[10.4908,10,"Am",97,3,"我随时随地在等待"],[11.7917,9,"E",97,3,"等待  /  我猜"],[16.0833,1,"Eadd9",97,1,"前奏 · 分解和弦"],[41.7083,1,"E",97,1,"前奏 · 分解和弦 · 对照"],[46.1938,1,"Eadd9",97,1,"前奏 · 分解和弦"],[47.9583,1,"E",97,1,"前奏 · 分解和弦 · 对照"],[49.9833,1,"Eadd9",97,1,"前奏 · 分解和弦"],[54.875,5,"C#m7b5",97,2,"半减七和弦下行"],[59.3033,5,"Cm7b5",97,2,"半减七和弦下行"],[60.3727,5,"Bm7b5",97,2,"半减七和弦下行"],[61.3333,5,"C#m7b5",97,2,"半减七和弦下行"],[62.4533,5,"Cm7b5",97,2,"半减七和弦下行"],[63.4633,5,"Bm7b5",97,2,"半减七和弦下行"],[65.25,10,"A",97,3,"我随时随地在等待 · 对照"],[69.3408,10,"Am",97,3,"我随时随地在等待"],[71.4583,10,"A",97,3,"我随时随地在等待 · 对照"],[72.9763,10,"Am",97,3,"我随时随地在等待"],[81.7642,11,"E",97,3,"做你感情上的依赖"],[83.125,10,"Am",97,3,"我随时随地在等待"],[84.875,11,"E",97,3,"做你感情上的依赖"],[86.9167,15,"F#m7T",97,4,"这是爱  /  多无奈"],[87.8092,16,"B7sus4",97,4,"我猜 · 回到主歌"],[88.6521,9,"E",97,3,"等待  /  我猜"],[89.6438,17,"B7",98,1,"我…  ·  接预副歌"],[90.8833,18,"Am7",98,1,"我愿意改变"],[91.875,18,"Am",98,1,"我愿意改变 · 对照"],[94.1567,18,"Am7",98,1,"我愿意改变"],[97.875,18,"Am",98,1,"我愿意改变 · 对照"],[99.075,18,"Am7",98,1,"我愿意改变"],[100.165,19,"E",98,1,"重新再来一遍"],[101.7917,23,"G#m7",98,2,"我无法只是普通朋友"],[102.5029,23,"C#m7",98,2,"我无法只是普通朋友"],[103.2141,24,"F#m7",98,2,"感情已那么深"],[103.9253,26,"B7",98,3,"但你说"],[104.6365,27,"E",98,3,"啊　I only want to be your friend"],[105.9167,25,"B7sus4",98,3,"叫我怎么能放手"],[108.0104,26,"B7",98,3,"但你说"],[108.7083,23,"G#m7",98,2,"我无法只是普通朋友"],[109.8453,23,"C#m7",98,2,"我无法只是普通朋友"],[110.8633,24,"F#m7",98,2,"感情已那么深"],[111.8883,25,"B7sus4",98,3,"叫我怎么能放手"],[112.8683,26,"B7",98,3,"但你说"],[113.8043,27,"E",98,3,"啊　I only want to be your friend"],[115.9253,28,"G#m7",98,3,"啊　I only want to be your friend"],[116.3922,29,"F#m7T",98,4,"做个朋友"],[116.8592,30,"B7",98,4,"做个朋友"],[117.625,27,"E",98,3,"啊　I only want to be your friend"],[119.05,28,"G#m7",98,3,"啊　I only want to be your friend"],[120.375,29,"F#m7T",98,4,"做个朋友"],[121.7,30,"B7",98,4,"做个朋友"],[123.2917,32,"Gm7",98,4,"心中只是 just a"],[126.25,32,"G#m7",98,4,"心中只是 just a"],[128.6138,32,"Gm7",98,4,"心中只是 just a"],[129.3887,33,"F#m7",98,5,"friend　不是情人"],[130.125,32,"G#m7",98,4,"心中只是 just a"],[132.2425,32,"Gm7",98,4,"心中只是 just a"],[132.9166,33,"F#m7",98,5,"friend　不是情人"],[134.2083,35,"Ebm7b5",98,5,"我感激你对我这样"],[134.7112,36,"G#7",98,5,"的坦白"],[135.2141,37,"C#m7",99,1,"但我给你的爱暂时"],[135.9583,35,"Ebm7b5",98,5,"我感激你对我这样"],[137.5023,36,"G#7",98,5,"的坦白"],[138.8713,37,"C#m7",99,1,"但我给你的爱暂时"],[140.6667,35,"Ebm7b5",98,5,"我感激你对我这样"],[142.1154,36,"G#7",98,5,"的坦白"],[143.5642,37,"C#m7",99,1,"但我给你的爱暂时"],[149.125,41,"E",99,2,"间奏 · 一弦击勾弦"],[150.6246,42,"Am",99,2,"二弦回应"],[151.6667,41,"E",99,2,"间奏 · 一弦击勾弦"],[154.4433,42,"Am",99,2,"二弦回应"],[157.2917,55,"Am6",99,5,"收尾 · Am6"],[159.6717,56,"Eadd9",99,5,"尾音 · Eadd9"],[161.5417,55,"Am6",99,5,"收尾 · Am6"],[164.075,56,"Eadd9",99,5,"尾音 · Eadd9"],[165.5,55,"Am6",99,5,"收尾 · Am6"],[171.6283,56,"Eadd9",99,5,"尾音 · Eadd9"]];
 // Low to high strings, frets relative to the capo. Barre from string number down to 1.
 const shapes={
  E:['022100','023100',0,'食指按 3 弦 1 品，中指按 5 弦 2 品，无名指按 4 弦 2 品。检查 1、2 弦都能空弦响。'],
@@ -1019,6 +1100,183 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()})
 window.addEventListener('pagehide',()=>{if(sound)pause()})
 
+// Spellings follow the E shapes on the page. Distances in the ear exercise
+// are measured from a root, independently of inversions on the fretboard.
+const intervalNames={
+ '1':[0,'根音'],'♭3':[3,'小三度'],'3':[4,'大三度'],'4':[5,'纯四度'],
+ '♭5':[6,'减五度'],'5':[7,'纯五度'],'6':[9,'大六度'],'♭♭7':[9,'减七度'],
+ '♭7':[10,'小七度'],'9':[14,'大九度'],'11':[17,'纯十一度']
+}
+const families=[
+ ['大三','1 3 5','三音比根音高 4 个半音。试试 A，再换 Am，听二弦。',{E:'E G♯ B',A:'A C♯ E',Ab:'A♭ C E♭'}],
+ ['小三','1 ♭3 5','把大三和弦的三音降低半音。A 变 Am 时只动二弦。',{Am:'A C E'}],
+ ['小七','1 ♭3 5 ♭7','小三和弦加上小七度。Am 松开三弦，空弦 G 就是小七度。',{Am7:'A C E G','G#m7':'G♯ B D♯ F♯',Gm7:'G B♭ D F','F#m7':'F♯ A C♯ E','F#m7T':'F♯ A C♯ E','C#m7':'C♯ E G♯ B'}],
+ ['半减七','1 ♭3 ♭5 ♭7','把小七和弦的五音降低半音。听减五度，再看它落在哪根弦上。',{'C#m7b5':'C♯ E G B',Cm7b5:'C E♭ G♭ B♭',Bm7b5:'B D F A',Ebm7b5:'E♭ G♭ B♭♭ D♭'}],
+ ['减七','1 ♭3 ♭5 ♭♭7','谱上简写为 Edim。这组按法含减七度 D♭，与 C♯ 同音。',{Edim:'E G B♭ D♭'}],
+ ['属七','1 3 5 ♭7','大三和弦加上小七度。听完 B7 再弹 E，听它怎么落稳。',{B7:'B D♯ F♯ A','G#7':'G♯ B♯ D♯ F♯'}],
+ ['挂四','1 4 5','把 E 的三音换成四音，三弦从 1 品走到 2 品。',{Esus4:'E A B'}],
+ ['属七挂四','1 4 5 ♭7','二弦从 5 品退到 4 品，四音 E 落回三音 D♯，回到 B7。',{B7sus4:'B E F♯ A'}],
+ ['加九','1 3 5 9','六弦空弦是根音。四弦 2 品高八度，再升两品到 F♯，合计 14 个半音。',{Eadd9:'E G♯ B F♯'}],
+ ['小六','1 ♭3 5 6','在 Am 上加大六度。一弦 2 品的 F♯ 会在结尾的 Eadd9 里再次出现。',{Am6:'A C E F♯'}],
+ ['属十一','1 3 5 ♭7 9 11','第 40 小节只拨 5、3、2、1 弦，省去三音和五音。',{B11:'B D♯ F♯ A C♯ E'}],
+ ['小十一','1 ♭3 5 ♭7 9 11','谱标 Am11。图中按法实际多了六音 F♯，省略五、七、九音。',{Am11:'A C E G B D'}],
+ ['斜线低音','1 3 5','A 和弦配 B 低音。第 45 小节拨 5、4、3、2 弦，多出 D，省去 E。',{'A/B':'A C♯ E'}]
+]
+const chordGuide={}
+for(const [family,degrees,tip,entries] of families){
+ for(const [key,spelling] of Object.entries(entries)){
+  const tones=degrees.split(' ').map((d,i)=>({d,n:spelling.split(' ')[i],dist:intervalNames[d][0],name:intervalNames[d][1]}))
+  chordGuide[key]={family,tip,tones}
+ }
+}
+function voicing(k){
+ const {tones}=chordGuide[k]
+ const [frets,fingers,barre]=shapes[k]
+ const first=tones[0].n
+ const rootPC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[first[0]]+(first.includes('♯')?1:first.includes('♭')?-1:0)
+ const skip=({B11:4,'A/B':1,Am6:4})[k]
+ const notes=Array.from(frets,(f,i)=>{
+  const s=6-i
+  if(f==='x'||s===skip)return null
+  const midi=tuning[s]+Number(f),pc=(midi-rootPC+12)%12
+  const tone=tones.find(t=>t.dist%12===pc)??({Am11:{d:'6',n:'F♯',name:'另加六音'},'A/B':s===5?{d:'低',n:'B',name:'指定低音'}:{d:'4',n:'D',name:'另加四音'}})[k]
+  if(!tone)throw Error('未识别的指板音 '+k+' '+s)
+  return {s,f:+f,midi,finger:({1:'食',2:'中',3:'无',4:'小',T:'拇',0:'空'})[fingers[i]],tone}
+ }).filter(Boolean)
+ return {notes,barre,root:notes.find(n=>n.tone.d==='1')}
+}
+function library(start,film=null){
+ const dialog=film?document.createElement('dialog'):$('modal')
+ const resume=film&&!film.paused,trans=film?1:capo
+ const name=k=>displayName(k)+(k==='F#m7T'?' · 拇指':'')
+ const html=`<div class="atlas">
+ <div class="aLearn"></div>
+ <div class="aKeys"><b>全部指型 · ${Object.keys(shapes).length}</b>${families.map(([family,,,entries])=>`<div><span>${family}</span><section>${Object.keys(entries).map(k=>`<button data-key="${k}">${name(k)}</button>`).join('')}</section></div>`).join('')}</div></div>`
+ if(film){
+  film.pause()
+  dialog.id='atlasLayer'
+  dialog.setAttribute('aria-label','和弦图解')
+  dialog.innerHTML=`<div class="modalBar"><h2>和弦图解</h2><button id="backFilm">返回视频 ${icon('close')}</button></div><div class="aBody">${html}</div>`
+  document.body.append(dialog)
+  $('backFilm').onclick=()=>dialog.close()
+  dialog.showModal()
+ }else modal('和弦图解',html,true)
+ const learn=dialog.querySelector('.aLearn'),body=learn.parentElement.parentElement
+ let token=0,timers=[],mode=1,selected
+ function silence(){
+  ++token
+  timers.forEach(clearTimeout);timers=[]
+  sound?.stop()
+  learn.querySelectorAll('.sounding').forEach(el=>el.classList.remove('sounding'))
+ }
+ dialog.addEventListener('close',()=>{
+  silence()
+  if(film){
+   dialog.remove()
+   if(resume&&film.isConnected&&$('modal').open)film.play().catch(()=>{})
+  }else{
+   const url=new URL(location.href)
+   if(url.searchParams.has('chord')){
+    url.searchParams.delete('chord')
+    try{history.replaceState(null,'',url)}catch{}
+   }
+  }
+ },{once:true})
+ const position=n=>n.s+' 弦'+(n.f?' '+n.f+' 品':'空弦')
+ async function play(notes,step=.34){
+  silence()
+  const id=token
+  try{
+   await unlock()
+   if(id!==token||!dialog.open)return
+   const now=ctx.currentTime+.035
+   notes.forEach((n,i)=>{
+    sound.note(now+i*step,n.s,n.midi+trans,step>.5 ? .62 : 1.42,.91-i*.028)
+    const light=on=>{
+     if(id!==token)return
+     for(const el of learn.querySelectorAll('[data-str],[data-deg]')){
+      if((el.dataset.str==n.s&&n.real)||el.dataset.deg===n.tone.d)el.classList.toggle('sounding',on)
+     }
+    }
+    timers.push(setTimeout(()=>light(true),35+i*step*1000),setTimeout(()=>light(false),35+i*step*1000+(step>.5?580:step>.1?330:680)))
+   })
+  }catch(e){if(id===token){learn.querySelector('.aCaption').textContent='请稍后重试，或打开离线包试听。';console.error(e)}}
+ }
+ function load(k){
+  silence()
+  const {tones,family,tip}=chordGuide[k],{notes,barre,root}=voicing(k)
+  notes.forEach(n=>n.real=true)
+  const compare=k==='C#m7b5'?'C#m7':k==='C#m7'?'C#m7b5':null
+  const explain=({
+   'C#m7b5':'小七和弦的五音降半音，就是半减七。四弦从 6 品退到 5 品，G♯ 变成 G。',
+   'C#m7':'只弹中间四根弦，四弦 6 品是五音 G♯。退一品听听半减七。',
+   'Ebm7b5':'谱上的 E♭m7♭5 与视频的 D♯m7♭5 同音。降两次的 B 就是 A。',
+   'F#m7T':'拇指按低音，一弦空弦 E 是小七度。对比横按版，相同的四个音换了位置。'
+  })[k]||tip
+  learn.innerHTML=`<div class="aTop"><div><strong>${name(k)}</strong><span>${family}</span></div>
+   <div><button id="pluckEach">逐弦</button><button id="chordPlay">${icon('speaker')} 合听</button></div></div>
+  <div class="aExplain">${explain}${compare?` <button class="aCompare">对比 ${name(compare)} ⇄</button>`:''}</div>
+  <div class="aHelp">点音程听「根音 → 目标音」 · 半音数从根音算起</div>
+  <div class="aTones ${tones.length>4?'long':''}">${tones.map(t=>`<button data-deg="${t.d}"><b>${t.d} <em>${t.n}</em></b><span>${t.name}</span><small>${t.dist} 半音</small></button>`).join('')}</div>
+  <div class="aModes"><span>点指板听单音</span><div>${['指法','音程','音名'].map((m,i)=>`<button data-mode="${i}">${m}</button>`).join('')}</div></div>
+  <div class="aBoard"></div><div class="aCaption" role="status"></div>
+  <div class="aDesc">${shapes[k][3]}</div>
+  <div class="aInfo">${trans?'夹 '+trans+' 品，实音高 '+trans+' 个半音':'未夹变调夹'} · 音名按指法标记 · × 不弹</div>`
+  const degrees=learn.querySelectorAll('[data-deg]')
+  if(family==='半减七'){
+   const help=document.createElement('div')
+   help.className='aStack'
+   help.textContent='从根音往上叠，依次走 3、3、4 个半音。最后一步若只走 3 个半音，就成了减七和弦。'
+   learn.querySelector('.aDesc').after(help)
+  }
+  function highlight(t,only=null){
+   selected=t
+   const matches=notes.filter(n=>n.tone===t)
+   for(const el of degrees)el.setAttribute('aria-pressed',el.dataset.deg===t.d)
+   for(const el of learn.querySelectorAll('[data-str]'))el.classList.toggle('chosen',matches.some(n=>n.s==el.dataset.str&&(!only||only===n)))
+   learn.querySelector('.aCaption').textContent=t.n+' · '+t.name+'　'+(only?position(only):matches.map(position).join(' / ')||'这组指型省略此音，可单独试听')
+  }
+  degrees.forEach((btn,i)=>btn.onclick=()=>{
+   const t=tones[i]
+   highlight(t)
+   const target=notes.find(n=>n.midi===root.midi+t.dist)??{s:root.s,midi:root.midi+t.dist,tone:t}
+   play(i?[root,target]:[root],.73)
+  })
+  function board(){
+   const low=Math.min(...notes.filter(n=>n.f).map(n=>n.f))
+   const first=low<=2?1:low
+   const x=f=>f===0?70:105+(f-first+.55)*108,y=s=>44+(s-1)*37
+   const strings=Array.from({length:6},(_,i)=>i+1)
+   const frets=Array.from({length:5},(_,i)=>first+i)
+   const markup=`<svg viewBox="0 0 658 255" role="group" aria-label="吉他指板，上方为一弦">
+    <rect x="104" y="27" width="541" height="219" rx="5" fill="#523d2d"/>
+    ${frets.map(f=>`<text x="${x(f)}" y="14">${f} 品</text><path d="M${x(f)+48.6} 27v219" stroke="#ccba99" stroke-width="3"/>`).join('')}
+    <path d="M104 27v219" stroke="#ede3cb" stroke-width="${first===1?8:2}"/>
+    ${strings.map(s=>`<text x="26" y="${y(s)}">${s}弦</text><path d="M105 ${y(s)}h540" stroke="#eedcbe" stroke-width="${1+s*.43}"/>${notes.some(n=>n.s===s)?'':`<text x="70" y="${y(s)}">×</text>`}`).join('')}
+    ${barre?`<path d="M${x(low)} 44V${y(barre)}" stroke="#91d7ba" stroke-width="19" stroke-linecap="round"/>`:''}
+    ${notes.map(n=>`<g data-str="${n.s}" tabindex="0" role="button" aria-label="${position(n)} ${n.tone.n} ${n.tone.name}" transform="translate(${x(n.f)} ${y(n.s)})"><circle r="17"/><text font-size="${[n.finger,n.tone.d,n.tone.n][mode].length>2?15:20}">${[n.finger,n.tone.d,n.tone.n][mode]}</text></g>`).join('')}</svg>`
+   learn.querySelector('.aBoard').innerHTML=markup
+   learn.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode))
+   learn.querySelectorAll('[data-str]').forEach(el=>{
+    const n=notes.find(v=>v.s==el.dataset.str)
+    el.onclick=()=>{highlight(n.tone,n);play([n])}
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}}
+   })
+  }
+  learn.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;board();highlight(selected)})
+  $('chordPlay').onclick=()=>play(notes,.037)
+  $('pluckEach').onclick=()=>play(notes,.41)
+  if(compare)learn.querySelector('.aCompare').onclick=()=>load(compare)
+  dialog.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k))
+  board()
+  highlight(tones.find(t=>t.d===({'C#m7':'5','E':'3','A':'3','Am':'♭3',Esus4:'4',B7sus4:'4','A/B':'3'}[k]||'♭5'))||tones.at(-1))
+  body.scrollTop=0
+ }
+ dialog.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>load(b.dataset.key))
+ load(start)
+}
+
+
 function modal(title,html,wide=false){
  pause()
  $('modalTitle').textContent=title
@@ -1033,16 +1291,6 @@ $('modal').onclick=e=>{if(e.target===$('modal')){
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('modal').close()
 }}
 $('modal').onclose=()=>{if(sound)sound.stop();$('body').innerHTML=''}
-function library(k){
- modal('和弦按法',`<div id="gallery"></div><div class="taglist">${Object.keys(shapes).map((ch,i)=>`<button data-key="${ch}">${displayName(ch)}${ch==='F#m7T'?' · T':''}</button>`).join('')}</div><p>弦从左到右由粗到细。圆点里的 1、2、3、4 对应食指、中指、无名指、小指，T 是拇指。横线表示一根手指同时按多弦，○ 为空弦，× 表示避开。</p>`)
- function load(ch){
-   const [str,,,desc]=shapes[ch]
-   $('gallery').innerHTML=`<div class="shapeLarge"><div><div class="chordname ${ch.length>=5?'long':''}">${displayName(ch)}</div><button id="chordPlay">${icon('speaker')}试听</button></div>${diagram(ch)}</div><h3>6 → 1 弦　${str.split('').join('　').replaceAll('x','×')}</h3><p>${desc}</p>`
-   $('chordPlay').onclick=()=>chordSound(ch)
-   document.querySelectorAll('[data-key]').forEach(btn=>{btn.setAttribute('aria-pressed',btn.dataset.key===ch);btn.onclick=()=>{load(btn.dataset.key);$('body').scrollTop=0}})
- }
- load(k)
-}
 $('library').onclick=$('shapeHelp').onclick=()=>library(key())
 $('tune').onclick=()=>{
  modal('调弦与变调夹',`<h3>先取下变调夹，检查六根弦</h3><p>用标准调弦。按下方按钮听参考音，跟自己的空弦比较。6 弦最粗，1 弦最细。</p><div class="tones">${['E₂','A₂','D₃','G₃','B₃','E₄'].map((note,i)=>`<button data-string="${6-i}">${note}<small>${6-i} 弦</small></button>`).join('')}</div><h3>再选夹的位置</h3><div class="tuner"><select id="capo" aria-label="变调夹位置">${span(0,5).map(n=>`<option value="${n}" ${capo===n?'selected':''}>${n?'夹第 '+n+' 品':'不夹'}</option>`).join('')}</select><strong id="actual"></strong></div><p>原谱使用 E 指法，夹第 1 品听到的是 F 调。从夹子向琴身数，夹子算 0，下一格才是谱上的 1 品。换位置只改变示范音高，图中的指法不变。</p>`)
@@ -1110,7 +1358,9 @@ function watchLesson(initial=1,chapter=0){
  const stamp=seconds=>ordinal(Math.floor(seconds/60))+':'+ordinal(Math.floor(seconds%60))
  modal('普通朋友 · '+films[initial-1].title,`
   <div class="movie">
-   <div class="filmFrame"><video id="film" playsinline controls preload="metadata"></video><span id="filmNotice" hidden role="status"></span></div>
+   <div class="filmColumn"><div class="filmFrame"><video id="film" playsinline controls preload="metadata"></video><span id="filmNotice" hidden role="status"></span></div>
+    <div id="filmGuide" hidden><button id="filmChord"></button><div id="filmLyric"></div><button id="barPractice"></button></div>
+   </div>
    <section class="moviePanel" aria-label="视频选择、章节和播放速度">
     <div id="filmChoice" role="group" aria-label="选择视频">
      ${films.map(({tab})=>`<button aria-controls="film">${tab}</button>`).join('')}
@@ -1133,7 +1383,7 @@ function watchLesson(initial=1,chapter=0){
    <a id="filmLink" target="_blank" rel="noopener">单独打开视频 ↗</a>
   </div>`,true)
  const film=$('film'),speed=$('filmSpeed'),choices=[...$('filmChoice').children]
- let current,waitTimer,practiceIndex,loopFrame
+ let current,waitTimer,practiceIndex,loopFrame,syncFrame
  const loop=$('chapterLoop')
  const notice=$('filmNotice')
  function ready(){
@@ -1213,7 +1463,29 @@ function watchLesson(initial=1,chapter=0){
    cancelAnimationFrame(loopFrame)
    if(repeat>=0)cycle()
   }
+  const guide=$('filmGuide'),chord=$('filmChord'),jump=$('barPractice')
+  guide.hidden=id!==3
+  const here=()=>filmLocations.reduce((cue,next)=>next[0]<=film.currentTime+.0005?next:cue,filmLocations[0])
+  chord.onclick=()=>library(here()[2],film)
+  jump.onclick=()=>{
+   const bar=here()[1]
+   $('modal').close()
+   selectLesson(11)
+   setPosition(whole.findIndex(b=>b.num===bar),0)
+   $('play').focus({preventScroll:true})
+  }
+  let last
   function updateChapter(){
+   if(id===3&&last!==here()){
+    last=here()
+    const [,bar,k,p,line,phrase]=last
+    const label=document.createElement('span'),lineText=document.createElement('b')
+    label.textContent='原谱 '+p+' 页 · 第 '+line+' 行'
+    lineText.textContent=phrase
+    $('filmLyric').replaceChildren(label,lineText)
+    chord.innerHTML='和弦图解 <b>'+displayName(k)+'</b> '+icon('right')
+    jump.textContent='跟弹第 '+bar+' 小节 ›'
+   }
    const n=chapters.reduce((cur,[sec],i)=>sec<=film.currentTime?i:cur,0)
    if(n===active)return
    active=n
@@ -1231,6 +1503,13 @@ function watchLesson(initial=1,chapter=0){
    film.play().catch(()=>{}) // Native play is still available if blocked.
    waiting()
   })
+  cancelAnimationFrame(syncFrame)
+  function sync(){
+   if(id!==3||film.paused||!film.isConnected)return
+   updateChapter()
+   syncFrame=requestAnimationFrame(sync)
+  }
+  film.onplay=()=>{cancelAnimationFrame(syncFrame);sync()}
   film.ontimeupdate=updateChapter
   film.onseeked=()=>{
    updateChapter()
@@ -1262,7 +1541,8 @@ function watchLesson(initial=1,chapter=0){
  $('modal').addEventListener('close',()=>{
   ready()
   cancelAnimationFrame(loopFrame)
-  film.ontimeupdate=film.onseeked=film.onloadedmetadata=null
+  cancelAnimationFrame(syncFrame)
+  film.onplay=film.ontimeupdate=film.onseeked=film.onloadedmetadata=null
   film.pause()
   updateUrl(null)
  },{once:true})
@@ -1284,6 +1564,12 @@ else {
   url.searchParams.delete('rate')
   try{history.replaceState(null,'',url)}catch{}
  }
+}
+
+if(!$('modal').open){
+ const param=new URLSearchParams(location.search).get('chord')
+ const shape=param==='half'?'C#m7b5':param
+ if(shape&&Object.hasOwn(shapes,shape))library(shape)
 }
 
 </script>
