@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<meta name="description" content="跟练陶喆《普通朋友》木吉他弹唱。含视频课、12 个分步练习、实录吉他采样、指法、六线谱和变速循环。">
+<meta name="description" content="跟练陶喆《普通朋友》木吉他弹唱。含主歌教学、全曲跟弹、和弦编配与和声分析、12 个分步练习、实录吉他采样、六线谱和变速循环。">
 <title>普通朋友 · 吉他跟练室</title>
 <style>:root{--bg:#f7f6ef;--paper:#fffefa;--ink:#172e29;--green:#1d5144;--deep:#143e35;--mint:#e2ede3;--gold:#ffb45e;--muted:#66746e;--line:#dce0d5;--accent:#9d4b0a;--mono:"SF Mono",Menlo,Consolas,monospace;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:weight}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
@@ -50,17 +50,17 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 #watch:hover,#filmPractice:hover{background:#286451}
 #modal.wide:has(.movie){width:min(96vw,1320px,calc(125dvh + 250px));max-height:94dvh}
 #modal.wide #body:has(.movie){padding:0}
-.movie{display:grid;grid-template-columns:minmax(0,1fr) 245px}
+.movie{display:grid;grid-template-columns:minmax(0,1fr) 268px}
 #film{display:block;width:100%;aspect-ratio:16/9;background:#102c26;align-self:start}
 .moviePanel{display:flex;flex-direction:column;gap:13px;padding:17px 14px}
-#filmChoice{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#eef0e8;padding:4px;border-radius:11px}
-#filmChoice button{font-size:14px;font-weight:560;color:#4e6059;padding:8px 4px}
+#filmChoice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#eef0e8;padding:4px;border-radius:11px}
+#filmChoice button{font-size:14px;font-weight:560;color:#4e6059;padding:8px 4px;white-space:normal}
 #filmChoice button[aria-pressed=true]{background:var(--deep);color:var(--paper);box-shadow:0 1px 3px #0c1e1924}
 .movieTools,.movieFoot{display:flex;align-items:center;justify-content:space-between}
 .movieTools{padding-inline:6px}
 .movieTools select{font-size:13px;padding:5px 7px}
 #filmChapters{display:grid;gap:4px}
-#filmChapters button{justify-content:flex-start;white-space:normal;text-align:left;gap:10px;padding:10px;font-size:14px}
+#filmChapters button{justify-content:flex-start;white-space:normal;text-align:left;gap:10px;padding:10px;font-size:14px;overflow-wrap:anywhere}
 #filmChapters span{font:12px var(--mono);color:var(--muted)}
 #filmChapters [aria-current=true]{background:var(--mint);color:var(--deep);font-weight:600}
 #filmChapters [aria-current=true] span{color:var(--green)}
@@ -521,7 +521,7 @@ function expandTakes(){
  })
  return moreTakes
 }
-if(!['1','2'].includes(new URLSearchParams(location.search).get('video')))expandTakes()
+if(!['1','2','3'].includes(new URLSearchParams(location.search).get('video')))expandTakes()
 else document.getElementById('modal').addEventListener('close',expandTakes,{once:true})
 class GuitarSound{
  constructor(ctx,destination){
@@ -1096,14 +1096,13 @@ $('source').onclick=()=>{
 }
 render()
 
-const songVideo="./playalong.mp4", songPoster="./playalong.jpg", songChapters=[[0,"前奏"],[19.95,"主歌"],[60.399,"过渡段"],[87.366,"副歌"],[125.119,"间奏"],[135.905,"主歌与副歌再现"],[216.804,"尾声与尾奏"]]
-
-const lessonChapters=[[0,"先听两小节"],[16.583,"左手换和弦"],[71.167,"右手四个动作"],[97.125,"第 3 拍的区别"],[141.208,"跟钢琴开口唱"],[184.042,"只留吉他，你来唱"]], lessonVideo="./lesson-01.mp4", lessonPoster="./lesson-01.jpg"
+const videoFiles=[{"src":"./lesson-01.mp4","poster":"./lesson-01.jpg","chapters":[[0,"先听两小节"],[16.583,"左手换和弦"],[71.167,"右手四个动作"],[97.125,"第 3 拍的区别"],[141.208,"跟钢琴开口唱"],[184.042,"只留吉他，你来唱"]]},{"src":"./playalong.mp4","poster":"./playalong.jpg","chapters":[[0,"前奏"],[19.95,"主歌"],[60.399,"过渡段"],[87.366,"副歌"],[125.119,"间奏"],[135.905,"主歌与副歌再现"],[216.804,"尾声与尾奏"]]},{"src":"./harmony.mp4","poster":"./harmony.jpg","chapters":[[0,"先听两遍",2],[21.125,"前奏 · 半音下行",9],[45.333,"主歌 · 借来的小和弦",2],[77.25,"预副歌 · 五度进行",5],[104.208,"副歌 · 经过和弦",6],[129.458,"副歌后半 · 短暂转向",7],[146.667,"间奏与尾声",11]]}]
 // Append after the practice player, dialog helpers and video metadata.
 function watchLesson(initial=1){
  const films=[
-  {title:'主歌第一课',practice:2,src:lessonVideo,poster:lessonPoster,chapters:lessonChapters},
-  {title:'全曲跟弹 · 原曲速度',practice:11,src:songVideo,poster:songPoster,chapters:songChapters}
+  {tab:'主歌教学',title:'主歌第一课',practice:3,info:'合成中文旁白 · 采样经剪辑、移调与混音'},
+  {tab:'全曲跟弹',title:'全曲跟弹 · 原曲速度',practice:12,info:'纯吉他伴奏 · 逐拍六线谱与和弦提示'},
+  {tab:'和声分析',title:'和弦编配与和声分析',info:'E 调指法 · 夹 1 品听 F 调 · 吉他试听'}
  ]
  const stamp=seconds=>ordinal(Math.floor(seconds/60))+':'+ordinal(Math.floor(seconds%60))
  modal('普通朋友 · '+films[initial-1].title,`
@@ -1111,7 +1110,7 @@ function watchLesson(initial=1){
    <div class="filmFrame"><video id="film" playsinline controls preload="metadata"></video><span id="filmNotice" hidden role="status"></span></div>
    <section class="moviePanel" aria-label="视频选择、章节和播放速度">
     <div id="filmChoice" role="group" aria-label="选择视频">
-     <button aria-controls="film">主歌教学</button><button aria-controls="film">全曲跟弹</button>
+     ${films.map(({tab})=>`<button aria-controls="film">${tab}</button>`).join('')}
     </div>
     <div class="movieTools"><b>章节</b>
      <select id="filmSpeed" aria-label="视频播放速度">
@@ -1130,7 +1129,7 @@ function watchLesson(initial=1){
    <a id="filmLink" target="_blank" rel="noopener">单独打开视频 ↗</a>
   </div>`,true)
  const film=$('film'),speed=$('filmSpeed'),choices=[...$('filmChoice').children]
- let current,waitTimer
+ let current,waitTimer,practiceIndex
  const notice=$('filmNotice')
  function ready(){
   clearTimeout(waitTimer)
@@ -1172,19 +1171,29 @@ function watchLesson(initial=1){
   ready()
   film.pause()
   current=id
-  const {title,practice,src,poster,chapters}=films[id-1]
+  const {title,practice,info}=films[id-1],{src,poster,chapters}=videoFiles[id-1]
   choices.forEach((btn,i)=>btn.setAttribute('aria-pressed',i+1===id))
   $('modalTitle').textContent='普通朋友 · '+title
   film.setAttribute('aria-label',$('modalTitle').textContent)
-  $('filmPractice').innerHTML='练习 '+ordinal(practice+1)+' · '+lessons[practice].title+' '+icon('right')
-  $('filmInfo').textContent=id===1?'合成中文旁白 · 采样经剪辑、移调与混音':'纯吉他伴奏 · 逐拍六线谱与和弦提示'
-  $('filmPiano').hidden=id===2
-  $('filmChapters').innerHTML=chapters.map(([sec,name])=>
-   `<button><span>${stamp(sec)}</span>${name}</button>`).join('')
-  const buttons=[...$('filmChapters').children]
+  $('filmInfo').textContent=info
+  $('filmPiano').hidden=id!==1
+  const buttons=chapters.map(([sec,name])=>{
+   const btn=document.createElement('button'),time=document.createElement('span')
+   time.textContent=stamp(sec)
+   btn.append(time,name)
+   return btn
+  })
+  $('filmChapters').replaceChildren(...buttons)
+  let active=-1
   function updateChapter(){
    const n=chapters.reduce((cur,[sec],i)=>sec<=film.currentTime?i:cur,0)
+   if(n===active)return
+   active=n
    buttons.forEach((btn,i)=>btn.setAttribute('aria-current',n===i?'true':'false'))
+   // The harmony film links each example to the matching practice segment.
+   const number=chapters[n][2]??practice
+   practiceIndex=number-1
+   $('filmPractice').innerHTML='练习 '+ordinal(number)+' · '+lessons[practiceIndex].title+' '+icon('right')
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>{
    film.currentTime=chapters[i][0]
@@ -1192,7 +1201,7 @@ function watchLesson(initial=1){
    film.play().catch(()=>{}) // Native play is still available if blocked.
    waiting()
   })
-  film.ontimeupdate=updateChapter
+  film.ontimeupdate=film.onseeked=updateChapter
   if(poster)film.poster=poster
   else film.removeAttribute('poster')
   film.defaultPlaybackRate=Number(speed.value)
@@ -1205,18 +1214,19 @@ function watchLesson(initial=1){
  choose(initial)
  $('filmPractice').onclick=()=>{
   $('modal').close()
-  selectLesson(films[current-1].practice)
+  selectLesson(practiceIndex)
   $('play').focus({preventScroll:true})
  }
  $('modal').addEventListener('close',()=>{
   ready()
+  film.ontimeupdate=film.onseeked=null
   film.pause()
   updateUrl(null)
  },{once:true})
 }
 $('watch').onclick=()=>watchLesson()
 const linkedFilm=new URLSearchParams(location.search).get('video')
-if(linkedFilm==='1'||linkedFilm==='2')watchLesson(Number(linkedFilm))
+if(['1','2','3'].includes(linkedFilm))watchLesson(Number(linkedFilm))
 else {
  const url=new URL(location.href)
  const lessonIndex=Number(url.searchParams.get('practice'))-1
