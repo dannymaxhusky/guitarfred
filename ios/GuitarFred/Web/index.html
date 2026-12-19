@@ -613,6 +613,67 @@
       font-weight: 900;
     }
 
+    .notation {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      min-width: 0;
+    }
+
+    .notation header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notation h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .notation small {
+      color: #606b80;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    #staff {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      min-width: 0;
+      height: 132px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #staff svg {
+      width: 100%;
+      height: 100%;
+      max-width: 760px;
+      display: block;
+    }
+
+    #staff .abcjs-staff { color: #788398; }
+    #staff .abcjs-lyric { font: 700 13px var(--font); }
+    #staff .root { color: var(--teal); fill: var(--teal); }
+    #staff .playing { color: var(--coral-dark); fill: var(--coral-dark); }
+
+    @media (max-width: 720px) {
+      .notation {
+        grid-area: notation;
+        padding: 10px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--card);
+      }
+      .notation h3 { font-size: 14px; }
+      .notation small { font-size: 11px; }
+      #staff { height: 112px; }
+    }
+
     .analysis {
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr) minmax(220px, .9fr);
@@ -1259,11 +1320,9 @@
 
       .brand h1 {
         max-width: 100%;
-        font-size: 18px;
+        font-size: 16px;
         line-height: 1.08;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        text-wrap: balance;
       }
 
       .brand p {
@@ -1404,6 +1463,7 @@
         grid-template-columns: 1fr;
         grid-template-areas:
           "result"
+          "notation"
           "explain"
           "intervals"
           "voicings";
@@ -1698,6 +1758,13 @@
           <div class="phone-fretboard" id="phoneFretboard" aria-label="手机竖向指板"></div>
 
           <div class="selected-strip" id="selectedStrip" aria-label="当前选择"></div>
+          <section class="notation" aria-labelledby="staffTitle">
+            <header>
+              <h3 id="staffTitle">五线谱</h3>
+              <small id="staffOctave"></small>
+            </header>
+            <div id="staff" role="img"></div>
+          </section>
         </section>
 
         <aside class="analysis" id="analysisPanel" aria-label="实时和弦分析">
@@ -1737,6 +1804,7 @@
     </main>
   </div>
 
+  <script src="./vendor/abcjs-basic-min.js"></script>
   <script>
     const NOTE_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
     const I18N = {
@@ -1757,6 +1825,8 @@
         tuning: "标准调弦 E A D G B E",
         phoneFretboardLabel: "手机竖向指板",
         selectedStripLabel: "当前选择",
+        staffTitle: "五线谱",
+        staffOctave: "吉他记谱 · 实音低八度",
         analysisLabel: "实时和弦分析",
         resultCardLabel: "识别结果",
         resultLive: "实时识别",
@@ -1857,6 +1927,8 @@
         tuning: "Standard tuning E A D G B E",
         phoneFretboardLabel: "Vertical iPhone fretboard",
         selectedStripLabel: "Current selection",
+        staffTitle: "Standard notation",
+        staffOctave: "Guitar sounds an octave lower",
         analysisLabel: "Real-time chord analysis",
         resultCardLabel: "Recognition result",
         resultLive: "Live analysis",
@@ -1957,6 +2029,8 @@
         tuning: "Afinación estándar E A D G B E",
         phoneFretboardLabel: "Diapasón vertical para iPhone",
         selectedStripLabel: "Selección actual",
+        staffTitle: "Pentagrama",
+        staffOctave: "La guitarra suena una octava más grave",
         analysisLabel: "Análisis de acordes en tiempo real",
         resultCardLabel: "Resultado de reconocimiento",
         resultLive: "Análisis en vivo",
@@ -2057,6 +2131,8 @@
         tuning: "標準チューニング E A D G B E",
         phoneFretboardLabel: "iPhone 用の縦向き指板",
         selectedStripLabel: "現在の選択",
+        staffTitle: "五線譜",
+        staffOctave: "ギターの実音は記譜より1オクターブ下",
         analysisLabel: "リアルタイムコード解析",
         resultCardLabel: "解析結果",
         resultLive: "リアルタイム解析",
@@ -2456,6 +2532,14 @@
     const fretboard = document.getElementById("fretboard");
     const phoneFretboard = document.getElementById("phoneFretboard");
     const selectedStrip = document.getElementById("selectedStrip");
+    const staff = document.getElementById("staff");
+    const phoneLayout = window.matchMedia("(max-width: 720px)");
+    function placeNotation() {
+      const anchor = phoneLayout.matches ? document.getElementById("resultCard") : selectedStrip;
+      anchor.after(staff.parentElement);
+    }
+    phoneLayout.addEventListener("change", placeNotation);
+    placeNotation();
     const selectionCount = document.getElementById("selectionCount");
     const chordName = document.getElementById("chordName");
     const chordMeta = document.getElementById("chordMeta");
@@ -2494,6 +2578,8 @@
       document.getElementById("tuningChip").textContent = TEXT.tuning;
       phoneFretboard.setAttribute("aria-label", TEXT.phoneFretboardLabel);
       selectedStrip.setAttribute("aria-label", TEXT.selectedStripLabel);
+      document.getElementById("staffTitle").textContent = TEXT.staffTitle;
+      document.getElementById("staffOctave").textContent = TEXT.staffOctave;
       document.getElementById("analysisPanel").setAttribute("aria-label", TEXT.analysisLabel);
       document.getElementById("resultCard").setAttribute("aria-label", TEXT.resultCardLabel);
       chordPlayLabel.textContent = TEXT.playChord;
@@ -2863,11 +2949,12 @@
       });
     }
 
+    function inPlaybackOrder(notes) {
+      return notes.slice().sort((a, b) => a.midi - b.midi);
+    }
+
     function playChord(notes) {
-      const playable = notes
-        .filter((note) => note.fret !== null)
-        .slice()
-        .sort((a, b) => a.midi - b.midi);
+      const playable = inPlaybackOrder(notes);
 
       if (!playable.length) return;
 
@@ -2999,6 +3086,22 @@
       return messages.join(TEXT.phraseSeparator);
     }
 
+    function chordSpellings(rootPc, quality) {
+      const names = NOTE_NAMES.slice();
+      const letters = "CDEFGAB";
+      const root = letters.indexOf(noteName(rootPc)[0]);
+      // Diminished and augmented fifths use the fifth letter, even at six or eight semitones.
+      const degrees = [0, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6];
+      for (const interval of quality.intervals) {
+        const pc = mod(rootPc + interval, 12);
+        const letter = letters[(root + degrees[interval]) % 7];
+        const alteration = mod(pc - NOTE_NAMES.indexOf(letter), 12);
+        if (alteration === 1) names[pc] = letter + "#";
+        if (alteration === 11) names[pc] = letter + "b";
+      }
+      return names;
+    }
+
     function analyzeChord(notes) {
       const unique = uniqueByPitch(notes);
       const pcs = unique.map((note) => note.pc);
@@ -3011,6 +3114,7 @@
           baseSymbol: TEXT.needMoreNotesSymbol,
           quality: TEXT.noChordQuality,
           rootPc: pcs[0] ?? null,
+          names: NOTE_NAMES,
           intervals: [],
           confidence: TEXT.needAtLeastTwo
         };
@@ -3053,6 +3157,7 @@
           baseSymbol: TEXT.unknownSymbol,
           quality: TEXT.noCommonChord,
           rootPc: null,
+          names: NOTE_NAMES,
           bassPc,
           intervals: [],
           confidence: TEXT.cannotFindRoot
@@ -3069,12 +3174,14 @@
       const best = candidates[0];
       const extension = extensionSuffix(best.extra);
       const baseSymbol = `${noteName(best.rootPc)}${best.quality.suffix}${extension}`;
-      const slash = bassPc !== null && bassPc !== best.rootPc ? `/${noteName(bassPc)}` : "";
+      const names = chordSpellings(best.rootPc, best.quality);
+      const slash = bassPc !== null && bassPc !== best.rootPc ? `/${names[bassPc]}` : "";
 
       return {
         symbol: `${baseSymbol}${slash}`,
         baseSymbol,
         quality: qualityName(best.quality),
+        names,
         rootPc: best.rootPc,
         bassPc,
         intervals: best.intervals,
@@ -3180,6 +3287,7 @@
         for (let fret = 0; fret <= 12; fret += 1) {
           const pc = noteAt(stringIndex, fret);
           const selected = state.selected[stringIndex] === fret;
+          const name = selected ? analysis.names[pc] : noteName(pc);
           const mutedOpen = fret === 0 && state.selected[stringIndex] === null;
           const openSelected = selected && fret === 0;
           const cell = document.createElement("button");
@@ -3192,8 +3300,8 @@
             mutedOpen
               ? TEXT.ariaMuted(translatedStringLabel)
               : openSelected
-                ? TEXT.ariaOpen(translatedStringLabel, noteName(pc))
-                : TEXT.ariaFret(translatedStringLabel, fret, noteName(pc))
+                ? TEXT.ariaOpen(translatedStringLabel, name)
+                : TEXT.ariaFret(translatedStringLabel, fret, name)
           );
           if (mutedOpen) cell.classList.add("muted-open");
           if (selected) cell.classList.add("selected");
@@ -3202,7 +3310,7 @@
           if (isStringVibrating(stringIndex)) cell.classList.add("vibrating");
           if (state.lastHitKey === `${stringIndex}-${fret}`) cell.classList.add("hit");
 
-          cell.appendChild(mutedOpen ? createMuteDot() : openSelected ? createOpenDot(noteName(pc), intervalFor(pc, analysis.rootPc)) : createDot(noteName(pc), selected ? intervalFor(pc, analysis.rootPc) : ""));
+          cell.appendChild(mutedOpen ? createMuteDot() : openSelected ? createOpenDot(name, intervalFor(pc, analysis.rootPc)) : createDot(name, selected ? intervalFor(pc, analysis.rootPc) : ""));
 
           cell.addEventListener("click", () => {
             handleFretClick(stringIndex, fret);
@@ -3247,6 +3355,7 @@
           const translatedStringLabel = stringLabel(stringIndex);
           const pc = noteAt(stringIndex, fret);
           const selected = state.selected[stringIndex] === fret;
+          const name = selected ? analysis.names[pc] : noteName(pc);
           const mutedOpen = fret === 0 && state.selected[stringIndex] === null;
           const openSelected = selected && fret === 0;
           const cell = document.createElement("button");
@@ -3259,8 +3368,8 @@
             mutedOpen
               ? TEXT.ariaMuted(translatedStringLabel)
               : openSelected
-                ? TEXT.ariaOpen(translatedStringLabel, noteName(pc))
-                : TEXT.ariaFret(translatedStringLabel, fret, noteName(pc))
+                ? TEXT.ariaOpen(translatedStringLabel, name)
+                : TEXT.ariaFret(translatedStringLabel, fret, name)
           );
           if (mutedOpen) cell.classList.add("muted-open");
           if (selected) cell.classList.add("selected");
@@ -3269,7 +3378,7 @@
           if (isStringVibrating(stringIndex)) cell.classList.add("vibrating");
           if (state.lastHitKey === `${stringIndex}-${fret}`) cell.classList.add("hit");
 
-          cell.appendChild(mutedOpen ? createMuteDot() : openSelected ? createOpenDot(noteName(pc), intervalFor(pc, analysis.rootPc)) : createDot(noteName(pc), selected ? intervalFor(pc, analysis.rootPc) : ""));
+          cell.appendChild(mutedOpen ? createMuteDot() : openSelected ? createOpenDot(name, intervalFor(pc, analysis.rootPc)) : createDot(name, selected ? intervalFor(pc, analysis.rootPc) : ""));
           cell.addEventListener("click", () => {
             handleFretClick(stringIndex, fret);
           });
@@ -3295,6 +3404,88 @@
       });
       phoneFretboard.appendChild(wave);
     }
+
+    function writtenOctave(note) {
+      // Guitar sounds one octave below written pitch. ABC uppercase C is middle C.
+      return Math.round((note.midi - NOTE_NAMES.indexOf(note.name[0])) / 12);
+    }
+
+    function writtenPitch(note) {
+      const [letter, accidental] = note.name;
+      const octave = writtenOctave(note);
+      const prefix = accidental === "#" ? "^" : accidental === "b" ? "_" : "";
+      const marks = octave < 4 ? ",".repeat(4 - octave) : "'".repeat(octave - 4);
+      return prefix + letter + marks;
+    }
+
+    function staffMusic(ordered) {
+      const header = "X:1\nL:1/4\nK:C clef=treble-8\n";
+      if (!ordered.length) return header + "x4 |]";
+      const pitches = ordered.map(writtenPitch);
+      const chord = [...new Set(pitches)];
+      // A chromatic cluster can contain two pitches on the same staff line.
+      // In that case keep the individual notes legible instead of overprinting them.
+      const positions = new Set(chord.map(pitch => pitch.replace(/^[_^]/, "")));
+      const stacked = chord.length > 1 && positions.size === chord.length ? "[" + chord.join("") + "]2 | " : "";
+      const sequence = pitches.map((pitch, index) =>
+        pitches[index - 1] === "_" + pitch ? "=" + pitch : pitch
+      );
+      const labels = ordered.map(note => note.name.replace("#", "♯").replace("b", "♭"));
+      return header + stacked + sequence.join(" ") + " |]\nw: " + (stacked ? "* " : "") + labels.join(" ");
+    }
+
+    function renderStaff(notes, analysis) {
+      if (!window.ABCJS) {
+        staff.parentElement.hidden = true;
+        return;
+      }
+      const ordered = inPlaybackOrder(notes);
+      const width = Math.min(640, Math.round(staff.clientWidth * .94));
+      const music = staffMusic(ordered);
+      const key = width + music;
+      // Keep the engraving in place while playback only changes the highlighted notes.
+      if (staff.dataset.score !== key) {
+        ABCJS.renderAbc(staff, music, {
+          staffwidth: width, add_classes: true, selectTypes: false,
+          paddingtop: 0, paddingbottom: 0, paddingleft: 4, paddingright: 4,
+          format: { stretchlast: true }
+        });
+        staff.style.removeProperty("height");
+        const svg = staff.querySelector("svg");
+        for (const group of svg.querySelectorAll(".abcjs-note")) {
+          const head = group.querySelector(".abcjs-notehead").getBBox();
+          const label = group.querySelector(".abcjs-lyric tspan");
+          if (label) label.setAttribute("x", head.x + head.width / 2);
+        }
+        const bounds = svg.getBBox();
+        svg.setAttribute("viewBox", [bounds.x - 4, bounds.y - 4, bounds.width + 8, bounds.height + 8].join(" "));
+        svg.setAttribute("aria-hidden", "true");
+        staff.dataset.score = key;
+      }
+      const label = ordered.map(note => note.name + writtenOctave(note)).join(" · ");
+      staff.setAttribute("aria-label", label || TEXT.noNotesShort);
+      const groups = [...staff.querySelectorAll(".abcjs-note")];
+      if (groups.length > ordered.length) {
+        groups.shift().classList.toggle("playing", state.lastHitKey === "stack");
+      }
+      groups.forEach((group, index) => {
+        const note = ordered[index];
+        group.classList.toggle("root", note.pc === analysis.rootPc);
+        group.classList.toggle("playing", isStringVibrating(note.stringIndex));
+      });
+    }
+
+    function currentSelection() {
+      const notes = selectedNotes();
+      const analysis = analyzeChord(notes);
+      notes.forEach((note) => { note.name = analysis.names[note.pc]; });
+      return { notes, analysis };
+    }
+
+    new ResizeObserver(() => {
+      const { notes, analysis } = currentSelection();
+      renderStaff(notes, analysis);
+    }).observe(staff);
 
     function renderSelected(notes, analysis) {
       selectedStrip.innerHTML = "";
@@ -3368,7 +3559,7 @@
         .join(TEXT.phraseSeparator);
 
       const bassText = analysis.bassPc !== null && analysis.bassPc !== analysis.rootPc
-        ? TEXT.bassCopy(noteName(analysis.bassPc), analysis.symbol)
+        ? TEXT.bassCopy(analysis.names[analysis.bassPc], analysis.symbol)
         : "";
 
       whyCopy.textContent = TEXT.whyCopy({
@@ -3437,7 +3628,7 @@
       return element;
     }
 
-    function createChordDiagram(frets, rootPc) {
+    function createChordDiagram(frets, { rootPc, names }) {
       const svg = svgElement("svg", {
         class: "chord-chart",
         viewBox: "0 0 170 142",
@@ -3546,7 +3737,7 @@
           x,
           y
         });
-        note.textContent = noteName(pc);
+        note.textContent = names[pc];
         svg.appendChild(note);
       });
 
@@ -3584,30 +3775,32 @@
         copy.appendChild(title);
         copy.appendChild(hint);
 
-        const chart = createChordDiagram(option.frets, analysis.rootPc);
+        const chart = createChordDiagram(option.frets, analysis);
 
         item.appendChild(copy);
         item.appendChild(chart);
-        item.addEventListener("click", () => {
+        const chooseVoicing = () => {
+          chordPlaybackToken += 1;
+          clearHitState();
           state.selected = option.frets.slice();
           update();
-        });
+        };
+        item.addEventListener("click", chooseVoicing);
         item.addEventListener("keydown", (event) => {
           if (event.key !== "Enter" && event.key !== " ") return;
           event.preventDefault();
-          state.selected = option.frets.slice();
-          update();
+          chooseVoicing();
         });
         voicingList.appendChild(item);
       });
     }
 
     function update() {
-      const notes = selectedNotes();
-      const analysis = analyzeChord(notes);
+      const { notes, analysis } = currentSelection();
       renderFretboard(analysis);
       renderPhoneFretboard(analysis);
       renderSelected(notes, analysis);
+      renderStaff(notes, analysis);
       renderResult(notes, analysis);
       renderPlayMode();
       renderIntervals(notes, analysis);

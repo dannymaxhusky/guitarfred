@@ -1,7 +1,8 @@
-const CACHE_NAME = "guitarfret-v11";
+const CACHE_NAME = "guitarfret-v12";
 const ASSETS = [
   "./",
   "./index.html",
+  "./vendor/abcjs-basic-min.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
