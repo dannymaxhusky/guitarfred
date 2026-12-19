@@ -8,8 +8,9 @@ CC0 1.0 Universal
 https://github.com/sfzinstruments/karoryfer.shinyguitar/blob/master/LICENSE
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Adaptation for guitar practice
-40–74.mp3 are chromatic MIDI notes E2–D5, trimmed, filtered, tuned to A4 = 440 Hz,
-resampled from the nearest recorded note, levelled and faded to four seconds.
-75.mp3 is a short percussive guitar tap (perc_2_rr1_1), not a pitched note.
-All files are mono MP3 at 32 kHz, 96 kbps.
+Adaptation for Ordinary Friends
+104 picked recordings on 13 root notes, with 3 dynamic layers and 2, 4, 2 recorded takes per layer.
+26 string releases, 15 multi-string mutes, 12 single-string mutes and 4 body taps.
+The source audio was trimmed, EQ'd, faded and volume-matched. The web bank contains mono 32 kHz MP3.
+Recorded notes are transposed and sequenced with varying touch, dynamics, string dampers and articulations.
+This is a programmed performance. The recordings are individual notes and noises.

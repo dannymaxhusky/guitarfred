@@ -147,8 +147,9 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict'
-async function loadGuitarBytes(){
- const response=await fetch('./acoustic-6e72cc9b36.bin')
+const bankInfo=[[40,1,-6.072,0.247725],[40,1,-7.383,0.22737],[40,2,-4.71,0.24793],[40,2,-4.108,0.245825],[40,2,-4.237,0.246467],[40,2,-4.141,0.244286],[40,3,-1.736,0.284109],[40,3,-1.337,0.276654],[40,0,0.0,0.244956],[40,0,0.0,0.199154],[42,1,-11.319,0.339518],[42,1,-10.069,0.370656],[42,2,-7.088,0.435943],[42,2,-6.754,0.443318],[42,2,-6.892,0.411393],[42,2,-5.482,0.397963],[42,3,-4.72,0.422848],[42,3,-4.276,0.4315],[42,0,0.0,0.308127],[42,0,0.0,0.349913],[45,1,-5.607,0.431368],[45,1,-5.414,0.383031],[45,2,-2.704,0.404035],[45,2,-2.791,0.457394],[45,2,-2.245,0.405728],[45,2,-2.323,0.411988],[45,3,-0.105,0.436492],[45,3,-1.233,0.492205],[45,0,0.0,0.268069],[45,0,0.0,0.230268],[48,1,-8.614,0.27901],[48,1,-9.407,0.251115],[48,2,-8.505,0.326977],[48,2,-8.945,0.331776],[48,2,-8.234,0.321186],[48,2,-8.14,0.31696],[48,3,-5.874,0.375961],[48,3,-5.867,0.342333],[48,0,0.0,0.287925],[48,0,0.0,0.228324],[51,1,-4.669,0.320605],[51,1,-4.741,0.296404],[51,2,-3.997,0.349508],[51,2,-3.378,0.349455],[51,2,-3.43,0.381297],[51,2,-3.34,0.344994],[51,3,-1.307,0.429259],[51,3,-1.547,0.480343],[51,0,0.0,0.30307],[51,0,0.0,0.221967],[54,1,0.667,0.269079],[54,1,0.129,0.325821],[54,2,0.601,0.380559],[54,2,1.147,0.316315],[54,2,1.309,0.453658],[54,2,1.268,0.344453],[54,3,1.57,0.435655],[54,3,1.1,0.469788],[54,0,0.0,0.355522],[54,0,0.0,0.226406],[57,1,-4.438,0.27103],[57,1,-4.098,0.277499],[57,2,-3.437,0.303026],[57,2,-3.512,0.297319],[57,2,-3.492,0.293053],[57,2,-3.628,0.300719],[57,3,-2.837,0.395513],[57,3,-2.409,0.387646],[57,0,0.0,0.2567],[57,0,0.0,0.32545],[60,1,-4.284,0.242297],[60,1,-3.628,0.233874],[60,2,-3.358,0.246824],[60,2,-3.506,0.249504],[60,2,-2.574,0.284671],[60,2,-2.771,0.246458],[60,3,-1.835,0.338942],[60,3,-1.587,0.365618],[60,0,0.0,0.367124],[60,0,0.0,0.36151],[63,1,-3.234,0.378827],[63,1,-3.174,0.369487],[63,2,-2.56,0.373315],[63,2,-2.149,0.370095],[63,2,-2.692,0.387841],[63,2,-2.037,0.352809],[63,3,-1.718,0.465463],[63,3,-1.532,0.499645],[63,0,0.0,0.333395],[63,0,0.0,0.314019],[66,1,1.826,0.317196],[66,1,2.27,0.344921],[66,2,2.641,0.464479],[66,2,2.82,0.455425],[66,2,2.959,0.457737],[66,2,2.921,0.39903],[66,3,3.081,0.589876],[66,3,2.648,0.577093],[66,0,0.0,0.385251],[66,0,0.0,0.37286],[69,1,-3.732,0.364924],[69,1,-2.718,0.428767],[69,2,-2.53,0.396978],[69,2,-2.605,0.389661],[69,2,-2.497,0.465294],[69,2,-2.355,0.37929],[69,3,-1.795,0.788513],[69,3,-0.969,0.646845],[69,0,0.0,0.296675],[69,0,0.0,0.300239],[72,1,-4.168,0.248475],[72,1,-4.072,0.278292],[72,2,-3.664,0.420128],[72,2,-3.503,0.397606],[72,2,-3.353,0.432441],[72,2,-3.363,0.393454],[72,3,-3.106,0.675817],[72,3,-3.061,0.587771],[72,0,0.0,0.44721],[72,0,0.0,0.479859],[75,1,-1.167,0.288235],[75,1,-0.151,0.259485],[75,2,0.369,0.408246],[75,2,1.44,0.53439],[75,2,1.112,0.5584],[75,2,1.521,0.450117],[75,3,1.949,0.82824],[75,3,0.739,0.829786],[75,0,0.0,0.320145],[75,0,0.0,0.407994],[-2,0,0.0,0.278168],[-2,0,0.0,0.231385],[-2,0,0.0,0.239413],[-2,0,0.0,0.25778],[-2,0,0.0,0.263696],[-3,0,0.0,0.325425],[-3,0,0.0,0.372031],[-3,0,0.0,0.34723],[-3,0,0.0,0.416837],[-3,0,0.0,0.30383],[-4,0,0.0,0.342712],[-4,0,0.0,0.317194],[-4,0,0.0,0.323863],[-4,0,0.0,0.29184],[-4,0,0.0,0.354433],[-5,0,0.0,0.329179],[-5,0,0.0,0.288559],[-5,0,0.0,0.259746],[-5,0,0.0,0.248214],[-11,0,0.0,0.290111],[-11,0,0.0,0.337384],[-12,0,0.0,0.355737],[-12,0,0.0,0.430509],[-13,0,0.0,0.370703],[-13,0,0.0,0.383927],[-14,0,0.0,0.326214],[-14,0,0.0,0.333898],[-15,0,0.0,0.38318],[-15,0,0.0,0.385067],[-16,0,0.0,0.417615],[-16,0,0.0,0.498408]]
+async function loadGuitarBytes(part){
+ const response=await fetch('./'+["acoustic-607770cefc.bin","acoustic-3ddd3d45c6.bin"][part])
  if(!response.ok)throw Error('采样包暂时无法读取')
  return response.arrayBuffer()
 }
@@ -295,7 +296,7 @@ function compile(b,num,second=false){
    let key=b.chords.filter(([k])=>t>=k).at(-1)[1]
    const ns=parseNotes(sign,key)
    const next=data[i+1]?.[0]??beats
-   return {t,sign,ns,key,dt:next-t,info:action(sign,ns)}
+   return {t,sign,ns,key,num,dt:next-t,info:action(sign,ns)}
  })
  return {...b,num,beats,events,second,cues,cue:second?b.alt:b.cue}
 }
@@ -318,170 +319,283 @@ const lessons=[
  ['连弹','全曲跟弹','含反复与尾声','按谱展开反复。间奏后按 D.S. 回主歌第二段，第二次到尾声记号就跳往 Coda。','录一遍自己的演奏，回听低音是否对拍、切分有没有提前、歌声是否从容。',whole]
 ].map(([group,title,tag,intro,goal,bars],id)=>({group,title,tag,intro,goal,bars,id}))
 
-// Shinyguitar, D. Smolken, CC0. Tuning correction baked into the web bank.
-let bodyTap
-const acousticNotes=new Map()
-async function decodeGuitars(){
- const decoder=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,32000)
- const bytes=await loadGuitarBytes()
- const offsets=new DataView(bytes)
- let offset=0
- const jobs=[]
- for(let midi=40;midi<=75;midi++){
-   const count=offsets.getUint32(offset,true)
-   offset+=4
-   if(!count||offset+count>bytes.byteLength)throw Error('采样包不完整')
-   const mp3=bytes.slice(offset,offset+count)
-   offset+=count
-   jobs.push(async()=>{
-     const buffer=await new Promise((resolve,reject)=>decoder.decodeAudioData(mp3,resolve,reject))
-     if(midi===75){bodyTap=buffer;return}
-     const data=buffer.getChannelData(0),size=Math.min(data.length,Math.round(buffer.sampleRate*.2))
-     let energy=0
-     for(let i=0;i<size;i++)energy+=data[i]**2
-     const rms=Math.sqrt(energy/size)
-     if(rms>.001)acousticNotes.set(midi,{buffer,level:.56*(.2/rms)**.65})
+// Shared expression for the live player and the uncompressed video mix.
+// Musical positions are always absolute. A delayed offbeat never shifts the next beat.
+class GuitarPerformance {
+ constructor(bank,sink,seed=142) {
+  this.bank=bank;this.sink=sink;this.seed=seed
+  this.layers=new Map();this.roots=[];this.last=new Map()
+  bank.forEach(([key,layer],i)=>{
+   const tag=key+'/'+layer
+   if(!this.layers.has(tag))this.layers.set(tag,[])
+   this.layers.get(tag).push(i)
+   if(layer&&!this.roots.includes(key))this.roots.push(key)
+  })
+  this.reset()
+ }
+ reset(){
+  this.held=[];this.prevKey=null;this.bar=-1;this.dyn=1;this.swing=.02
+ }
+ rnd(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
+ between(a,b){return a+(b-a)*this.rnd()}
+ choose(root,layer){
+  const key=root+'/'+layer,list=this.layers.get(key)
+  const prev=this.last.get(key)
+  const pick=prev===undefined?Math.floor(this.rnd()*list.length):(prev+1+Math.floor(this.rnd()*(list.length-1)))%list.length
+  this.last.set(key,pick)
+  return list[pick]
+ }
+ emit(i,start,gain,rate=1,pan=0,hold=.24,release=.056,offset=0,attack=.0007,from=1,bend=0) {
+  const v={i,start,gain:gain*this.bank[i][3],rate,pan,hold,release,offset,attack,from,bend}
+  this.sink.strike(v)
+  return v
+ }
+ damp(v,time,tail){
+  if(!v||time>=v.start+v.hold)return
+  v.hold=Math.max(.009,time-v.start)
+  v.release=tail
+  this.sink.damp(v)
+ }
+ stopStrings(when,tail=.038){
+  this.held.forEach(v=>this.damp(v,when,tail))
+  this.held=[]
+ }
+ tap(when,accent=1){
+  this.stopStrings(when-.009,.022)
+  if(!accent)return
+  // Palm contact, the rattle of the wound strings and a quieter soundboard tap.
+  const vel=accent*this.between(.91,1.08)
+  this.emit(this.choose(-3,0),when,1.04*vel,this.between(.96,1.035),.06,.126,.08)
+  this.emit(this.choose(-2,0),when+this.between(.001,.006),vel*this.between(.24,.43),this.between(.90,1.01),.10,.050,.052)
+  this.emit(this.choose(this.rnd()<.65?-4:-5,0),when+this.between(-.002,.004),vel*this.between(.24,.49),this.between(.91,1.0),-.14,.133,.062)
+ }
+ switchKey(k,time,connected){
+  if(k&&this.prevKey&&k!==this.prevKey){
+   const shape=shapes[k][0],lead=this.between(.038,.076)
+   let moving=false
+   this.held.forEach((v,s)=>{
+    if(!v||v.start+v.hold<time-.09||connected.includes(s))return
+    if(v.f===Number(shape[6-s]))return
+    this.damp(v,time-lead+this.between(0,.021),this.between(.043,.086))
+    if(v.f>0)moving=true
+    this.held[s]=null
    })
+   if(moving&&!connected.length){
+    const root=[42,48,54,54,40][Math.floor(this.rnd()*5)]
+    this.emit(this.choose(root,0),time-lead+.007,this.between(.067,.122),this.between(.97,1.015),-.10,.082,.054)
+   }
+  }
+  if(k)this.prevKey=k
+ }
+ note(start,s,midi,f,tech,vel,hold,layer,precise=false){
+  const old=this.held[s],slur=['h','p','s'].includes(tech)
+  const root=midi===46?48:this.roots.reduce((v,k)=>Math.abs(k-midi)<Math.abs(v-midi)?k:v)
+  const i=this.choose(root,layer)
+  const drift=precise?0:this.between(-1.45,1.45)
+  const rate=2**((midi-root+(drift-this.bank[i][2])/100)/12)
+  const off=tech==='n'?.046:slur?this.between(.041,.074):0
+  const atk=tech==='n'?.007:slur?.0059:.0008
+  const slide=tech==='s'&&old&&Math.abs(old.midi-midi)<6
+  const ratio=slide?2**((old.midi-midi)/12):1
+  const bend=slide?this.between(.039,.064):0
+  // The left hand is still moving on a slur. Crossfade a resonating string
+  // instead of retriggering the pick. String number in the dry mute set runs low to high.
+  const fast=old&&start-old.start<.16
+  const gap=slur?.001:fast?.009:this.between(.018,.035)
+  this.damp(old,start-gap,.027)
+  if(slur) {
+   this.emit(this.choose(-10-(7-s),0),start-.002,tech==='h'?.079:tech==='s'?.068:.044,.925,0,.026,.023)
+  }else if(old&&old.f&&old.midi!==midi&&start-old.start<.84&&s<=3&&!fast&&old.hold+old.start>start-.1) {
+   this.emit(this.choose(-10-(7-s),0),start-gap,this.between(.031,.064),.84,0,.018,.019)
+  }
+  const pan=(3.25-s)*.05+this.between(-.014,.014)
+  const v=this.emit(i,start,vel,rate,pan,hold,this.between(.13,.23),off,atk,ratio,bend)
+  this.held[s]=Object.assign(v,{midi,f})
+ }
+ play(e,time,sec,capo=1){
+  const {ns,sign,t=0,key,num=0,dt=.5}=e
+  if(t===0){
+   this.bar++
+   // Four-bar contour, softer answer, then lift into the chorus.
+   const section=num>=27&&num<=34?1.105:num>=45?.92:num>=18&&num<=22?.92:1
+   this.dyn=section*[1,.94,1.025,.91][this.bar%4]*this.between(.966,1.037)
+   this.swing=this.between(.022,.036)
+  }
+  if(sign==='-')return
+  const off=t%1===.5,slow=sign.startsWith('~'),chord=ns.length>=3,slap=sign==='X'
+  const quick=dt<.29||ns.some(n=>n.tech)
+  const duration=dt*sec
+  const pulse=slap?.012:quick?.002:off?this.swing:t===0?0:.004
+  const shift=(pulse+this.between(-.0065,.0065))*Math.min(1,sec/.72)
+  const when=time+Math.min(shift,duration*.25)
+  if(sign==='.'||slap){
+   this.tap(when,slap?(t===3?.77:.89)*this.dyn:0)
+   return
+  }
+  this.switchKey(key,when,ns.filter(n=>n.tech).map(n=>n.s))
+  const bass=ns[0]?.s>=4
+  const legato=ns.some(n=>n.tech)
+  const strum=slow?this.between(.019,.031):this.between(.005,.0145)
+  const lean=chord&&!bass&&this.rnd()<.38
+  const shape=slow?.68:chord?(bass?.82:t===3.5?.575:t===2?.665:.64):ns.length===2?.76:1
+  const accent=(t===0?1.07:quick?.97:off?.91:t===2?1:.965)*this.dyn*this.between(.933,1.055)
+  let stagger=0
+  const ordered=lean?[...ns].reverse():ns
+  ordered.forEach(({s,f,tech},j)=>{
+   if(j)stagger+=strum*this.between(.68,1.31)
+   const hit=when+Math.min(stagger,.32*duration)
+   const touch=tech==='h'?.84:tech==='p'?.72:tech==='s'?.87:tech==='n'?.87:1
+   const balance=s>=4?(chord?1.02:1.00):chord?(s===1?.91:s===2?.74:.805):.90
+   const line=chord?1:((s===1||s===2)&&f>0&&t>2.4?.89:1)
+   const vel=shape*balance*accent*touch*line*this.between(.92,1.07)
+   const body=vel/(chord?.70:1)+this.between(-.12,.08)
+   let layer=body<.69?1:body>1.093?3:2
+   if(legato&&tech)layer=this.rnd()<.60?1:2
+   if(t===0&&s>=5&&this.rnd()<.78)layer=2
+   let hold=sec*(s>=5?2.7:3.05)*this.between(.92,1.055)
+   if(chord&&!slow&&!bass)hold=sec*(t===3.5?this.between(.24,.48):this.between(.37,.61))
+   if(slow)hold=num===56?3.97:3.45
+   if(num===45&&t===1)hold=4.12
+   if(sign==='321'&&t===3.5&&s===1)hold=this.between(.46,.71)*sec
+   if(s>=5&&t===0&&num>=9&&num<=15)hold=sec*this.between(.77,1.02)
+   if(e.hold)hold=e.hold
+   this.note(hit,s,tuning[s]+f+capo,f,tech,vel,Math.min(4.23,hold),layer)
+  })
+ }
+}
+
+
+// Recordings are keyed by playing strength and take, never by a pre-rendered chord.
+const recorded=new Map(),acousticNotes=new Map()
+let bodyTap
+async function decodeGuitars(part){
+ const bytes=await loadGuitarBytes(part)
+ const decoder=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,32000)
+ const view=new DataView(bytes),jobs=[]
+ let pos=0
+ while(pos<bytes.byteLength){
+  const id=view.getUint16(pos,true),size=view.getUint32(pos+2,true)
+  pos+=6
+  if(!bankInfo[id]||!size||pos+size>bytes.byteLength)throw Error('吉他音色包不完整')
+  const clip=bytes.slice(pos,pos+size)
+  pos+=size
+  jobs.push(async()=>{
+   const audio=await new Promise((ok,fail)=>decoder.decodeAudioData(clip,ok,fail))
+   recorded.set(id,audio)
+   const [root,layer]=bankInfo[id]
+   if(layer&&(!acousticNotes.has(root)||layer===2))acousticNotes.set(root,id)
+   if(root===-3)bodyTap=audio
+  })
  }
  await Promise.all(Array.from({length:4},async()=>{
-   while(jobs.length){try{await jobs.shift()()}catch{/* Another sample can cover a missing pitch. */}}
+  while(jobs.length){try{await jobs.shift()()}catch{/* Other takes remain playable. */}}
  }))
 }
-const guitarReady=decodeGuitars().catch(()=>{}).then(()=>acousticNotes.size)
-function nearestSample(midi){
- for(let step=0;step<=12;step++){
-   if(acousticNotes.has(midi-step))return midi-step
-   if(acousticNotes.has(midi+step))return midi+step
- }
- return null
+const guitarReady=decodeGuitars(0).catch(()=>{}).then(()=>acousticNotes.size)
+let moreTakes
+function expandTakes(){
+ if(!moreTakes)moreTakes=guitarReady.then(async()=>{
+  try{await decodeGuitars(1)}catch{/* Basic set has all roots and muted strings. */}
+  $('voiceStatus').textContent=recorded.size===bankInfo.length?'实录采样 · 多力度':acousticNotes.size?'实录采样 · 基础音色':'音色加载失败，请刷新'
+  return recorded.size
+ })
+ return moreTakes
 }
-// The plucked-string model is kept as a fallback if a browser cannot decode the samples.
-class GuitarSound {
+if(!['1','2'].includes(new URLSearchParams(location.search).get('video')))expandTakes()
+else document.getElementById('modal').addEventListener('close',expandTakes,{once:true})
+class GuitarSound{
  constructor(ctx,destination){
-  this.c=ctx;this.cache=new Map();this.voices=new Set();this.strings=[]
+  this.c=ctx;this.voices=new Set()
+  this.perform=new GuitarPerformance(bankInfo,this,193)
   const bus=this.bus=ctx.createGain()
-  bus.gain.value=.88
+  bus.gain.value=1.46
+  const hpf=ctx.createBiquadFilter(),eq=ctx.createBiquadFilter()
+  hpf.type='highpass';hpf.frequency.value=58
+  eq.type='highshelf';eq.frequency.value=2900;eq.gain.value=-2.5
   const out=ctx.createDynamicsCompressor()
-  out.threshold.value=-13;out.knee.value=11;out.ratio.value=3;out.attack.value=.004;out.release.value=.12
-  out.connect(destination);bus.connect(out)
-  const ir=ctx.createBuffer(2,Math.floor(ctx.sampleRate*.59),ctx.sampleRate)
+  out.threshold.value=-10;out.knee.value=9;out.ratio.value=3;out.attack.value=.005;out.release.value=.12
+  out.connect(destination);bus.connect(hpf);hpf.connect(eq);eq.connect(out)
+  const ir=ctx.createBuffer(2,Math.floor(ctx.sampleRate*.66),ctx.sampleRate)
   for(let j=0;j<2;j++){
    const buf=ir.getChannelData(j)
    let low=0
-   for(let i=Math.floor(.016*ctx.sampleRate);i<buf.length;i++){
-    low=low*.66+.34*(Math.random()*2-1)
-    buf[i]=low*Math.exp(-9.5*i/ctx.sampleRate)
+   for(let i=Math.floor(.018*ctx.sampleRate);i<buf.length;i++){
+    low=low*.62+.38*(Math.random()*2-1)
+    buf[i]=low*Math.exp(-10*i/ctx.sampleRate)
    }
   }
   const space=ctx.createConvolver(),send=ctx.createGain()
-  space.buffer=ir;send.gain.value=.135
-  bus.connect(send);send.connect(space);space.connect(out)
+  space.buffer=ir;send.gain.value=.205
+  eq.connect(send);send.connect(space);space.connect(out)
  }
- sample(string,midi,tech){
-  const kind=tech==='n'?'n':tech?'l':''
-  const id=[string,midi,kind].join('/')
-  if(this.cache.has(id))return this.cache.get(id)
-  const sr=32000,len=Math.ceil(sr*4.7),buffer=this.c.createBuffer(1,len,sr)
-  const b=buffer.getChannelData(0),hz=440*2**((midi-69)/12)
-  const pp=.173+.007*string
-  let seed=127+string*919+midi
-  const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*2-1
-  const body=f=>.58+.86/(1+((f-107)/21)**2)+.6/(1+((f-203)/38)**2)+.3/(1+((f-380)/65)**2)+.15/(1+((f-930)/150)**2)
-  function add(freq,a,k,phase){
-   const w=2*Math.PI*freq/sr,d=Math.exp(-k/sr),coef=2*Math.cos(w)*d,d2=d*d
-   let v=a*Math.sin(phase),prev=a*Math.sin(phase-w)/d
-   const last=Math.min(len,Math.ceil(7.8*sr/k))
-   for(let i=0;i<last;i++){
-    b[i]+=v
-    const y=coef*v-d2*prev
-    prev=v;v=y
-   }
+ strike(v){
+  const {i,start,pan,offset,attack,from,bend}=v
+  const [m,layer,cents,gain]=bankInfo[i]
+  let id=i
+  if(!recorded.has(i)){
+   if(layer){
+    // The first download already has a medium take at each sampled pitch.
+    let diff=Infinity
+    for(const [n,k] of acousticNotes)if(Math.abs(n-m)<diff){id=k;diff=Math.abs(n-m)}
+   }else id=bankInfo.findIndex(([n,l],k)=>!l&&m===n&&recorded.has(k))
   }
-  for(let n=1;n<=Math.min(44,Math.floor(10500/hz));n++){
-   const f=hz*n*Math.sqrt(1+.000038*(n*n-1))
-   const a=body(f)*Math.sin(n*pp*Math.PI)/n**1.27*(.95+.11*rng())*(kind==='n'&&n>1?.08:1)
-   const phase=rng()*.7
-   const k=1.06+.0012*hz+.108*n+.00000037*f*f+(n>5?.55:0)
-   add(f,a,k,phase)
-   if(n<8)add(f*(1.0006+.00055*rng()),.21*a,k*.8,phase+.6)
-   if(n<18)add(f*1.004,.31*a,k+17,phase+.3)
-  }
-  const touch=kind?.36:1
-  for(const f of [102,190,377,568])add(f,.103*touch,34+f/35,rng()*3.1)
-  let lo=0,hi=0,peak=0
-  for(let i=0;i<len;i++){
-   const t=i/sr
-   if(t<.065){lo+=.33*(rng()-lo);hi+=.06*(lo-hi);b[i]+=(lo-hi)*.36*touch*Math.exp(-t*99)}
-   b[i]*=Math.min(1,i/(sr*(kind?.004:.0018)))*Math.min(1,(len-i)/1600)
-   peak=Math.max(peak,Math.abs(b[i]))
-  }
-  const level=(string>=4?.39:.295)/Math.max(.45,peak)
-  for(let i=0;i<len;i++)b[i]*=level
-  if(this.cache.size>=70)this.cache.delete(this.cache.keys().next().value)
-  this.cache.set(id,buffer)
-  return buffer
- }
- noise(type){
-  if(this.cache.has(type))return this.cache.get(type)
-  const sr=32000,buff=this.c.createBuffer(1,Math.ceil(sr*.19),sr),a=buff.getChannelData(0)
-  let lp=0,prev=0
-  for(let i=0;i<a.length;i++){
-    const t=i/sr,x=Math.random()*2-1
-    lp=lp*.58+x*.42;prev=prev*.85+.15*lp
-    const sin=f=>Math.sin(2*Math.PI*f*t),dec=k=>Math.exp(-t*k)
-    a[i]=Math.min(1,i/14)*(type==='slap'?(.49*(lp-prev)+.12*x)*dec(55)+.165*sin(182)*dec(52)+.088*sin(370)*dec(70):(.12*sin(type==='strong'?1360:930)+.06*lp)*dec(124))
-  }
-  this.cache.set(type,buff);return buff
- }
- cut(v,time){
-  if(!v||v.cut&&v.cut<=time)return
-  v.cut=time
-  v.env.gain.cancelScheduledValues(time)
-  v.env.gain.setTargetAtTime(0,time,.006)
-  try{v.src.stop(time+.045)}catch{}
- }
- fire(when,buffer,vel,duration,offset=0,attack=0,rate=1){
+  if(!recorded.has(id))return
+  const [actual,,tune,trim]=bankInfo[id]
+  const rate=v.rate*2**((m-actual+(cents-tune)/100)/12)
   const src=this.c.createBufferSource(),env=this.c.createGain()
-  src.buffer=buffer;env.gain.value=vel
-  src.playbackRate.value=rate
-  if(attack){
-    env.gain.setValueAtTime(0,when)
-    env.gain.linearRampToValueAtTime(vel,when+attack)
-  }
-  src.connect(env);env.connect(this.bus)
-  const v={src,env}
+  src.buffer=recorded.get(id)
+  src.playbackRate.setValueAtTime(rate*from,start)
+  if(bend)src.playbackRate.exponentialRampToValueAtTime(rate,start+bend)
+  const level=v.gain*trim/gain
+  env.gain.setValueAtTime(0,start);env.gain.linearRampToValueAtTime(level,start+attack)
+  src.connect(env)
+  if(this.c.createStereoPanner){
+   const pos=this.c.createStereoPanner();pos.pan.value=pan
+   env.connect(pos);pos.connect(this.bus);v.pos=pos
+  }else env.connect(this.bus)
+  Object.assign(v,{src,env,level})
   this.voices.add(v)
+  src.onended=()=>{src.disconnect();env.disconnect();v.pos?.disconnect();this.voices.delete(v)}
+  src.start(start,offset)
+  this.damp(v)
+ }
+ damp(v){
+  if(!v.env||!this.voices.has(v))return
+  const t=v.start+v.hold,tail=v.release
+  const g=v.env.gain
+  g.cancelScheduledValues(t)
+  g.setValueAtTime(v.level,t)
+  g.linearRampToValueAtTime(v.level*.25,t+.5*tail)
+  g.linearRampToValueAtTime(v.level*.035,t+.815*tail)
+  g.linearRampToValueAtTime(0,t+tail)
+  v.src.stop(t+tail+.005)
+ }
+ note(t,s,midi,hold,velocity=1,tech=''){
+  this.perform.note(t,s,midi,0,tech,velocity,hold,2,true)
+ }
+ click(t,strong=false){
+  const src=this.c.createOscillator(),env=this.c.createGain()
+  src.frequency.value=strong?1280:900
+  env.gain.setValueAtTime(strong?.135:.095,t)
+  env.gain.exponentialRampToValueAtTime(.0001,t+.065)
+  src.connect(env);env.connect(this.bus)
+  const v={src,env};this.voices.add(v)
   src.onended=()=>{src.disconnect();env.disconnect();this.voices.delete(v)}
-  env.gain.setTargetAtTime(0,when+duration,.055)
-  src.start(when,offset);src.stop(when+duration+.24)
-  return v
+  src.start(t);src.stop(t+.072)
  }
- note(when,s,midi,duration,velocity=1,technique=''){
-  const old=this.strings[s]
-  this.cut(old,when)
-  const base=nearestSample(midi),sample=acousticNotes.get(base)
-  const rate=sample?2**((midi-base)/12):1
-  const legato=['h','p','s'].includes(technique)
-  const gain=velocity*(technique==='p'?.86:legato?.94:1)
-  const v=sample?
-    this.fire(when,sample.buffer,gain*sample.level*(s>=4?1:.84),duration,legato?.041:technique==='n'?.085:0,legato?.006:.0018,rate):
-    this.fire(when,this.sample(s,midi,technique),gain,duration)
-  v.midi=midi;this.strings[s]=v
-  if(technique==='s'&&old){
-   v.src.playbackRate.setValueAtTime(rate*2**(Math.max(-4,Math.min(4,old.midi-midi))/12),when)
-   v.src.playbackRate.exponentialRampToValueAtTime(rate,when+.095)
+ stop(){
+  this.perform.reset()
+  const t=this.c.currentTime
+  for(const v of this.voices){
+   const g=v.env.gain
+   if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t)
+   else g.cancelScheduledValues(t)
+   g.setTargetAtTime(0,t,.004)
+   try{v.src.stop(t+.019)}catch{}
   }
  }
- slap(when,velocity=1){
-  this.strings.forEach(v=>this.cut(v,when));this.strings=[]
-  if(velocity){
-   if(bodyTap)this.fire(when,bodyTap,velocity*.65,.15,0,.00065)
-   this.fire(when,this.noise('slap'),velocity*(bodyTap?.45:1),.16)
-  }
- }
- click(when,strong=false){this.fire(when,this.noise(strong?'strong':'weak'),strong?.94:.67,.07)}
- stop(){this.voices.forEach(v=>this.cut(v,this.c.currentTime));this.strings=[]}
 }
+
 
 const $=id=>document.getElementById(id)
 const pict={
@@ -628,7 +742,7 @@ $('done').onclick=()=>{let i=lesson.id;if(completed.has(i))completed.delete(i);e
 
 let ctx, sound, timer, frame, pending=[], playing=false, pos=0, stream=[], origin, seconds, pass=0, request=0, startAt=0
 guitarReady.then(n=>{
- $('voiceStatus').textContent=n?'木吉他实录采样':'采样不可用，已启用合成音'
+ $('voiceStatus').textContent=n?'实录采样 · 基础音色':'音色加载失败，请刷新'
 })
 async function unlock(){
  if(!ctx){
@@ -638,22 +752,17 @@ async function unlock(){
    sound=new GuitarSound(ctx,ctx.destination)
  }
  if(ctx.state!=='running')await ctx.resume()
- if(!acousticNotes.size){
-  await Promise.race([guitarReady,new Promise(resolve=>setTimeout(resolve,1200))])
-  if(!acousticNotes.size)$('voiceStatus').textContent='当前使用备用合成音'
+ if(!acousticNotes.size)$('voiceStatus').textContent='正在加载吉他录音'
+ const loaded=await guitarReady
+ if(loaded<13){
+  await expandTakes()
+  if(!acousticNotes.size)throw Error('吉他录音加载失败，请刷新或使用离线包')
  }
+ expandTakes()
 }
-function soundError(err){pause();toast('声音未启动，请用 Safari 或 Chrome 打开后重试');console.error(err)}
+function soundError(err){pause();toast(!acousticNotes.size?'吉他录音加载失败，请刷新或使用离线包':'声音未启动，请用 Safari 或 Chrome 打开后重试');console.error(err)}
 function ring(obj,when,sec){
- const {ns,sign,t}=obj
- if(sign==='X'){sound.slap(when,.88);return}
- if(sign==='.'){sound.slap(when,0);return}
- const slow=sign.startsWith('~')
- const mult=(Number.isInteger(t)?1:.89)*(ns.length>2?.78:1)
- ns.forEach(({s,f,tech},j)=>{
-   const velocity=mult*(s>=4?.94:1)
-   sound.note(when+j*(slow?.031:.003),s,tuning[s]+f+capo,Math.min(4.3,Math.max(1.35,sec*3.4)),velocity,tech)
- })
+ sound.perform.play(obj,when,sec,capo)
 }
 function pause(){
  ++request
@@ -834,7 +943,7 @@ $('help').onclick=()=>modal('读谱与跟练',`<h3>第一次拿起琴</h3><p>先
 <h3>装饰音</h3><p>H 击弦，左手指尖直接敲下目标品。P 勾弦，先按住低品，高品手指轻带一下弦再离开。S 滑音，按弦不松力滑到新位置。N 自然泛音，虚触对应品丝正上方，拨弦即离开。拍数上的小圆点表示细分音，三连音和快装饰音按示范间隔跟弹。</p>
 <h3>怎样看反复记号</h3><p>先走第一房，返回主歌开头唱第二段，再跳到第二房。间奏后 D.S. 返回记号处，唱「我猜」，直接走第二房。再次遇到尾声记号，跳到 Coda 的 A/B，留心 2/4 和 4/4 的交替。</p>
 <h3>关于示范</h3><p>依据《普通朋友》吉他谱第 97–99 页，词为陶喆、娃娃，曲为陶喆，王鹰、许评华编配。小节号按原谱顺序标出。第一练是简化伴奏，后面按谱分段。速度为练习设定。部分装饰音、延音和自由延长按教学节奏近似，字的位置仅供提示。可点「分段谱」查看整段并选取小节。</p>
-<h3>吉他音色</h3><p>木吉他实录来自 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/master/Samples/acoustic" target="_blank" rel="noopener">Shinyguitar</a>（D. Smolken 的拱面吉他麦克风录音，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>）。采样做过裁剪、淡出和 MP3 转码，并校正音高和力度。高音区用邻近采样移调，击勾弦、滑音与泛音为近似示范。拍弦结合琴身敲击采样与合成弦响，节拍声由程序合成。若采样无法加载，则使用备用合成音。</p>`)
+<h3>吉他音色</h3><p>吉他单音与演奏杂音来自 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/master/Samples/acoustic" target="_blank" rel="noopener">Shinyguitar</a>（D. Smolken 的拱面吉他麦克风录音，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>）。程序按谱演奏，低音、齐拨和轻拨使用不同力度。先载入基础录音，再补齐三档力度和不同次拨弦。拍弦用闷弦与琴身敲击录音，节拍器单独合成。击弦、勾弦、滑音和泛音是近似示范。</p>`)
 
 // Public edition: the tabs are drawn from the same events as the player.
 function shortTab(b){
