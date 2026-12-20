@@ -175,6 +175,76 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
  #filmLyric span{font-size:12px}
  #filmChord,#barPractice{font-size:13px}
 }
+#earEntry,#filmEar,.earPlay{background:var(--mint);color:var(--green);padding:10px 14px;font-size:14px;font-weight:630}
+#earEntry{display:flex;margin:-3px 0 14px;max-width:100%}
+#earEntry b{font-weight:450;margin-left:8px}
+#filmEar{margin-top:auto}#filmEar:not([hidden])+#filmPractice{margin-top:0}
+#toneGuide,#nowTones{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#toneGuide{font-size:12px;min-height:33px;color:var(--muted);margin:-5px 0 13px}
+#pitchMode{padding:4px 6px;border:1px solid var(--line);font-size:12px}
+#pitchMode:after{content:"⇄"}
+#nowTones button{padding:4px 8px;gap:5px;color:var(--green);background:#edf3ea}
+#nowTones b{font:600 16px Georgia}
+#nowTones small{font-size:11px;color:#56665e}
+#nowTones button:hover,.earPlay:hover{background:#d1e6d5}
+#modal:has(#earLab){width:min(670px,96vw);max-height:94dvh}
+#earLab button{font-weight:580}
+#earLab button:disabled{opacity:.42;cursor:default}
+#earLab .earSteps{display:flex;gap:4px;padding:4px;background:#edf0e8;border-radius:13px}
+#earLab .earSteps button{flex:1;padding:10px 0;font-size:14px}
+#earLab button[aria-pressed=true],#earLab .earMain{background:var(--deep);color:white}
+#body #earLab h3{margin:20px 0 7px;font-size:21px;line-height:1.42}
+#earLab .earMain{display:flex;margin:18px 0 0 auto;padding:12px 17px}
+.earFoot,.earActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.earFoot{border-top:1px solid var(--line);padding-top:13px;margin-top:18px;font-size:12px;color:var(--muted)}
+#earLab .earActions .earMain{margin:0 0 0 auto}
+.earCompare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.earCompare>div{padding:20px 4px;background:var(--deep);color:var(--paper);border-radius:16px;text-align:center}
+.earCompare small{font-size:13px;color:#d4e4d5}
+.earCompare button{background:#fff9e9;padding:9px 17px;border-radius:24px}
+.earChord{font:600 30px Georgia;display:flex;align-items:center;justify-content:center;gap:9px;margin:21px auto 15px}
+.earChord i{font:17px system-ui;color:#95afa6}
+.earChord strong{color:var(--gold)}
+#earLab .earWhy{border-left:3px solid var(--gold);padding:9px 0 9px 15px;margin:20px 0 16px}
+#earLab .earWhy p{margin:5px 0}
+.earGrid{display:grid;grid-template-columns:.8fr repeat(3,1fr);text-align:center;gap:5px;align-items:stretch}
+.earGrid>b{align-self:center;font-size:12px;color:var(--muted)}
+.earGrid button,.earAnswers button{background:#eef2e9;padding:8px 2px;min-height:41px;color:var(--deep)}
+.earGrid .toneCell{display:flex;flex-direction:column;gap:0;font-size:13px}
+.toneCell small{font-size:11px;opacity:.78}
+.toneCell b{font:600 24px Georgia;margin-bottom:3px}
+.earGrid .shift{background:#ffeacd;color:#894100}
+#earLab button.lit{background:var(--gold);color:var(--deep)}
+#earLab button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #569a80}
+.earAnswers{display:flex;gap:8px;margin:17px 0;flex-wrap:wrap}
+.earAnswers button{min-width:100px;flex:1;padding:12px;font-size:16px}
+.earN{margin-top:20px;font-size:13px;color:var(--accent)}
+#earLab summary{cursor:pointer;font-weight:600;margin:6px 0}
+@media(max-width:600px){
+ #earEntry{font-size:12px;gap:5px;padding:9px}#earEntry b{margin-left:0}
+ #body #earLab h3{font-size:18px}
+ #earLab .earSteps button{font-size:12px}
+ .earChord{gap:4px;font-size:23px}.earCompare small{font-size:11px}
+ #toneGuide{margin:2px 0 10px}#nowTones{gap:4px}#nowTones button{padding:4px 6px}
+ .earGrid button{gap:3px}.earGrid .ic{width:13px}
+ .earAnswers button{min-width:73px;font-size:13px}
+ .earFoot{font-size:11px}.earPlay,#earLab .earMain{padding:10px;font-size:13px}
+}
+@media(max-width:360px){#earEntry b{font-size:11px}.earFoot{font-size:10px}#earEntry .ic:last-child{display:none}}
+
+#earEntry[hidden],#filmEar[hidden],.earCurtain,#earCount,.noTab :is(#harmonicRole,#harmonicWhy,.top,.teacher,.sequence,.goal,#intro,#earEntry){display:none}
+.listenHead{display:flex;align-items:center;justify-content:space-between;padding:13px 20px 4px;color:var(--green);font-size:15px;gap:8px}
+#maskScore{padding:6px 11px;background:var(--mint);font-weight:600;font-size:13px}
+#harmonicWhy{padding:2px 20px 13px;font-size:14px;line-height:1.75;color:#41584d;border-bottom:1px solid var(--line)}
+.noTab #earCount{display:inline;font-size:13px}
+.noTab .earCurtain{display:grid;place-items:center;background:var(--deep);text-align:center;color:var(--paper);padding:48px 10px;gap:18px}
+.earCurtain .ic{width:40px;height:40px;color:var(--gold)}
+.earCurtain b{font-size:20px}.earCurtain p{font-size:14px;line-height:1.8;color:#deeade}
+.noTab .listenHead{padding-bottom:13px}.noTab .stage{margin-top:15px}
+@media(max-width:600px){.listenHead{padding:10px 13px 4px;font-size:14px}#harmonicWhy{font-size:13px;padding:1px 13px 10px}#maskScore{font-size:12px}}
+
+.noTab #title,.noTab .index{display:none} .noTab .heading>div:first-child:after{content:"听一遍，再试弹";font-weight:600} .noTab #earCount{font-size:12px}
+#earLab .earSteps button{white-space:normal} @media(max-width:600px){#earLab .earWhy{margin:12px 0 10px;padding-block:4px}.earFoot{margin-top:10px;padding-top:9px}}
 </style>
 </head>
 <body>
@@ -197,7 +267,11 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
    </div>
   </div>
   <p id="intro"></p>
+  <button id="earEntry" aria-haspopup="dialog"><i data-i="speaker"></i> 听懂主歌 <b>换成 A，味道还一样吗？</b><i data-i="right"></i></button>
   <div class="stage">
+    <div class="listenHead"><b id="harmonicRole"></b><span id="earCount"></span><button id="maskScore" aria-pressed="false">遮谱听一遍</button></div>
+    <div id="harmonicWhy"></div>
+    <div class="earCurtain"><i data-i="speaker"></i><b>先哼低音，再找最高音</b><p>用下方播放键听示范。自己弹一遍，再揭晓。<br>试着说出刚才的低音和一个没动的音。</p></div>
     <div class="top">
       <section class="fingering">
         <div class="kicker"><span>左手指法</span><button id="listen" aria-label="试听当前和弦" title="试听当前和弦"><i data-i="speaker"></i>试听</button></div>
@@ -207,6 +281,7 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
       <section class="tabbox">
         <div class="tabtitle"><span id="barmeta"></span><span id="upnext"></span></div>
         <div id="now"><div id="pulse"></div><div><h3 id="move"></h3><small id="detail"></small></div></div>
+        <div id="toneGuide"><button id="pitchMode"></button><div id="nowTones"></div></div>
         <div class="staff"><div class="linehead"><div>拍</div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><div>手</div></div><div id="notes"></div></div>
         <div class="under"><span id="cue"></span><div><button id="backstep" aria-label="上一步"><i data-i="left"></i></button><button id="step">单步<i data-i="right"></i></button></div></div>
       </section>
@@ -240,9 +315,9 @@ footer a,.downloads a,#body a{color:var(--green);text-underline-offset:3px}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict'
-const bankInfo=[[40,1,-6.072,0.247725],[40,1,-7.383,0.22737],[40,2,-4.71,0.24793],[40,2,-4.108,0.245825],[40,2,-4.237,0.246467],[40,2,-4.141,0.244286],[40,3,-1.736,0.284109],[40,3,-1.337,0.276654],[40,0,0.0,0.244956],[40,0,0.0,0.199154],[42,1,-11.319,0.339518],[42,1,-10.069,0.370656],[42,2,-7.088,0.435943],[42,2,-6.754,0.443318],[42,2,-6.892,0.411393],[42,2,-5.482,0.397963],[42,3,-4.72,0.422848],[42,3,-4.276,0.4315],[42,0,0.0,0.308127],[42,0,0.0,0.349913],[45,1,-5.607,0.431368],[45,1,-5.414,0.383031],[45,2,-2.704,0.404035],[45,2,-2.791,0.457394],[45,2,-2.245,0.405728],[45,2,-2.323,0.411988],[45,3,-0.105,0.436492],[45,3,-1.233,0.492205],[45,0,0.0,0.268069],[45,0,0.0,0.230268],[48,1,-8.614,0.27901],[48,1,-9.407,0.251115],[48,2,-8.505,0.326977],[48,2,-8.945,0.331776],[48,2,-8.234,0.321186],[48,2,-8.14,0.31696],[48,3,-5.874,0.375961],[48,3,-5.867,0.342333],[48,0,0.0,0.287925],[48,0,0.0,0.228324],[51,1,-4.669,0.320605],[51,1,-4.741,0.296404],[51,2,-3.997,0.349508],[51,2,-3.378,0.349455],[51,2,-3.43,0.381297],[51,2,-3.34,0.344994],[51,3,-1.307,0.429259],[51,3,-1.547,0.480343],[51,0,0.0,0.30307],[51,0,0.0,0.221967],[54,1,0.667,0.269079],[54,1,0.129,0.325821],[54,2,0.601,0.380559],[54,2,1.147,0.316315],[54,2,1.309,0.453658],[54,2,1.268,0.344453],[54,3,1.57,0.435655],[54,3,1.1,0.469788],[54,0,0.0,0.355522],[54,0,0.0,0.226406],[57,1,-4.438,0.27103],[57,1,-4.098,0.277499],[57,2,-3.437,0.303026],[57,2,-3.512,0.297319],[57,2,-3.492,0.293053],[57,2,-3.628,0.300719],[57,3,-2.837,0.395513],[57,3,-2.409,0.387646],[57,0,0.0,0.2567],[57,0,0.0,0.32545],[60,1,-4.284,0.242297],[60,1,-3.628,0.233874],[60,2,-3.358,0.246824],[60,2,-3.506,0.249504],[60,2,-2.574,0.284671],[60,2,-2.771,0.246458],[60,3,-1.835,0.338942],[60,3,-1.587,0.365618],[60,0,0.0,0.367124],[60,0,0.0,0.36151],[63,1,-3.234,0.378827],[63,1,-3.174,0.369487],[63,2,-2.56,0.373315],[63,2,-2.149,0.370095],[63,2,-2.692,0.387841],[63,2,-2.037,0.352809],[63,3,-1.718,0.465463],[63,3,-1.532,0.499645],[63,0,0.0,0.333395],[63,0,0.0,0.314019],[66,1,1.826,0.317196],[66,1,2.27,0.344921],[66,2,2.641,0.464479],[66,2,2.82,0.455425],[66,2,2.959,0.457737],[66,2,2.921,0.39903],[66,3,3.081,0.589876],[66,3,2.648,0.577093],[66,0,0.0,0.385251],[66,0,0.0,0.37286],[69,1,-3.732,0.364924],[69,1,-2.718,0.428767],[69,2,-2.53,0.396978],[69,2,-2.605,0.389661],[69,2,-2.497,0.465294],[69,2,-2.355,0.37929],[69,3,-1.795,0.788513],[69,3,-0.969,0.646845],[69,0,0.0,0.296675],[69,0,0.0,0.300239],[72,1,-4.168,0.248475],[72,1,-4.072,0.278292],[72,2,-3.664,0.420128],[72,2,-3.503,0.397606],[72,2,-3.353,0.432441],[72,2,-3.363,0.393454],[72,3,-3.106,0.675817],[72,3,-3.061,0.587771],[72,0,0.0,0.44721],[72,0,0.0,0.479859],[75,1,-1.167,0.288235],[75,1,-0.151,0.259485],[75,2,0.369,0.408246],[75,2,1.44,0.53439],[75,2,1.112,0.5584],[75,2,1.521,0.450117],[75,3,1.949,0.82824],[75,3,0.739,0.829786],[75,0,0.0,0.320145],[75,0,0.0,0.407994],[-2,0,0.0,0.278168],[-2,0,0.0,0.231385],[-2,0,0.0,0.239413],[-2,0,0.0,0.25778],[-2,0,0.0,0.263696],[-3,0,0.0,0.325425],[-3,0,0.0,0.372031],[-3,0,0.0,0.34723],[-3,0,0.0,0.416837],[-3,0,0.0,0.30383],[-4,0,0.0,0.342712],[-4,0,0.0,0.317194],[-4,0,0.0,0.323863],[-4,0,0.0,0.29184],[-4,0,0.0,0.354433],[-5,0,0.0,0.329179],[-5,0,0.0,0.288559],[-5,0,0.0,0.259746],[-5,0,0.0,0.248214],[-11,0,0.0,0.290111],[-11,0,0.0,0.337384],[-12,0,0.0,0.355737],[-12,0,0.0,0.430509],[-13,0,0.0,0.370703],[-13,0,0.0,0.383927],[-14,0,0.0,0.326214],[-14,0,0.0,0.333898],[-15,0,0.0,0.38318],[-15,0,0.0,0.385067],[-16,0,0.0,0.417615],[-16,0,0.0,0.498408]]
+const bankInfo=[[40,1,-6.072,0.247725],[40,1,-7.383,0.22737],[40,2,-4.71,0.24793],[40,2,-4.108,0.245825],[40,2,-4.237,0.246467],[40,2,-4.141,0.244286],[40,3,-1.736,0.284109],[40,3,-1.337,0.276654],[40,0,0.0,0.244956],[40,0,0.0,0.199154],[42,1,-11.319,0.339518],[42,1,-10.069,0.370656],[42,2,-7.088,0.435943],[42,2,-6.754,0.443318],[42,2,-6.892,0.411393],[42,2,-5.482,0.397963],[42,3,-4.72,0.422848],[42,3,-4.276,0.4315],[42,0,0.0,0.308127],[42,0,0.0,0.349913],[45,1,-5.607,0.431368],[45,1,-5.414,0.383031],[45,2,-2.704,0.404035],[45,2,-2.791,0.457394],[45,2,-2.245,0.405728],[45,2,-2.323,0.411988],[45,3,-0.105,0.436492],[45,3,-1.233,0.492205],[45,0,0.0,0.268069],[45,0,0.0,0.230268],[48,1,-8.614,0.27901],[48,1,-9.407,0.251115],[48,2,-8.505,0.326977],[48,2,-8.945,0.331776],[48,2,-8.234,0.321186],[48,2,-8.14,0.31696],[48,3,-5.874,0.375961],[48,3,-5.867,0.342333],[48,0,0.0,0.287925],[48,0,0.0,0.228324],[51,1,-4.669,0.320605],[51,1,-4.741,0.296404],[51,2,-3.997,0.349508],[51,2,-3.378,0.349455],[51,2,-3.43,0.381297],[51,2,-3.34,0.344994],[51,3,-1.307,0.429259],[51,3,-1.547,0.480343],[51,0,0.0,0.30307],[51,0,0.0,0.221967],[54,1,0.667,0.269079],[54,1,0.129,0.325821],[54,2,0.601,0.380559],[54,2,1.147,0.316315],[54,2,1.309,0.453658],[54,2,1.268,0.344453],[54,3,1.57,0.435655],[54,3,1.1,0.469788],[54,0,0.0,0.355522],[54,0,0.0,0.226406],[57,1,-4.438,0.27103],[57,1,-4.098,0.277499],[57,2,-3.437,0.303026],[57,2,-3.512,0.297319],[57,2,-3.492,0.293053],[57,2,-3.628,0.300719],[57,3,-2.837,0.395513],[57,3,-2.409,0.387646],[57,0,0.0,0.2567],[57,0,0.0,0.32545],[60,1,-4.284,0.242297],[60,1,-3.628,0.233874],[60,2,-3.358,0.246824],[60,2,-3.506,0.249504],[60,2,-2.574,0.284671],[60,2,-2.771,0.246458],[60,3,-1.835,0.338942],[60,3,-1.587,0.365618],[60,0,0.0,0.367124],[60,0,0.0,0.36151],[63,1,-3.234,0.378827],[63,1,-3.174,0.369487],[63,2,-2.56,0.373315],[63,2,-2.149,0.370095],[63,2,-2.692,0.387841],[63,2,-2.037,0.352809],[63,3,-1.718,0.465463],[63,3,-1.532,0.499645],[63,0,0.0,0.333395],[63,0,0.0,0.314019],[66,1,1.826,0.317196],[66,1,2.27,0.344921],[66,2,2.641,0.464479],[66,2,2.82,0.455425],[66,2,2.959,0.457737],[66,2,2.921,0.39903],[66,3,3.081,0.589876],[66,3,2.648,0.577093],[66,0,0.0,0.385251],[66,0,0.0,0.37286],[69,1,-3.732,0.364924],[69,1,-2.718,0.428767],[69,2,-2.53,0.396978],[69,2,-2.605,0.389661],[69,2,-2.497,0.465294],[69,2,-2.355,0.37929],[69,3,-1.795,0.788513],[69,3,-0.969,0.646845],[69,0,0.0,0.296675],[69,0,0.0,0.300239],[72,1,-4.168,0.248475],[72,1,-4.072,0.278292],[72,2,-3.664,0.420128],[72,2,-3.503,0.397606],[72,2,-3.353,0.432441],[72,2,-3.363,0.393454],[72,3,-3.106,0.675817],[72,3,-3.061,0.587771],[72,0,0.0,0.44721],[72,0,0.0,0.479859],[75,1,-1.167,0.288235],[75,1,-0.151,0.259485],[75,2,0.369,0.408246],[75,2,1.44,0.53439],[75,2,1.112,0.5584],[75,2,1.521,0.450117],[75,3,1.949,0.82824],[75,3,0.739,0.829786],[75,0,0.0,0.320145],[75,0,0.0,0.407994],[-2,0,0.0,0.278168],[-2,0,0.0,0.231385],[-2,0,0.0,0.239413],[-2,0,0.0,0.25778],[-2,0,0.0,0.263696],[-3,0,0.0,0.325425],[-3,0,0.0,0.372031],[-3,0,0.0,0.34723],[-3,0,0.0,0.416837],[-3,0,0.0,0.30383],[-4,0,0.0,0.342712],[-4,0,0.0,0.317194],[-4,0,0.0,0.323863],[-4,0,0.0,0.29184],[-4,0,0.0,0.354433],[-5,0,0.0,0.329179],[-5,0,0.0,0.288559],[-5,0,0.0,0.259746],[-5,0,0.0,0.248214],[-11,0,0.0,0.290111],[-11,0,0.0,0.337384],[-12,0,0.0,0.355737],[-12,0,0.0,0.430509],[-13,0,0.0,0.370703],[-13,0,0.0,0.383927],[-14,0,0.0,0.326214],[-14,0,0.0,0.333898],[-15,0,0.0,0.38318],[-15,0,0.0,0.385067],[-16,0,0.0,0.417615],[-16,0,0.0,0.498408],[40,1,-4.797,0.254255],[40,1,-4.857,0.249135],[40,3,-1.544,0.282314],[40,3,-0.843,0.277263],[40,4,5.383,0.311103],[40,4,6.137,0.324564],[40,4,2.331,0.306863],[40,4,2.714,0.32838],[42,1,-10.664,0.35582],[42,1,-9.844,0.367089],[42,3,-3.841,0.465809],[42,3,-2.754,0.398639],[42,4,-0.366,0.572724],[42,4,0.769,0.509041],[42,4,0.28,0.556729],[42,4,-2.136,0.593925],[45,1,-5.333,0.353765],[45,1,-3.937,0.370928],[45,3,-0.716,0.495945],[45,3,-0.866,0.437112],[45,4,0.821,0.593818],[45,4,1.291,0.599369],[45,4,0.867,0.59176],[45,4,2.738,0.591504],[48,1,-9.649,0.263758],[48,1,-9.412,0.253325],[48,3,-5.782,0.371688],[48,3,-5.855,0.376791],[48,4,-4.224,0.458196],[48,4,-2.469,0.476081],[48,4,-4.498,0.632612],[48,4,-2.39,0.470033],[51,1,-4.877,0.305402],[51,1,-4.485,0.306434],[51,3,-1.833,0.485261],[51,3,-1.629,0.463037],[51,4,-8.08,0.579925],[51,4,-9.193,0.532693],[51,4,-9.569,0.618074],[51,4,-8.139,0.587181],[54,1,0.54,0.322877],[54,1,-0.345,0.3612],[54,3,1.449,0.47673],[54,3,1.03,0.480136],[54,4,1.314,0.648804],[54,4,1.727,0.652099],[54,4,0.688,0.639034],[54,4,0.265,0.694625],[57,1,-4.407,0.283848],[57,1,-4.078,0.282009],[57,3,-2.634,0.409579],[57,3,-2.813,0.418344],[57,4,-4.603,0.648195],[57,4,-4.22,0.671426],[57,4,-3.871,0.671402],[57,4,-4.875,0.639702],[60,1,-3.846,0.271174],[60,1,-3.246,0.250022],[60,3,-1.502,0.346567],[60,3,-1.849,0.342756],[60,4,-2.937,0.467288],[60,4,-3.25,0.494517],[60,4,-5.266,0.44369],[60,4,-4.515,0.444399],[63,1,-3.061,0.356609],[63,1,-3.487,0.352616],[63,3,-1.349,0.496098],[63,3,-1.586,0.506038],[63,4,-3.465,0.62516],[63,4,-3.166,0.56665],[63,4,-2.704,0.665651],[63,4,-2.865,0.598146],[66,1,2.178,0.331156],[66,1,2.433,0.342387],[66,3,3.162,0.6113],[66,3,2.208,0.583138],[66,4,1.61,0.617764],[66,4,0.999,0.721887],[66,4,0.746,0.690746],[66,4,0.934,0.680109],[69,1,-2.613,0.404688],[69,1,-2.893,0.406171],[69,3,-0.532,0.75883],[69,3,-0.927,0.755098],[69,4,-0.618,0.844972],[69,4,-0.591,0.816302],[69,4,-0.611,0.75505],[69,4,-0.373,0.770329],[72,1,-4.222,0.278449],[72,1,-3.953,0.272666],[72,3,-3.155,0.781843],[72,3,-2.958,0.740642],[72,4,-2.339,0.768615],[72,4,-2.652,0.810775],[72,4,-2.449,0.737577],[72,4,-2.848,0.732104],[75,1,-0.141,0.28554],[75,1,-0.255,0.252617],[75,3,0.531,0.662556],[75,3,1.843,0.745828],[75,4,1.999,0.765958],[75,4,1.879,0.91415],[75,4,0.821,0.835861],[75,4,1.003,0.782326]]
 async function loadGuitarBytes(part){
- const response=await fetch('./'+["acoustic-607770cefc.bin","acoustic-3ddd3d45c6.bin"][part])
+ const response=await fetch('./'+["acoustic-607770cefc.bin","acoustic-d700fdc672.bin"][part])
  if(!response.ok)throw Error('采样包暂时无法读取')
  return response.arrayBuffer()
 }
@@ -400,7 +475,7 @@ const sliceBars=(a,b,second=false)=>span(a,b).map(i=>compile(raw[i],i,second))
 const easy=['E','Am'].map((key,i)=>compile({chords:[[0,key]],seq:(i?'5':'6')+' - 321 - '+(i?'5':'6')+' - 321 -',cue:i?'Am　·　从 5 弦开始':'E　·　从 6 弦开始',tip:i?'右手拇指移到 5 弦。把食指、中指、无名指分别放在 3、2、1 弦，数到 2 和 4 就一起拨。不要碰 6 弦。':'左手食指按 3 弦 1 品，中指按 5 弦 2 品，无名指按 4 弦 2 品。右手拇指拨 6 弦，下一拍用食、中、无名指同时拨最细三根弦。'},0))
 const whole=[...sliceBars(1,16),...sliceBars(9,15,true),...sliceBars(17,44),...sliceBars(9,15,true),...sliceBars(17,39),...sliceBars(45,56)]
 const lessons=[
- ['入门','从 E 换到 Am','四拍简化版','每小节换一次和弦。三根手指保持形状，从 E 各往细弦挪一根，就到了 Am。','连续换 4 次，低音都落在第 1 拍，换手时节拍不停。',easy],
+ ['入门','从 E 换到 Am','四拍简化版','先哼一弦的 E，换到 Am 时继续哼。再听二弦从 B 升到 C，三弦从 G♯ 升到 A。','合上谱，唱出不动的音，再弹出另外两个音各升半音的变化。',easy],
  ['入门','加上拍弦','主歌原节奏','脚踩四拍，嘴数「1 和 2 和 3 和 4 和」。先只做第 2、4 拍的轻拍，再加低音和齐拨。','能听出第 3 拍的差别。E 延音，Am 再拨一次。',sliceBars(9,10)],
  ['入门','开口唱第一句','弱起与切分','从前奏最后一小节进入。先跟着拍子念字，等双手不再抢拍，再用旋律唱。','能在第 4 拍后半唱「等」，下个低音正好落在「待」。',sliceBars(8,12)],
  ['分段','主歌两遍','反复与两个结尾','第一遍走 B7sus4，回到 E 唱第二段。第二遍跳过这个结尾，直接接 B7 和 Am7。','不用停顿就能走完两遍，第二遍准确进入「我愿意改变」。',[...sliceBars(9,16),...sliceBars(9,15,true),...sliceBars(17,18)]],
@@ -420,6 +495,7 @@ class GuitarPerformance {
  constructor(bank,sink,seed=142) {
   this.bank=bank;this.sink=sink;this.seed=seed
   this.layers=new Map();this.roots=[];this.last=new Map()
+  this.remaining=new Map();this.soloIndex=0
   bank.forEach(([key,layer],i)=>{
    const tag=key+'/'+layer
    if(!this.layers.has(tag))this.layers.set(tag,[])
@@ -435,10 +511,18 @@ class GuitarPerformance {
  between(a,b){return a+(b-a)*this.rnd()}
  choose(root,layer){
   const key=root+'/'+layer,list=this.layers.get(key)
-  const prev=this.last.get(key)
-  const pick=prev===undefined?Math.floor(this.rnd()*list.length):(prev+1+Math.floor(this.rnd()*(list.length-1)))%list.length
+  // Use every recorded stroke before recycling one, including across stop/play.
+  let pool=this.remaining.get(key)
+  if(!pool?.length){
+   pool=list.slice()
+   const prev=this.last.get(key)
+   if(prev!==undefined)pool.push(...pool.splice(pool.indexOf(prev),1))
+   this.remaining.set(key,pool)
+  }
+  const avoid=pool.length>1&&pool.at(-1)===this.last.get(key)
+  const pick=pool.splice(Math.floor(this.rnd()*(pool.length-Number(avoid))),1)[0]
   this.last.set(key,pick)
-  return list[pick]
+  return pick
  }
  emit(i,start,gain,rate=1,pan=0,hold=.24,release=.056,offset=0,attack=.0007,from=1,bend=0) {
   const v={i,start,gain:gain*this.bank[i][3],rate,pan,hold,release,offset,attack,from,bend}
@@ -482,7 +566,7 @@ class GuitarPerformance {
   }
   if(k)this.prevKey=k
  }
- note(start,s,midi,f,tech,vel,hold,layer,precise=false){
+ note(start,s,midi,f,tech,vel,hold,layer,precise=false,tail){
   const old=this.held[s],slur=['h','p','s'].includes(tech)
   const root=midi===46?48:this.roots.reduce((v,k)=>Math.abs(k-midi)<Math.abs(v-midi)?k:v)
   const i=this.choose(root,layer)
@@ -504,8 +588,60 @@ class GuitarPerformance {
    this.emit(this.choose(-10-(7-s),0),start-gap,this.between(.031,.064),.84,0,.018,.019)
   }
   const pan=(3.25-s)*.05+this.between(-.014,.014)
-  const v=this.emit(i,start,vel,rate,pan,hold,this.between(.13,.23),off,atk,ratio,bend)
+  const v=this.emit(i,start,vel,rate,pan,hold,tail??this.between(.13,.23),off,atk,ratio,bend)
   this.held[s]=Object.assign(v,{midi,f})
+ }
+ // A phrase has one hand motion per attack. Its timing and touch are independent
+ // of the answer in the ear test. Use actual left-hand releases on moving voices.
+ phrase(groups,start,step,capo,mode='listen'){
+  const count=groups.length,solo=count===1&&groups[0].length===1
+  const triplet=mode==='listen'&&count===3
+  const stroke=mode==='brush',broken=mode==='arpeggio'
+  const time=[start],times=[],rand=(a,b)=>this.between(a,b)
+  for(let j=1;j<count;j++){
+   const length=triplet?(j===1?.953:1.096):broken?(j===1?1.055:j===count-1?1.06:.966):1
+   time.push(time.at(-1)+step*(length+rand(-.015,.015)))
+  }
+  const end=time.at(-1)+step*(triplet?1.32:1)
+  const up=solo?[.91,.765,1.03,.865,.68,.94,1.10,.80][this.soloIndex++%8]:1
+  const gesture=rand(.98,1.02)
+  for(const [j,group] of groups.entries()){
+   const last=j===count-1,arrival=triplet&&j===1
+   const together=group.length>1,focus=group.length>=3
+   const next=groups[j+1],span=(time[j+1]??end)-time[j]
+   const pulse=triplet?[1,1.055,.855][j]:broken?(j===0?1.05:last?.98:.88):up
+   // Pluck the changed middle voice clearly. Let the common top note ring softly.
+   const spread=stroke?rand(.017,.029):arrival?rand(.006,.013):last?rand(.024,.046):rand(.010,.020)
+   const base=group[0].s>=4
+   let lag=0,release=null
+   for(const [i,n] of group.entries()){
+    const {s,midi}=n,f=n.f??Math.max(0,midi-tuning[s])
+    if(i)lag+=spread*rand(.73,1.27)*(base&&i===1?1.55:i===1?.82:1.18)
+    const hit=time[j]+lag
+    times.push(hit)
+    const nextNote=next?.find(a=>a.s===s)
+    const shift=nextNote&&nextNote.midi!==midi
+    const root=base&&i===0
+    const balance=!together?.93:stroke?(root?.84:i===group.length-1?.68:.565):root?.855:s===2?.835:s===1?.54:.665
+    const vel=balance*gesture*pulse*rand(.954,1.046)
+    const force=vel*(together?1.20:1)+rand(-.04,.04)
+    // Reserve the brightest recordings for actual accents, never a whole chord.
+    const layer=arrival&&focus&&s===2?4:triplet&&last&&s===1?1:
+      force<.70?1:force<.932?2:force<1.078?3:4
+    const gap=shift?rand(.061,.092):rand(.019,.036)
+    const hold=broken?rand(1.19,1.54):last?
+     span*(s===1?rand(.99,1.08):rand(.88,1.01)):
+     Math.max(.08,span-lag-gap)
+    const tail=broken||last?rand(.20,.31):shift?rand(.048,.074):.027
+    this.note(hit,s,midi+capo,f,'',vel*(layer===4?.932:1),hold,layer,true,tail)
+    if(shift&&f>0&&!release)release={at:hit+hold,s}
+   }
+   if(release){
+    const {s,at}=release
+    this.emit(this.choose(-10-(7-s),0),at,rand(.030,.052),rand(.965,1.028),(3.25-s)*.05,.035,.044)
+   }
+  }
+  return {time,times,end}
  }
  play(e,time,sec,capo=1){
   const {ns,sign,t=0,key,num=0,dt=.5}=e
@@ -549,12 +685,14 @@ class GuitarPerformance {
    const line=chord?1:((s===1||s===2)&&f>0&&t>2.4?.89:1)
    const emphasis=roll&&num===6?[.91,1.07,1.23,1.55][j]:roll?[1,1.13,1.24,1.35,1.25,1.08][j]:1
    const vel=shape*balance*accent*touch*line*this.between(.92,1.07)*weight*emphasis
-   const body=vel/(chord?.70:1)+this.between(-.12,.08)
-   let layer=body<.69?1:body>1.093?3:2
+   const body=vel/(chord?.70:1)+this.between(-.074,.064)
+   let layer=body<.735?1:body<.966?2:body<1.158?3:4
    if(legato&&tech)layer=this.rnd()<.60?1:2
-   if(t===0&&s>=5&&this.rnd()<.78)layer=2
+   if(layer===4&&chord&&j>0&&!roll)layer=3
+   if(layer===4&&s>=5&&this.rnd()<.65)layer=3
    let hold=sec*(s>=5?2.7:3.05)*this.between(.92,1.055)
-   if(chord&&!slow&&!bass)hold=sec*(t===3.5?this.between(.24,.48):this.between(.37,.61))
+   if(chord&&!slow&&!bass)hold=sec*(num===0?this.between(.78,.97):
+     t===3.5?this.between(.24,.48):this.between(.37,.61))
    if(slow)hold=num===56?3.97:3.45
    if(num===45&&t===1)hold=4.12
    if(e.aligned&&num===1)hold=2.12*stretch
@@ -600,7 +738,7 @@ let moreTakes
 function expandTakes(){
  if(!moreTakes)moreTakes=guitarReady.then(async()=>{
   try{await decodeGuitars(1)}catch{/* Basic set has all roots and muted strings. */}
-  $('voiceStatus').textContent=recorded.size===bankInfo.length?'实录采样 · 多力度':acousticNotes.size?'实录采样 · 基础音色':'音色加载失败，请刷新'
+  $('voiceStatus').textContent=recorded.size===bankInfo.length?'实录采样 · 4 档力度':acousticNotes.size?'实录采样 · 基础音色':'音色加载失败，请刷新'
   return recorded.size
  })
  return moreTakes
@@ -652,14 +790,21 @@ class GuitarSound{
   if(bend)src.playbackRate.exponentialRampToValueAtTime(rate,start+bend)
   const level=v.gain*trim/gain
   env.gain.setValueAtTime(0,start);env.gain.linearRampToValueAtTime(level,start+attack)
-  src.connect(env)
+  // The firmest pick attacks can mask the moving voice on a small speaker.
+  // Soften their top octave without removing the recorded string transient.
+  if(layer>=3){
+   const pick=this.c.createBiquadFilter()
+   pick.type='highshelf';pick.frequency.value=3400
+   pick.gain.value=layer===4?-4.2:-1.7
+   src.connect(pick);pick.connect(env);v.pick=pick
+  }else src.connect(env)
   if(this.c.createStereoPanner){
    const pos=this.c.createStereoPanner();pos.pan.value=pan
    env.connect(pos);pos.connect(this.bus);v.pos=pos
   }else env.connect(this.bus)
   Object.assign(v,{src,env,level})
   this.voices.add(v)
-  src.onended=()=>{src.disconnect();env.disconnect();v.pos?.disconnect();this.voices.delete(v)}
+  src.onended=()=>{src.disconnect();v.pick?.disconnect();env.disconnect();v.pos?.disconnect();this.voices.delete(v)}
   src.start(start,offset)
   this.damp(v)
  }
@@ -772,6 +917,7 @@ function route(){
 }
 function render(){
  route()
+ $('earEntry').hidden=lesson.id>3
  $('index').innerHTML=`<span>练习 ${ordinal(lesson.id+1)}</span><span>${lesson.tag}</span>`
  $('title').textContent=lesson.title
  practiceAdvice()
@@ -862,6 +1008,8 @@ function paintEvent(){
  document.querySelector('.kicker span').textContent=custom?'旋律品位':'左手指法'
  $('pulse').textContent=Number.isInteger(e.t)?e.t+1:e.t%1===.5?'&':'·'
  const info=playingAction(bar(),e)
+ teachHarmony(e)
+ showTones(e)
  $('move').textContent=info[1]
  $('detail').textContent=custom?e.ns.map(n=>n.s+' 弦 '+n.f+' 品').join(' · ')+(e.ns.some(n=>n.tech)?'　'+info[2]:''):info[2]
  $('notes').querySelector('.active')?.classList.remove('active')
@@ -875,6 +1023,7 @@ function setPosition(a,i){
 }
 function selectLesson(i){
  pause()
+ maskScore(false)
  lesson=lessons[i];at=ix=0;mode=i===11?0:1
  render();save();window.scrollTo(0,0)
 }
@@ -1100,6 +1249,200 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()})
 window.addEventListener('pagehide',()=>{if(sound)pause()})
 
+
+const readNotes='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')
+const labelsForPitch=(m,c)=>((c===1||c===4)?'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' '):readNotes)[(m+c)%12]
+const toneLabels={'1':'根音','♭3':'小三音','3':'大三音','4':'四音','5':'五音','♭5':'降五音','6':'六音','♭7':'小七音','♭♭7':'减七音','9':'九音','11':'十一音'}
+function roleOf(k,s,f){
+ const m=tuning[s]+f,rec=voicing(k),dist=(m-rec.root.midi+120)%12
+ const tone=rec.notes.find(q=>q.s===s&&q.f===f)?.tone||chordGuide[k].tones.find(q=>q.dist%12===dist)
+ const role=tone?(tone.d==='低'?'指定低音':toneLabels[tone.d]||tone.name):'旋律音'
+ return {name:tone?.n||readNotes[m%12],role,m}
+}
+let concertMode=false
+function showTones(e){
+ $('pitchMode').textContent=concertMode?'实音 · 夹 '+capo+' 品':'指法音名'
+ $('pitchMode').title='切换指法音名与实际音高，音程均相对于当前和弦'
+ const notes=e.ns.map(({s,f},i)=>{
+  const {m,name,role}=roleOf(e.key,s,f),pitch=concertMode?labelsForPitch(m,capo):name
+  return `<button data-tone="${i}" title="试听 ${s} 弦 · 指法 ${name} · 实音 ${labelsForPitch(m,capo)}"><b>${pitch}</b> ${role}<small>${s}弦</small></button>`
+ })
+ $('nowTones').innerHTML=notes.join('')||({'X':'拍弦 · 让声音停下','.':'休止 · 心里继续数拍','-':'延续上一格，不重新拨弦'}[e.sign]||'')
+}
+$('pitchMode').onclick=()=>{concertMode=!concertMode;showTones(event())}
+$('nowTones').onclick=async ev=>{
+ const btn=ev.target.closest('[data-tone]');if(!btn)return
+ const n=event().ns[+btn.dataset.tone];pause();const id=request
+ try{await unlock();if(id===request)sound.perform.phrase([[{...n,midi:tuning[n.s]+n.f}]],ctx.currentTime+.025,1.4,capo)}
+ catch(err){soundError(err)}
+}
+$('earEntry').onclick=()=>openEar()
+
+// Keep the reference clock for the verse. Pick delays stay within each attack.
+function verseExample(engine,start,transpose){
+ const time=[],track=timingTracks[11],bars=whole.slice(8,11)
+ const first=track[8].times[0]
+ bars.forEach((b,j)=>{
+  const m=track[8+j]
+  time.push(start+m.times[0]-first)
+  b.events.forEach((e,k)=>engine.play(mappedEvent(e,m,k),start+m.times[k]-first,m.sec,transpose))
+ })
+ return {time,end:start+track[11].times[0]-first}
+}
+function openEar(){
+ modal('普通朋友 · 听懂主歌',`<section id="earLab">
+ <div class="earSteps">${['听出差别','拆开三根弦','合上谱自测'].map((s,i)=>`<button data-stage="${i}">0${i+1}　${s}</button>`).join('')}</div>
+ <div id="earPage"></div><div class="earFoot"><span>第 97 页 · 第 9–11 小节</span><span>E 指法　${capo?'夹 '+capo+' 品 · 实音 '+labelsForPitch(4,capo)+' 调':'不夹 · E 调'}</span></div></section>`)
+ const page=$('earPage'),lab=$('earLab')
+ let token=0,frameId,stage=0,question=0,guess='',revealed=false,example,heard=false,finished=false
+ const playBtn=(id,label)=>`<button class="earPlay" data-hear="${id}">${icon('play')}${label}</button>`
+ const action=(id,label)=>`<button class="earMain" data-do="${id}">${label} ${icon('right')}</button>`
+ const notes=k=>voicing(k).notes.filter(n=>n.s<=3)
+ const layout=(k,line)=>line?notes(k).filter(n=>n.s===line):notes(k)
+ const pattern=(k,line)=>['E',k,'E'].map(a=>layout(a,line))
+ const shape=(s,f)=>({s,midi:tuning[s]+f})
+ const tests=[
+  ['只听声音，第二个和弦是哪一个？',['A','Am'],'','只听二弦。A 里是 C♯，Am 里是 C。把两个版本再弹一次，唱出差别。'],
+  ['从 E 换到 Am，哪一个音原地不动？',['G♯','B','E'],'E','它是 E 的根音，也是 Am 的五音。用一弦空弦弹完，再用二弦 5 品找出同一个音。'],
+  ['Am 里，哪个音让你听出「小」？',['A','C','E'],'C','从 A 向上数三个半音到 C。把 C 升到 C♯，小三度变成大三度，就得到 A 大三和弦。'],
+  ['换到 C 大调，C → F → C 怎样借用小四级？',['C → Fm → C','C → Dm → C','C → Am → C'],'C → Fm → C','F 由 F、A、C 组成。根音 F 和五音 C 不动，三音 A 降为 A♭。只弹 3、2、1 弦试试，C 用 0、1、0，Fm 用 1、1、1。']
+ ]
+ function stop(){
+  ++token;cancelAnimationFrame(frameId);sound?.stop()
+  lab.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'))
+ }
+ $('modal').addEventListener('close',stop,{once:true})
+ async function hear(group,dt=.94,trigger){
+  stop();const id=token
+  try{
+   await unlock();await expandTakes();if(id!==token||!lab.isConnected)return
+   const start=ctx.currentTime+.045
+   const {time,end}=group? sound.perform.phrase(group,start,dt,capo):verseExample(sound.perform,start,capo)
+   let prev=-2
+   function tick(){
+    if(id!==token||!lab.isConnected)return
+    const now=ctx.currentTime,j=now>=end?group.length:time.filter(t=>t<=now).length-1
+    if(j!==prev){
+     prev=j;lab.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'))
+     if(j>=time.length)return
+     trigger?.classList.add('lit')
+     if(j>=0)lab.querySelectorAll('[data-beat="'+j+'"]').forEach(el=>el.classList.add('lit'))
+    }
+    frameId=requestAnimationFrame(tick)
+   }
+   tick()
+   if(stage===2&&question===0){heard=true;lab.querySelectorAll('[data-answer]').forEach(b=>b.disabled=false)}
+  }catch(e){soundError(e)}
+ }
+ function select(i){
+  stop();stage=i;revealed=false;question=0;guess='';finished=false;heard=false
+  example=Math.random()<.5?'A':'Am'
+  draw()
+ }
+ function draw(){
+  lab.querySelectorAll('[data-stage]').forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))
+  if(stage===0){
+   page.innerHTML=`<h3>同一句，哪一遍更像你记得的主歌？</h3>
+   <p>先别碰琴。两遍都只弹最细的三根弦。跟着哼中间那根弦，听第二个和弦的音升了多少。</p>
+   <div class="earCompare">${['A','Am'].map((k,i)=>`<div>${playBtn(k,i?'第二遍':'第一遍')}<div class="earChord">E <i>→</i> <strong>${revealed?k:'?'}</strong> <i>→</i> E</div><small>${revealed?(i?'原谱 · B → C → B':'对照 · B → C♯ → B'):'听中间的和弦'}</small></div>`).join('')}</div>
+   ${revealed?`<div class="earWhy"><b>原谱选了第二遍。只改了一个音。</b><p>E 大调的四级和弦 A 由 A、C♯、E 组成。把三音 C♯ 降半音到 C，就得到 Am。这个小四级借自同主音的 E 小调。</p><p>轮流弹二弦 2 品和 1 品。听见的差别，就是编配里选 A 还是 Am 的差别。</p></div><div class="earActions">${playBtn('verse','听原谱伴奏')}${action('lines','拆开三根弦')}</div>`:action('reveal','我听过了，揭晓答案')}`
+  }else if(stage===1){
+   page.innerHTML=`<h3>最高音不动，另外两个各升半音</h3><p>先点左边的弦号，听一个声部的三个音。再点任意音单独听。品位从夹子开始数，音名按 E 指法读。</p>
+   <div class="earGrid"><b>单听</b>${['E','Am','E'].map((k,i)=>`<button data-chord="${k}" data-beat="${i}">${k} ${icon('speaker')}</button>`).join('')}
+   ${[1,2,3].map(s=>`<button data-hear="${s}">${icon('play')}${s} 弦</button>`+['E','Am','E'].map((k,i)=>{
+    const n=layout(k,s)[0],r=roleOf(k,s,n.f)
+    return `<button class="toneCell ${s>1&&i===1?'shift':''}" data-key="${k}" data-string="${s}" data-beat="${i}"><b>${r.name}</b><span>${r.role}</span><small>${n.f?n.f+' 品':'空弦'}</small></button>`
+   }).join('')).join('')}</div>
+   <div class="earWhy"><b>同一个 E，角色换了</b><p>在 E 和弦里，它是根音。在 Am 里，它是五音。三弦 G♯ → A、二弦 B → C，回到 E 时又各退半音。这就是三个声部怎样连起来。</p></div>
+   <div class="earActions">${playBtn('Am','合起来听')}${action('test','遮住指法试试')}</div>`
+  }else if(finished){
+   page.innerHTML=`<h3>把谱合上，从中间开始弹</h3><p>明天拿起琴，先别看图。唱出 B → C → B，再弹这条线。保持高音 E，补上 G♯ → A → G♯，最后才加低音 E → A → E。</p>
+   <div class="earWhy"><b>给自己换一道题</b><p>换到 G 大调，先弹 G → C → G。想想 C 的哪个音要降半音，再试弹小四级。隔三天从小四级开始，看看能不能自己回到主和弦。</p><details><summary>弹过再核对</summary>C 的三音 E 降到 E♭，得到 Cm。回 G 时，G 保持，C → B、E♭ → D 都下行半音。</details></div>
+   <div class="earActions">${playBtn('mix','听加低音示范')}${action('back','回第一课加低音')}</div>`
+  }else{
+   const [q,opts,ans,why]=tests[question],correct=ans||example
+   page.innerHTML=`<div class="earN">自测 ${question+1} / 4</div><h3>${q}</h3>
+   <p>${['先听再选。每轮随机出题，想重听就再点一次。','先在琴上找到这个音，再选音名。','试着哼出这个音，再把它升高半音。','用刚才的方法，只降低四级大三和弦的三音。'][question]}</p>
+   ${question===0?playBtn('blind','播放题目'):''}
+   <div class="earAnswers">${opts.map((s,i)=>`<button data-answer="${i}" ${question===0&&!heard?'disabled':''} aria-pressed="${guess===s}">${s}</button>`).join('')}</div>
+   <div aria-live="polite">${guess?`<div class="earWhy"><b>${guess===correct?'答对了':'再听一次，正确答案是 '+correct}</b><p>${why}</p>${playBtn(['contrast','same','third','C'][question],['听 A，再听 Am','两个位置的 E','听 C 升到 C♯','听 C → Fm → C'][question])}</div>${action('next',question===3?'明天怎么复习':'下一题')}`:''}</div>`
+  }
+  $('body').scrollTop=0
+ }
+ page.onclick=ev=>{
+  const btn=ev.target.closest('button');if(!btn)return
+  const {hear:h,do:act,key:k,string:s,chord:c,answer:a}=btn.dataset
+  if(c)return hear([notes(c)],1.45,btn)
+  if(k)return hear([layout(k,+s)],1.35,btn)
+  if(h==='verse')return hear(null,0,btn)
+  if(h){
+   const C=[shape(3,0),shape(2,1),shape(1,0)]
+   const examples={same:[[shape(1,0)],[shape(2,5)]],third:[[shape(2,1)],[shape(2,2)]],contrast:[notes('A'),notes('Am')],C:[C,[shape(3,1),shape(2,1),shape(1,1)],C],mix:['E','Am','E'].map(k=>[voicing(k).root,...notes(k)])}
+   const group=examples[h]||pattern(h==='blind'?example:h==='A'?'A':'Am',Number(h)||0)
+   return hear(group,group.length===3&&group[0].length>=3?1.32:1.04,btn)
+  }
+  if(a!==undefined){stop();guess=tests[question][1][+a];draw();return}
+  if(act==='lines'||act==='test')return select(act==='lines'?1:2)
+  if(act==='back'){$('modal').close();selectLesson(0);return}
+  stop()
+  if(act==='reveal')revealed=true
+  if(act==='next'){guess='';finished=++question===tests.length}
+  draw()
+ }
+ lab.querySelector('.earSteps').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.stage)}
+ select(0)
+}
+
+const arrangement={
+ E:['一级 · 主和弦','E、G♯、B。三弦的 G♯ 是大三音。试着唱住最上面的 E，换和弦时听下面两声怎样移动。'],
+ Am:['借来的小四级','A、C、E。E 大调的四级本来是 A。把 C♯ 降为 C，就能从 E 小调借到 Am。回 E 时听 C → B 和 A → G♯。'],
+ A:['四级 · 大三和弦','A、C♯、E。记住二弦的 C♯，主歌把它降低半音，换成了小四级 Am。'],
+ Am7:['小四级加小七音','A、C、E、G。把 Am 的三弦 A 放开，就多了 G。听 G 回到 E 和弦的 G♯，只走半音。'],
+ Eadd9:['一级加九音','根音 E 到高八度 E 是 12 个半音，继续上行 2 个半音到 F♯。听四弦的 F♯ 怎样和一弦空弦 E 一起响。'],
+ Esus4:['一级挂四','用 A 暂时代替三音 G♯。主歌一开始，三弦的 A 回到 G♯，和弦的大小调色彩就清楚了。'],
+ Ab:['通向升 C 的属和弦','谱上的 A♭ 与 G♯ 同音。低音先从 A 退到 G♯，接下来走向 C♯。注意这里落到的是半减七。'],
+ Edim:['减七经过和弦','E、G、B♭、D♭。四个音每隔三个半音排列。试着听 G 往 A、B♭ 往 A 靠近的两种可能。'],
+ 'G#m7':['三级小七','G♯、B、D♯、F♯。它和 E 共享 G♯、B 两个音。试着只弹低音 E → G♯，再把共同音补回来。'],
+ 'C#m7':['六级小七','C♯、E、G♯、B。上方三个音正好组成 E 大三和弦。保留它们，把低音换成 C♯，听重心改变。'],
+ Gm7:['经过和弦 · 只停一拍','低音从 G♯ 到 F♯，中间插入 G。先唱 4 品、3 品、2 品形成的半音下行，再补上方声部。'],
+ 'F#m7':['二级小七','F♯、A、C♯、E。它常引向五级 B7。试着唱 F♯ → B → E，先把二、五、一的根音记住。'],
+ B7sus4:['五级挂四','B、E、F♯、A。先让 E 悬着，接 B7 时二弦从 5 品退到 4 品，听 E 落到 D♯。'],
+ B7:['五级属七','B、D♯、F♯、A。回到 E 时，D♯ 可以升到 E，A 可以降到 G♯。先唱出这两条半音线。'],
+ 'G#7':['升 C 小调的属七','G♯、B♯、D♯、F♯。B♯ 和 C 同音，它向上半音就是 C♯。听下一小节为什么能暂时停在 C♯m7。'],
+ B11:['用挂留音连接间奏','这里弹出 B、A、C♯、E，保留了接下来 E 和弦的根音。低音 B 回到 E，最高音可以不动。'],
+ Am11:['间奏末尾的延伸和弦','谱名是 Am11。实际指法含 A、D、C、F♯，D 是十一音，F♯ 是另加的六音。听高音 A 怎样回到主歌。'],
+ 'A/B':['五级低音上的挂留','斜线下的 B 指定最低音。此处五至二弦弹出 B、D、A、C♯。让低音停在 B 上，等尾奏回 E。'],
+ Am6:['小四级加六音','A、C、E 加 F♯。这个 F♯ 在 Am6 是六音，到最后的 Eadd9 成了九音。试着在两个八度找到它。']
+}
+function whyChord(k,num){
+ if(num===5)return ['三个半减七 · 半音下行','根音 C♯ → C → B。每个和弦保留根音、小三度、减五度、小七度的关系。先唱五弦，再把四个声部一起移低。']
+ if(num===35)return ['升 C 小调的二级半减七','谱上 E♭m7♭5 在这里按 D♯、F♯、A、C♯ 理解。听根音 D♯ → G♯ → C♯，组成小调的二、五、一。']
+ if(num===37)return ['暂时落到六级','前面 D♯ 半减七、G♯7 把 C♯m7 变成了临时的一级。试着停在这里，听它和直接回 E 有何不同。']
+ if(k==='Ebm7b5')return ['半减七 · 连接到 A♭','五至二弦分别是 E♭、G♭、A、D♭ 的音高。第三个音按和弦拼写是 B♭♭，与 A 同音，离根音六个半音。']
+ if(num===17)return ['同一个五级，换一个方向','第一次 B7 回 E。这一次接 Am7。先哼着 B → E，再试 B → A，听第二个结尾怎样把主歌接向下一段。']
+ if(num===23)return ['根音连续上行四度','把 G♯ → C♯ → F♯ → B → E 当作一条低音旋律来唱。先记方向，再加每个根音上方的和弦。']
+ if(num===32&&k==='G#m7')return ['三级小七 · 准备下行','先守住 G♯ 三拍。第 4 拍退半音到 G，下个小节再退到 F♯。试着唱出这三个低音。']
+ if(num===7||num===38||num===39)return [num===7?'三级走向二级':'从六级走向二级',num===7?'三、四弦听起来也跟着低音一起下降。把 G♯m7 降一个全音，就是 F♯m7。':'F♯m7 先接住 C♯m7。第一次去 B11，反复时去 A/B。两条路线的下一个低音都是 B。']
+ if(num===56)return ['回到开头的九音','刚才 Am6 的一弦 2 品是 F♯。现在四弦 4 品也是 F♯，低一个八度。低音换成 E，六音就成了九音。']
+ return arrangement[k==='F#m7T'?'F#m7':k]
+}
+let covered=false
+function teachHarmony(e){
+ const [title,body]=whyChord(e.key,bar().num)
+ $('harmonicRole').textContent=title
+ $('harmonicWhy').textContent=body
+ $('earCount').textContent='第 '+(at+1)+' 小节　·　第 '+(Math.floor(e.t)+1)+' 拍'
+}
+function maskScore(on){
+ covered=on
+ document.querySelector('main').classList.toggle('noTab',on)
+ $('maskScore').textContent=on?'揭晓音名和指法':'遮谱听一遍'
+ $('maskScore').setAttribute('aria-pressed',on)
+ document.querySelector('.top').inert=on
+}
+$('maskScore').onclick=()=>{if(covered)pause();maskScore(!covered)}
+
+
 // Spellings follow the E shapes on the page. Distances in the ear exercise
 // are measured from a root, independently of inversions on the fretboard.
 const intervalNames={
@@ -1187,18 +1530,21 @@ function library(start,film=null){
   silence()
   const id=token
   try{
-   await unlock()
+   await unlock();await expandTakes()
    if(id!==token||!dialog.open)return
    const now=ctx.currentTime+.035
+   const style=step<.1?'brush':step>.5?'interval':notes.length===1?'listen':'arpeggio'
+   const groups=style==='brush'?[notes]:notes.map(n=>[n])
+   const {times}=sound.perform.phrase(groups,now,style==='brush'?1.48:notes.length===1?1.32:step,trans,style)
    notes.forEach((n,i)=>{
-    sound.note(now+i*step,n.s,n.midi+trans,step>.5 ? .62 : 1.42,.91-i*.028)
     const light=on=>{
      if(id!==token)return
      for(const el of learn.querySelectorAll('[data-str],[data-deg]')){
       if((el.dataset.str==n.s&&n.real)||el.dataset.deg===n.tone.d)el.classList.toggle('sounding',on)
      }
     }
-    timers.push(setTimeout(()=>light(true),35+i*step*1000),setTimeout(()=>light(false),35+i*step*1000+(step>.5?580:step>.1?330:680)))
+    const ms=(times[i]-ctx.currentTime)*1000
+    timers.push(setTimeout(()=>light(true),ms),setTimeout(()=>light(false),ms+(step>.5?580:step>.1?330:680)))
    })
   }catch(e){if(id===token){learn.querySelector('.aCaption').textContent='请稍后重试，或打开离线包试听。';console.error(e)}}
  }
@@ -1295,7 +1641,7 @@ $('library').onclick=$('shapeHelp').onclick=()=>library(key())
 $('tune').onclick=()=>{
  modal('调弦与变调夹',`<h3>先取下变调夹，检查六根弦</h3><p>用标准调弦。按下方按钮听参考音，跟自己的空弦比较。6 弦最粗，1 弦最细。</p><div class="tones">${['E₂','A₂','D₃','G₃','B₃','E₄'].map((note,i)=>`<button data-string="${6-i}">${note}<small>${6-i} 弦</small></button>`).join('')}</div><h3>再选夹的位置</h3><div class="tuner"><select id="capo" aria-label="变调夹位置">${span(0,5).map(n=>`<option value="${n}" ${capo===n?'selected':''}>${n?'夹第 '+n+' 品':'不夹'}</option>`).join('')}</select><strong id="actual"></strong></div><p>原谱使用 E 指法，夹第 1 品听到的是 F 调。从夹子向琴身数，夹子算 0，下一格才是谱上的 1 品。换位置只改变示范音高，图中的指法不变。</p>`)
  const actual=()=>$('actual').textContent='E 指法　→　'+['E','F','F♯','G','A♭','A'][capo]+' 调'
- actual();$('capo').onchange=e=>{capo=Number(e.target.value);actual();refresh();save()}
+ actual();$('capo').onchange=e=>{capo=Number(e.target.value);actual();refresh();paintEvent();save()}
  document.querySelectorAll('[data-string]').forEach(btn=>btn.onclick=async()=>{
   try{await unlock();sound.stop();const s=+btn.dataset.string
   sound.note(ctx.currentTime+.03,s,tuning[s],3.5,.98,'')
@@ -1312,7 +1658,7 @@ ${timingTracks[lesson.id]?'<h3>前奏怎么跟</h3><p>先用「匀速慢练」�
 <h3>装饰音</h3><p>H 击弦，左手指尖直接敲下目标品。P 勾弦，先按住低品，高品手指轻带一下弦再离开。S 滑音，按弦不松力滑到新位置。N 自然泛音，虚触对应品丝正上方，拨弦即离开。拍数上的小圆点表示细分音，三连音和快装饰音按示范间隔跟弹。</p>
 <h3>怎样看反复记号</h3><p>先走第一房，返回主歌开头唱第二段，再跳到第二房。间奏后 D.S. 返回记号处，唱「我猜」，直接走第二房。再次遇到尾声记号，跳到 Coda 的 A/B，留心 2/4 和 4/4 的交替。</p>
 <h3>关于示范</h3><p>依据《普通朋友》吉他谱第 97–99 页，词为陶喆、娃娃，曲为陶喆，王鹰、许评华编配。小节号按原谱顺序标出。第一练是简化伴奏，后面按谱分段。${timingTracks[lesson.id]?'「原曲速度」参考<a href="https://youtu.be/3L3Me4JXVqE" target="_blank" rel="noopener">原版录音</a>的快慢变化，用吉他采样演奏。':''}装饰音、延音与自由延长采用近似处理，字的位置仅供提示。可点「分段谱」查看整段并选取小节。</p>
-<h3>吉他音色</h3><p>吉他单音与演奏杂音来自 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/master/Samples/acoustic" target="_blank" rel="noopener">Shinyguitar</a>（D. Smolken 的拱面吉他麦克风录音，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>）。程序按谱演奏，低音、齐拨和轻拨使用不同力度。先载入基础录音，再补齐三档力度和不同次拨弦。拍弦用闷弦与琴身敲击录音，节拍器单独合成。击弦、勾弦、滑音和泛音是近似示范。</p>`)
+<h3>吉他音色</h3><p>吉他单音与演奏杂音来自 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/master/Samples/acoustic" target="_blank" rel="noopener">Shinyguitar</a>（D. Smolken 的拱面吉他麦克风录音，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>）。程序按谱演奏，低音、齐拨和轻拨使用不同力度。先载入基础录音，再补齐四档力度，每档轮换四次不同的拨弦录音。拍弦用闷弦与琴身敲击录音，节拍器单独合成。击弦、勾弦、滑音和泛音是近似示范。</p>`)
 
 // Public edition: the tabs are drawn from the same events as the player.
 function shortTab(b){
@@ -1373,6 +1719,7 @@ function watchLesson(initial=1,chapter=0){
      </select>
     </div>
     <div id="filmChapters"></div>
+    <button id="filmEar">听辨练习 · E 换到 Am</button>
     <button id="filmPractice"></button>
    </section>
   </div>
@@ -1493,6 +1840,7 @@ function watchLesson(initial=1,chapter=0){
    // The harmony film links each example to the matching practice segment.
    const number=chapters[n][2]??practice
    practiceIndex=number-1
+   $('filmEar').hidden=id!==1
    $('filmPractice').innerHTML='练习 '+ordinal(number)+' · '+lessons[practiceIndex].title+' '+icon('right')
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>{
@@ -1533,6 +1881,10 @@ function watchLesson(initial=1,chapter=0){
  }
  choices.forEach((btn,i)=>btn.onclick=()=>choose(i+1))
  choose(initial,chapter)
+ $('filmEar').onclick=()=>{
+  $('modal').addEventListener('close',()=>openEar(),{once:true})
+  $('modal').close()
+ }
  $('filmPractice').onclick=()=>{
   $('modal').close()
   selectLesson(practiceIndex)
@@ -1571,6 +1923,8 @@ if(!$('modal').open){
  const shape=param==='half'?'C#m7b5':param
  if(shape&&Object.hasOwn(shapes,shape))library(shape)
 }
+const linkedEar=new URLSearchParams(location.search).get('ear')==='1'
+if((document.body.hasAttribute('data-study')||linkedEar)&&!$('modal').open)openEar()
 
 </script>
 </body></html>

@@ -9,7 +9,7 @@ https://github.com/sfzinstruments/karoryfer.shinyguitar/blob/master/LICENSE
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Adaptation for Ordinary Friends
-104 picked recordings on 13 root notes, with 3 dynamic layers and 2, 4, 2 recorded takes per layer.
+208 picked recordings on 13 root notes, with 4 dynamic layers and 4 recorded takes per layer.
 26 string releases, 15 multi-string mutes, 12 single-string mutes and 4 body taps.
 The source audio was trimmed, EQ'd, faded and volume-matched. The web bank contains mono 32 kHz MP3.
 Recorded notes are transposed and sequenced with varying touch, dynamics, string dampers and articulations.
