@@ -37,7 +37,7 @@
     :focus-visible { outline: 3px solid #20a18b; outline-offset: 2px; }
     a:hover { text-decoration: underline; text-underline-offset: 4px; }
     svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    header, nav, .heading, .series, .paging, .now, .actions, .section-bar, .resources, .index-head, .more {
+    header, nav, .heading, .series, .paging, .now, .actions, .section-bar, .resources, .related, .index-head, .more {
       display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; justify-content: space-between;
     }
     header { padding: 11px 0; border-bottom: 1px solid var(--line); }
@@ -103,10 +103,14 @@
     #list button[aria-current]::after {
       content: ""; width: 0; height: 0; border-left: 8px solid; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
     }
-    .resources { padding-top: 10px; font-size: 15px; }
+    .resources { padding-top: 10px; font-size: 15px; gap: 4px 12px; }
     .resources #download { font-weight: 650; }
-    #theory { border-radius: 10px; color: white; background: var(--pine); padding: 7px 15px; font-weight: 600; }
+    #jianpu, #theory { border-radius: 10px; padding: 7px 15px; font-weight: 600; }
+    #jianpu { color: var(--stage); background: var(--gold); }
+    #jianpu:hover { background: #ffe1b6; }
+    #theory { color: white; background: var(--pine); }
     #theory:hover { background: #0a5042; }
+    .related { justify-content: flex-start; gap: 0 24px; font-size: 14px; margin-top: 6px; }
     .more { margin-top: 20px; padding: 12px 0; gap: 5px 14px; border-block: 1px solid var(--line); align-items: baseline; }
     details { flex: 1 1 400px; }
     summary { color: var(--ink); font-weight: 600; cursor: pointer; padding: 11px 0; }
@@ -138,10 +142,10 @@
       .tools { flex-direction: column; align-items: stretch; }
       .actions button { flex: 1; }
     }
-    @media (max-width: 625px), (min-width: 881px) and (max-width: 1000px) {
-      .resources { display: grid; grid-template-columns: auto auto; justify-items: start; }
-      .resources a:nth-child(even) { justify-self: end; }
-      .resources #fullAudio[hidden] + a { grid-column: 1 / -1; justify-self: start; }
+    @media (max-width: 740px), (min-width: 881px) and (max-width: 1110px) {
+      .resources { display: grid; grid-template-columns: 1fr 1fr; }
+      .resources:has(#fullAudio[hidden]) #download { grid-column: 1 / -1; }
+      .related { justify-content: space-around; gap: 0 8px; margin-top: 0; }
     }
     @media (max-width: 880px) {
       .lesson { grid-template-columns: minmax(0, 1fr); gap: 11px; }
@@ -178,10 +182,10 @@
       #episodes a { padding: 10px; gap: 10px; }
     }
     @media (max-width: 375px) {
-      .paging button, .actions button, .resources { font-size: 13px; }
+      .paging button, .actions button, .resources, .related { font-size: 13px; }
       .actions svg, .paging #picker svg { display: none; }
       .resources svg { width: 15px; }
-      #theory { padding-inline: 11px; }
+      #jianpu, #theory { padding-inline: 11px; }
       .series { gap: 7px; }
       #seriesTag { padding-left: 7px; }
       #list button { gap: 7px; }
@@ -243,6 +247,10 @@
           <p id="playError" role="status" hidden>视频暂时无法播放，请重试或<a>直接打开视频</a>。</p>
         </div>
         <div class="resources">
+          <a id="jianpu" href="./jianpu/?bar=1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2-1v9m4-8c1-2 5-2 5 1 0 2-5 4-5 7h5m3-8c1-2 5-2 5 1 0 2-2 2-3 2 4 0 4 6-2 5M3 19h18"/></svg>
+            简谱跟弹
+          </a>
           <a id="theory" href="./theory/">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6m6 0h8M2 12h11m6 0h3M2 19h2m6 0h12"/><circle cx="11" cy="5" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="7" cy="19" r="3"/></svg>
             互动图解
@@ -255,6 +263,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
             全曲跟弹 MP3
           </a>
+        </div>
+        <div class="related">
           <a href="../learn/ordinary-friends/?video=1">《普通朋友》主歌视频课 <span aria-hidden="true">→</span></a>
           <a href="../learn/2026-12-12/">D 和弦课堂练习 <span aria-hidden="true">→</span></a>
         </div>
@@ -420,6 +430,9 @@
       $("#fullAudio").hidden = extra;
       $("#alternative").textContent = extra ? "回到《卡农》夹 2 品课程 →" : "补充课 · 不夹变调夹的四小节简编 →";
       episodeLink($("#alternative"), extra ? lessons[0] || course[0] : bonus);
+      const firstBar = item.first || 1;
+      $("#jianpu").href = "./jianpu/?bar=" + firstBar;
+      $("#jianpu").setAttribute("aria-label", "简谱跟弹 · 夹二品，从第 " + firstBar + " 小节开始");
       $("#download").href = extra ? "./media/score.png" : base + ".pdf";
       $("#download").download = "GuitarFret-卡农-" + (extra ? "四小节简编.png" : intro ? "音阶与和弦图解.pdf" : item.id + ".pdf");
       $("#download span").textContent = extra ? "下载简编六线谱" : intro ? "下载乐理图解 PDF" : "下载本集六线谱 PDF";
